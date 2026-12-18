@@ -1756,6 +1756,7 @@ footer{background:transparent!important;color:#aeb9ea!important;border-top:1px s
 @media(max-width:600px){.ph,.hero{padding:26px 20px 96px!important}.ph h2,.hero h2{font-size:44px!important}header .wrap{min-height:60px}.logo{font-size:22px!important}}
 
 </style>
+<nav id="rguides" aria-label="Region travel guides"><div class="wrap"><b>Region guides</b> <a href="/seoul/">Seoul</a> <a href="/busan/">Busan</a> <a href="/jeju/">Jeju</a> <a href="/incheon/">Incheon</a> <a href="/gyeonggi/">Gyeonggi</a> <a href="/gangwon/">Gangwon</a> <a href="/north-gyeongsang/">North Gyeongsang</a> <a href="/south-gyeongsang/">South Gyeongsang</a> <a href="/north-jeolla/">Jeonbuk</a> <a href="/south-jeolla/">South Jeolla</a> <a href="/daegu/">Daegu</a> <a href="/gwangju/">Gwangju</a> <a href="/daejeon/">Daejeon</a> <a href="/ulsan/">Ulsan</a> <a href="/sejong/">Sejong</a> <a href="/north-chungcheong/">North Chungcheong</a> <a href="/south-chungcheong/">South Chungcheong</a> <a href="/ulleung-dokdo/">Ulleungdo & Dokdo</a></div></nav>
 <script id="rm-money">
 /* ---- Money: affiliate IDs, analytics, payment links, travel essentials, services ----
    Fill in the IDs below once each account is approved. Empty = plain links, nothing loads. */
@@ -1789,7 +1790,7 @@ function monetize(a){if(!a||a.dataset.rmDone||!/^https?:/.test(a.href))return;le
  a.dataset.rmDone='1';a.dataset.rmP=d;a.rel='noopener sponsored';}
 ['pointerdown','focusin','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a)monetize(a);},true));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;monetize(a);let h='';try{h=new URL(a.href).hostname;}catch(x){}
- if(h&&h!==location.hostname)track('out:'+(a.dataset.rmP||h.replace(/^www\./,'')),(typeof state!=='undefined'&&state.id)||'home');},true);
+ if(h&&h!==location.hostname)track('out:'+(a.dataset.rmP||h.replace(/^www\./,'')),(typeof state!=='undefined'&&state.id)||location.pathname);},true);
 /* travel essentials */
 const KL=q=>'https://www.klook.com/search/result/?query='+encodeURIComponent(q);
 function kitItems(){const k=K();return [
@@ -1842,6 +1843,7 @@ if(M.newsletter.action&&f1&&!document.getElementById('nl')){const f=document.cre
 .sv a{text-align:center;padding:9px 12px;border-radius:999px;text-decoration:none;font-weight:600}
 .sv a.b1{background:#D63E28;color:#fff}.sv a.b2{border:1px solid #1F3FD1;color:#1F3FD1}
 #nl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}#nl input{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);min-width:200px}
+#rguides{font-size:13px;padding:6px 0 28px;color:#aeb9ea}#rguides .wrap{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}#rguides a{color:#c9d3ff;text-decoration:none}#rguides a:hover{text-decoration:underline}
 #nl button{padding:8px 16px;border-radius:999px;border:0;background:#D63E28;color:#fff;font-weight:600}
 </style>
 </body>

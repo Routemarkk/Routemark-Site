@@ -1,0 +1,125 @@
+/* Builds static, crawlable region guide pages (/<region>/index.html) from the data in index.html.
+   Run from the repo root:  node tools/build-regions.js
+   Needs Playwright (headless Chromium) to read the data exactly as the site defines it. */
+const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
+const ROOT=path.resolve(__dirname,'..'),SITE='https://routemark.kr';
+const src=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+const hook='\nwindow.__D={R,SPOTS,STAY,SD,SK,META,T,PROJ,SIG,GOVD,GOVID,order};\n';
+const at=src.indexOf('\nconst order=');const end=src.indexOf('\n',at+1);
+if(at<0)throw new Error('order not found');
+const patched=src.slice(0,end)+hook+src.slice(end);
+const money=(src.match(/<script id="rm-money">[\s\S]*?<\/script>/)||[''])[0];
+const icon=(src.match(/<link rel="icon"[^>]*>/)||[''])[0];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=encodeURIComponent;
+(async()=>{
+ const tmp=path.join(require('os').tmpdir(),'rm-build-'+process.pid+'.html');fs.writeFileSync(tmp,patched);
+ const b=await chromium.launch();const p=await b.newPage();
+ await p.route(/^https?:/,r=>r.abort());
+ await p.goto('file://'+tmp);await p.waitForFunction(()=>window.__D);
+ const D=await p.evaluate(()=>JSON.parse(JSON.stringify(window.__D)));
+ await b.close();fs.unlinkSync(tmp);
+ const {R,SPOTS,STAY,SD,SK,META,T,PROJ,SIG,GOVD,GOVID,order}=D;
+ const name=id=>id==='north-jeolla'?'Jeonbuk':R[id].en;
+ const KL=q=>'https://www.klook.com/search/result/?query='+enc(q);
+ const BK=q=>'https://www.booking.com/searchresults.html?ss='+enc(q);
+ const NV=q=>'https://map.naver.com/p/search/'+enc(q);
+ const ck=id=>R[id].ko;
+ const pages=[];
+ for(const id of order){const r=R[id],n=name(id),g=GOVD[(GOVID&&GOVID[id])||id];
+  const q=r.q+', South Korea';
+  const title=`${n} travel guide: what to eat, see & where to stay | Routemark Korea`;
+  const desc=(r.why||'').slice(0,155).replace(/\s+\S*$/,'')+'…';
+  const ktx=id==='jeju'?['Flights to Jeju','https://www.google.com/travel/flights?q=Flights%20to%20Jeju']:id==='ulleung-dokdo'?['Ferry info','https://www.ulleungdo.go.kr']:['Book KTX (Korail)','https://www.letskorail.com/ebizbf/EbizbfForeign_pr16100.do?gubun=1'];
+  const sights=(r.see||[]).map(s=>`<li><b>${esc(s)}</b>${SK[s]?` <span class="ko">${esc(SK[s])}</span>`:''}${SD[s]?`<p>${esc(SD[s])}</p>`:''}</li>`).join('');
+  const towns=(SPOTS[id]||[]).map(s=>`<li><b>${esc(s[0])}</b> <span class="ko">${esc(s[1])}</span><p>${esc(s[2])}</p></li>`).join('');
+  const eat=(r.eat||[]).map(e=>{const m=META[e[1]]||[];return `<li><a href="${NV(e[1]+' '+ck(id))}" rel="noopener" target="_blank"><b>${esc(e[0])}</b></a> <span class="ko">${esc(e[1])}</span><small>${esc(e[2])}${m[0]&&T[m[0]]?' · '+esc(T[m[0]]):''}</small><p>${esc(m[1]||e[3]||'')}</p></li>`;}).join('');
+  const stays=(STAY[id]||[]).map(a=>`<li><a href="${BK(a[0]+', '+q)}" rel="noopener sponsored" target="_blank"><b>${esc(a[0])}</b><span>${esc(a[1])}</span><i>Find hotels ↗</i></a></li>`).join('');
+  const proj=(PROJ[id]||[]).map(x=>`<li><b>${esc(x[0])}</b><small>${esc(x[1])} · ${esc(x[3])}</small><p>${esc(x[2])}</p></li>`).join('');
+  const others=order.filter(o=>o!==id).map(o=>`<a href="/${o}/">${esc(name(o))}</a>`).join('');
+  const ld=[{"@context":"https://schema.org","@type":"TouristDestination","name":n+', South Korea',"alternateName":r.ko,"description":r.why,"url":`${SITE}/${id}/`,"touristType":["Food lovers","Culture","Sightseeing"],"includesAttraction":(r.see||[]).slice(0,8).map(s=>({"@type":"TouristAttraction","name":s}))},
+   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Korea","item":SITE+'/'},{"@type":"ListItem","position":2,"name":n,"item":`${SITE}/${id}/`}]}];
+  const html=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${SITE}/${id}/">
+<meta property="og:title" content="${esc(n)} travel guide · Routemark Korea">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${SITE}/${id}/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#081243">
+${icon}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
+<style>
+:root{--ink:#0f1630;--mute:#5d6680;--line:#e4e8f2;--card:#f3f5fb;--blue:#1F3FD1;--red:#D63E28;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#eef1f8}
+a{color:var(--blue)}
+header{background:#081243;color:#fff}header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.logo{font:700 22px "Inter Tight",sans-serif;color:#fff;text-decoration:none}.logo span{background:var(--red);font-size:12px;padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.w{max-width:920px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(140deg,#ff6b4a 0%,#D63E28 38%,#7d1f6e 75%,#1F3FD1 120%);color:#fff;padding:40px 0 48px}
+.crumb{font-size:14px;color:#ffe7df}.crumb a{color:#fff}
+h1{font:700 clamp(40px,7vw,64px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:10px 0 6px}h1 .ko{font-size:.45em;font-weight:600;opacity:.85;margin-left:8px}
+.sig{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.hero p{max-width:640px;font-size:18px;color:#fff1ec}
+.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:600;text-decoration:none;margin:6px 8px 0 0}
+.b1{background:#fff;color:var(--red)}.b2{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}
+main{padding:24px 0 40px}
+section{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0}
+h2{font:700 24px "Inter Tight",sans-serif;margin:0 0 10px;letter-spacing:-.02em}
+ul.l{list-style:none;padding:0;margin:0;display:grid;gap:12px}ul.l li p{margin:2px 0 0;color:var(--mute)}ul.l small{display:block;color:var(--mute)}
+.ko{font-family:"Noto Sans KR",sans-serif;color:var(--mute);font-size:.92em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.stay a,.kit a{display:flex;flex-direction:column;gap:2px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:inherit}
+.stay a:hover,.kit a:hover{border-color:var(--blue)}.stay span,.kit small{color:var(--mute);font-size:14px}.stay i,.kit i{font-style:normal;font-weight:600;color:var(--blue);font-size:14px}
+.otas a{display:inline-block;margin:4px 6px 0 0;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600;background:var(--card)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0}.facts div{background:var(--card);border-radius:12px;padding:10px 12px}.facts dt{font-size:13px;color:var(--mute)}.facts dd{margin:0;font-weight:600}
+.partner{border-top:4px solid var(--red)}.partner .btn{background:var(--red);color:#fff}
+.others{display:flex;flex-wrap:wrap;gap:8px}.others a{padding:6px 12px;background:var(--card);border-radius:999px;text-decoration:none;font-weight:500}
+footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="/">Routemark<span>Korea</span></a><a class="btn b2" href="/#${id}">Open the map</a></div></header>
+<div class="hero"><div class="w">
+<div class="crumb"><a href="/">Korea</a> › ${esc(n)}</div>
+<h1>${esc(n)}<span class="ko">${esc(r.ko)}</span></h1>
+<span class="sig">${esc(SIG[id]||'')}</span>
+<p>${esc(r.why)}</p>
+<a class="btn b1" href="/#${id}">Explore ${esc(n)} on the interactive map</a><a class="btn b2" href="${BK(q)}" rel="noopener sponsored" target="_blank">Hotels in ${esc(n)} ↗</a>
+</div></div>
+<main class="w">
+${towns?`<section><h2>Towns to know in ${esc(n)}</h2><ul class="l">${towns}</ul></section>`:''}
+<section><h2>Top things to see</h2><ul class="l">${sights}</ul>${(r.do||[]).length?`<h3>Don’t miss</h3><ul>${r.do.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}<p><a class="btn" style="background:var(--card)" href="${KL(r.q)}" rel="noopener sponsored" target="_blank">Tours &amp; tickets in ${esc(n)} ↗</a></p></section>
+<section><h2>What to eat in ${esc(n)}</h2>${(r.food||[]).length?`<p><b>Local specialties:</b> ${r.food.map(esc).join(' · ')}</p>`:''}${eat?`<ul class="l">${eat}</ul><p class="ko" style="font-size:14px">Restaurant links open Naver Map, which works best in Korea.</p>`:''}</section>
+<section><h2>Where to stay in ${esc(n)}</h2><p>${esc(r.stay||'')}</p>${stays?`<div class="grid stay">${stays}</div>`:''}<p class="otas"><a href="${BK(q)}" rel="noopener sponsored" target="_blank">Booking.com</a><a href="https://www.expedia.com/Hotel-Search?destination=${enc(q)}" rel="noopener sponsored" target="_blank">Expedia</a><a href="https://www.hotels.com/Hotel-Search?destination=${enc(q)}" rel="noopener sponsored" target="_blank">Hotels.com</a></p></section>
+<section><h2>Getting to ${esc(n)}</h2><p>${esc(r.go||'')}</p><p><a class="btn" style="background:var(--blue);color:#fff" href="${ktx[1]}" rel="noopener" target="_blank">${ktx[0]} ↗</a></p></section>
+<section><h2>Before you go</h2><div class="grid kit">
+<a href="${KL('Korea eSIM')}" rel="noopener sponsored" target="_blank"><b>📶 Korea eSIM &amp; data</b><small>Maps and translation work the moment you land.</small><i>See options ↗</i></a>
+<a href="${KL('WOWPASS T-money card')}" rel="noopener sponsored" target="_blank"><b>💳 T-money / WOWPASS</b><small>One card for subway, buses and taxis.</small><i>See options ↗</i></a>
+<a href="${KL('Korea Rail Pass')}" rel="noopener sponsored" target="_blank"><b>🚄 Korea Rail Pass</b><small>Unlimited KTX for foreign visitors.</small><i>See options ↗</i></a>
+<a href="${KL('Incheon airport transfer')}" rel="noopener sponsored" target="_blank"><b>🚐 Airport pickup</b><small>For late arrivals or lots of luggage.</small><i>See options ↗</i></a>
+</div></section>
+${proj?`<section><h2>What ${esc(n)} is building</h2><ul class="l">${proj}</ul></section>`:''}
+${g?`<section><h2>Official info</h2><dl class="facts"><div><dt>Government</dt><dd>${esc(g[0])}</dd></div><div><dt>Leader</dt><dd>${esc(g[4])}</dd></div><div><dt>Population</dt><dd>${esc(g[6])}</dd></div><div><dt>Area</dt><dd>${esc(g[7])}</dd></div></dl><p>${esc(g[12]||'')}</p><p>${g[10]?`<a href="${esc(g[10])}" rel="noopener" target="_blank">Official website ↗</a>`:''} ${g[11]?` · <a href="${esc(g[11])}" rel="noopener" target="_blank">Tourism site ↗</a>`:''}</p><p class="ko" style="font-size:13px">Leaders elected June 2026; population rounded (2025). Checked December 2026.</p></section>`:''}
+<section class="partner"><h2>Represent ${esc(n)}?</h2><p>Feature ${esc(n)}’s flagship projects, local products, companies and investment opportunities in clear English, with Shorts on Routemark’s channels. ${esc(r.ko)}의 역점사업·특산품·기업을 영어로 소개합니다.</p><a class="btn" href="mailto:info@chaeumllc.com?subject=${enc('Routemark partnership: '+n)}">Partner with Routemark</a></section>
+<section><h2>More of Korea</h2><nav class="others">${others}</nav></section>
+</main>
+<footer><div class="w">© 2026 Chaeum LLC · Routemark Korea · <a href="mailto:info@chaeumllc.com">info@chaeumllc.com</a><br>Some booking links are affiliate links: we may earn a commission at no extra cost to you. Bookings are made on the partner’s site. Info checked December 2026; confirm details before you travel.</div></footer>
+${money}
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(ROOT,id),{recursive:true});fs.writeFileSync(path.join(ROOT,id,'index.html'),html);pages.push(id);}
+ const today=new Date().toISOString().slice(0,10);
+ const urls=[SITE+'/'].concat(pages.map(id=>`${SITE}/${id}/`));
+ fs.writeFileSync(path.join(ROOT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+ console.log('built',pages.length,'region pages');
+})().catch(e=>{console.error(e);process.exit(1);});
