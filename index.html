@@ -1756,5 +1756,93 @@ footer{background:transparent!important;color:#aeb9ea!important;border-top:1px s
 @media(max-width:600px){.ph,.hero{padding:26px 20px 96px!important}.ph h2,.hero h2{font-size:44px!important}header .wrap{min-height:60px}.logo{font-size:22px!important}}
 
 </style>
+<script id="rm-money">
+/* ---- Money: affiliate IDs, analytics, payment links, travel essentials, services ----
+   Fill in the IDs below once each account is approved. Empty = plain links, nothing loads. */
+window.RM_MONEY={
+ links:{
+  'booking.com':{params:{aid:''}},                 /* Booking.com Affiliate Partner ID */
+  'klook.com':{params:{aid:''},wrap:''},           /* Klook affiliate aid, or a Travelpayouts deep link with {u} */
+  'trip.com':{params:{Allianceid:'',SID:''}},      /* Trip.com Affiliate */
+  'expedia.com':{wrap:''},                         /* Expedia Group affiliate deep link with {u} */
+  'hotels.com':{wrap:''}
+ },
+ analytics:{goatcounter:'',ga4:''},                /* e.g. goatcounter:'routemark', ga4:'G-XXXXXXX' */
+ pay:{shorts:''},                                  /* Stripe Payment Link for the $490 Shorts pack */
+ newsletter:{action:''}                            /* form action URL (e.g. Buttondown/beehiiv embed) */
+};
+(function(){
+const M=window.RM_MONEY,K=()=>document.documentElement.lang==='ko'||(typeof LANG!=='undefined'&&LANG==='ko');
+const esc_=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const live=/(^|\.)routemark\.kr$/.test(location.hostname);
+/* analytics */
+function track(name,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:title||name,event:true});if(window.gtag)gtag('event',name.split(':')[0],{label:name,title:title||''});}catch(e){}}
+window.rmTrack=track;
+if(live&&M.analytics.goatcounter){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+M.analytics.goatcounter+'.goatcounter.com/count';document.head.appendChild(s);}
+if(live&&M.analytics.ga4){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+M.analytics.ga4;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',M.analytics.ga4);}
+/* affiliate rewriting: applied to any outbound link just before it opens */
+function rule(host){for(const d in M.links)if(host===d||host.endsWith('.'+d))return [d,M.links[d]];return null;}
+function monetize(a){if(!a||a.dataset.rmDone||!/^https?:/.test(a.href))return;let u;try{u=new URL(a.href);}catch(e){return;}
+ const r=rule(u.hostname);if(!r)return;const [d,c]=r;
+ if(c.wrap&&c.wrap.includes('{u}')){a.href=c.wrap.replace('{u}',encodeURIComponent(u.href));}
+ else if(c.params){let any=false;for(const k in c.params)if(c.params[k]){u.searchParams.set(k,c.params[k]);any=true;}if(any)a.href=u.href;}
+ a.dataset.rmDone='1';a.dataset.rmP=d;a.rel='noopener sponsored';}
+['pointerdown','focusin','contextmenu'].forEach(ev=>document.addEventListener(ev,e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a)monetize(a);},true));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;monetize(a);let h='';try{h=new URL(a.href).hostname;}catch(x){}
+ if(h&&h!==location.hostname)track('out:'+(a.dataset.rmP||h.replace(/^www\./,'')),(typeof state!=='undefined'&&state.id)||'home');},true);
+/* travel essentials */
+const KL=q=>'https://www.klook.com/search/result/?query='+encodeURIComponent(q);
+function kitItems(){const k=K();return [
+ ['📶',k?'한국 eSIM / 데이터':'Korea eSIM & data',k?'도착하자마자 지도와 번역이 돼요. 출발 전에 사 두면 편해요.':'Maps and translation work the moment you land. Buy before you fly.',KL('Korea eSIM')],
+ ['💳',k?'티머니 · 와우패스 카드':'T-money / WOWPASS card',k?'지하철·버스·택시·편의점 결제를 카드 한 장으로.':'One card for subway, buses, taxis and convenience stores.',KL('WOWPASS T-money card')],
+ ['🚆',k?'공항철도 AREX':'AREX airport train',k?'인천공항에서 서울역까지 직통 약 43분.':'Incheon Airport to Seoul Station nonstop in about 43 minutes.',KL('AREX airport express')],
+ ['🚄',k?'코레일 패스 (KR Pass)':'Korea Rail Pass (KR Pass)',k?'외국인 전용 KTX 무제한 패스. 여러 도시를 돈다면 이득이에요.':'Unlimited KTX for foreign visitors. Worth it if you visit several cities.',KL('Korea Rail Pass')],
+ ['🚐',k?'공항 픽업':'Airport pickup',k?'짐이 많거나 늦게 도착할 때.':'For late arrivals or lots of luggage.',KL('Incheon airport transfer')],
+ ['🪖',k?'DMZ 투어':'DMZ day tour',k?'서울에서 출발하는 반나절·하루 투어. 신분증 필수.':'Half- or full-day tours from Seoul. Bring your passport.',KL('DMZ tour')],
+ ['🏨',k?'서울 숙소':'Hotels in Seoul',k?'명동·홍대·성수 등 지역별로 찾기.':'Search by area: Myeongdong, Hongdae, Seongsu and more.','https://www.booking.com/searchresults.html?ss='+encodeURIComponent('Seoul, South Korea')]];}
+function openKit(){const k=K();const d=(typeof mkModal==='function')?mkModal('kit',k?'여행 준비물':'Travel essentials',true):null;if(!d)return;
+ d.querySelector('.mb').innerHTML=`<div class="pbody"><h2>${k?'한국 여행 준비물':'Korea travel essentials'}</h2><p>${k?'첫 한국 여행에서 가장 많이 찾는 것들이에요. 예약은 각 파트너 사이트에서 해요.':'What first-time visitors book most. You book on the partner’s site.'}</p><ul class="kit">${kitItems().map(i=>`<li><a href="${esc_(i[3])}" target="_blank" rel="noopener sponsored"><span class="ke">${i[0]}</span><span class="kt2"><b>${esc_(i[1])}</b><small>${esc_(i[2])}</small></span><i>${k?'보기':'See options'} ↗</i></a></li>`).join('')}</ul><p class="note">${k?'일부 링크는 제휴 링크로, 추가 비용 없이 루트마크에 수수료가 지급될 수 있어요.':'Some links are affiliate links: Routemark may earn a commission at no extra cost to you.'}</p></div>`;
+ if(typeof openM==='function')openM(d);else d.hidden=false;track('open:kit');}
+window.openKit=openKit;
+document.addEventListener('click',e=>{if(e.target.closest('[data-kit]')){e.preventDefault();openKit();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=document.getElementById('kit');if(d)d.hidden=true;}});
+function addKitBtn(){document.querySelectorAll('.feats').forEach(f=>{if(f.querySelector('[data-kit]'))return;const k=K();const b=document.createElement('button');b.type='button';b.dataset.kit='1';
+ b.innerHTML=`<span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M4 12h16"/></svg></span>${k?'여행 준비물':'Travel essentials'}`;
+ f.insertBefore(b,f.querySelector('[data-open="ktx"]'));});}
+addKitBtn();new MutationObserver(addKitBtn).observe(document.body,{childList:true,subtree:true});
+/* services in the partner dialog */
+const pb=document.querySelector('#partner .pbody');
+if(pb&&!pb.querySelector('.svc')){const pay=M.pay.shorts,mail='mailto:info@chaeumllc.com?subject=';
+ const s=document.createElement('div');s.className='svc';
+ s.innerHTML=`<h3>Services</h3><div class="svcg">
+ <div class="sv"><b>English Shorts pack</b><span class="pr">$490</span><small>Your existing videos re-edited into 3 English vertical Shorts for YouTube, Instagram and TikTok.</small><a class="b1" href="${pay?esc_(pay):mail+encodeURIComponent('Shorts pack $490')}"${pay?' target="_blank" rel="noopener"':''}>${pay?'Order now':'Request'}</a></div>
+ <div class="sv"><b>Official Region Partner</b><span class="pr">Annual</span><small>Featured placement, partner badge, flagship projects in English and a Shorts series. Ask for rates.</small><a class="b2" href="${mail+encodeURIComponent('Official Region Partner')}">Ask for rates</a></div>
+ <div class="sv"><b>Brand spot</b><span class="pr">Monthly</span><small>Korean products and companies featured in “Made in” cards and Shorts for US buyers.</small><a class="b2" href="${mail+encodeURIComponent('Brand spot')}">Ask for rates</a></div></div>
+ <p class="note" lang="ko">서비스: 영어 쇼츠 패키지 $490 (기존 영상 → 영어 세로 쇼츠 3편), 지자체 공식 파트너(연간), 브랜드 스팟(월간). 요금은 문의 주세요.</p>`;
+ const hr=pb.querySelector('hr');pb.insertBefore(s,hr||null);
+ s.addEventListener('click',e=>{const a=e.target.closest('a');if(a)track('lead:'+a.textContent.trim().toLowerCase().replace(/\s+/g,'-'));});}
+/* footer: advertise link + newsletter (only when configured) */
+const f1=document.getElementById('f1');
+if(f1&&!document.getElementById('fadv')){const a=document.createElement('button');a.type='button';a.className='flink';a.id='fadv';a.dataset.partner='1';a.textContent='Advertise · Services';f1.parentNode.insertBefore(a,f1);f1.parentNode.insertBefore(document.createTextNode(' '),f1);}
+if(M.newsletter.action&&f1&&!document.getElementById('nl')){const f=document.createElement('form');f.id='nl';f.method='post';f.action=M.newsletter.action;f.target='_blank';
+ f.innerHTML=`<label for="nle">${K()?'한국 지역 소식 받기 (월 2회)':'Korea regions, twice a month'}</label><input id="nle" name="email" type="email" required placeholder="you@email.com"><button class="b1" type="submit">${K()?'구독':'Subscribe'}</button>`;
+ f.addEventListener('submit',()=>track('lead:newsletter'));f1.parentNode.insertBefore(f,f1);}
+})();
+</script>
+<style id="rm-money-css">
+.kit,.pbody .kit{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.kit a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line,#e4e8f2);border-radius:16px;text-decoration:none;color:inherit;background:var(--card,#f3f5fb)}
+.kit a:hover{border-color:#1F3FD1}
+.kit .ke{font-size:24px;line-height:1}
+.kit .kt2{flex:1;display:flex;flex-direction:column;gap:2px}.kit .kt2 small{color:var(--mute,#5d6680)}
+.kit i{font-style:normal;font-weight:600;color:#1F3FD1;white-space:nowrap;font-size:14px}
+.svcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:10px 0 6px}
+.sv{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--line,#e4e8f2);border-radius:16px;background:var(--card,#f3f5fb)}
+.sv .pr{font-size:22px;font-weight:700;color:#D63E28}.sv small{color:var(--mute,#5d6680);flex:1}
+.sv a{text-align:center;padding:9px 12px;border-radius:999px;text-decoration:none;font-weight:600}
+.sv a.b1{background:#D63E28;color:#fff}.sv a.b2{border:1px solid #1F3FD1;color:#1F3FD1}
+#nl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}#nl input{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);min-width:200px}
+#nl button{padding:8px 16px;border-radius:999px;border:0;background:#D63E28;color:#fff;font-weight:600}
+</style>
 </body>
 </html>
