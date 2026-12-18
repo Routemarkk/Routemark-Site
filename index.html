@@ -51,7 +51,7 @@ header p{margin:0;font-size:14px;opacity:.9}
 </style>
 <header><div class="wrap">
 <a class="logo" href="#"><svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><rect x="12" y="10" width="18" height="100" rx="9" fill="#fff"/><path d="M84 16 L40 60 L80 100" fill="none" stroke="#FF6B4A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="16" r="11" fill="#FF6B4A" stroke="#1F3FD1" stroke-width="5"/><circle cx="80" cy="102" r="13" fill="#1F3FD1" stroke="#FF6B4A" stroke-width="8"/></svg>Routemark<span class="tag">Korea</span></a>
-<div class="search" role="search"><input id="q" type="search" placeholder="Search a food, town or sight — e.g. gimbap, DMZ, oysters" aria-label="Search" aria-controls="qres" aria-expanded="false" autocomplete="off"><ul id="qres" hidden></ul></div>
+<div class="search" role="search"><input id="q" type="search" placeholder="Search food, towns, sights" aria-label="Search" aria-controls="qres" aria-expanded="false" autocomplete="off"><ul id="qres" hidden></ul></div>
 <button class="tripbtn" id="tripbtn" type="button">My trip <span></span></button>
 <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ko" aria-pressed="false">한국어</button></div>
 </div></header>
@@ -136,7 +136,7 @@ header p{margin:0;font-size:14px;opacity:.9}
 .stop .act button{font:inherit;border:1px solid var(--line);background:transparent;color:inherit;border-radius:6px;width:30px;height:30px;cursor:pointer}
 .leg{margin:2px 0 2px 13px;padding:6px 0 6px 20px;border-left:2px dashed var(--line);font-size:13.5px}.leg .mode{display:block;font-weight:700}.muted{color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0E1726;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:.25s;z-index:99;pointer-events:none}#toast.on{opacity:1;transform:translateX(-50%)}
-.sh{margin:6px 0 8px;font-size:16px}.months{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}
+.sh{margin:6px 0 8px;font-size:16px}.months{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:4px}
 .months button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;padding:6px 9px;cursor:pointer;flex:none}
 .months button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 .sroute .btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.sroute .btns button,#topt{font:inherit;font-weight:800;font-size:14px;border-radius:10px;padding:9px 14px;cursor:pointer;border:0}
@@ -297,22 +297,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 <div class="modal" id="trip" hidden role="dialog" aria-modal="true" aria-label="My trip"><div class="mbox wide"><button class="x" aria-label="Close">×</button><div class="tbody"></div></div></div>
 <div class="modal" id="sight" hidden role="dialog" aria-modal="true" aria-label="Place details"><div class="mbox"><button class="x" aria-label="Close">×</button><div class="sbody"></div></div></div>
 <div class="modal" id="partner" hidden role="dialog" aria-modal="true" aria-label="About Routemark and partnerships"><div class="mbox wide"><button class="x" aria-label="Close">×</button><div class="pbody">
-<h2>Partner with Routemark</h2>
-<p>Routemark introduces Korea’s cities and provinces to visitors, businesses and investors in the US and around the world: where to go and what to eat, how to get around, and the big projects each region is building.</p>
-<h3>What Official Partners get</h3>
-<ul><li>An Official Partner badge and featured placement on your region’s page</li><li>Your flagship projects, local products and companies explained in clear English</li><li>English Shorts and Reels on Routemark’s YouTube and Instagram</li><li>Direct links to your tourism, investment and export offices</li></ul>
-<p class="pmail"><a href="mailto:info@chaeumllc.com?subject=Routemark%20partnership">Contact info@chaeumllc.com</a></p>
+<h2 class="pen">Partner with Routemark</h2>
+<p class="pen">Routemark introduces Korea’s cities and provinces to visitors, businesses and investors in the US and around the world: where to go and what to eat, how to get around, and the big projects each region is building.</p>
+<h3 class="pen">What Official Partners get</h3>
+<ul class="pen"><li>An Official Partner badge and featured placement on your region’s page</li><li>Your flagship projects, local products and companies explained in clear English</li><li>English Shorts and Reels on Routemark’s YouTube and Instagram</li><li>Direct links to your tourism, investment and export offices</li></ul>
+<div class="pen porder"><b>English Shorts pack · $490</b><span>Your existing promo video re-edited into 3 English vertical Shorts for YouTube, Instagram and TikTok.</span><a class="pform" href="https://docs.google.com/forms/d/e/1FAIpQLSdUSpHj-pKVOyi88CA4nLMqGGl-Rw8F9IdLLcPWXnbgq7osTg/viewform" target="_blank" rel="noopener">Order the Shorts pack →</a></div>
+<p class="pmail pen"><a href="mailto:info@chaeumllc.com?subject=Routemark%20partnership">Contact info@chaeumllc.com</a> <a href="https://www.youtube.com/@Routemarkk" target="_blank" rel="noopener">YouTube</a> <a href="https://www.instagram.com/routemarkk" target="_blank" rel="noopener">Instagram</a></p>
 <hr>
 <h2 lang="ko">루트마크 파트너 문의</h2>
 <p lang="ko">루트마크는 한국의 시·도를 미국과 해외의 여행자, 기업, 투자자에게 소개합니다. 가볼 곳과 맛집, 이동 방법, 그리고 지역마다 추진 중인 역점사업까지 영어로 전합니다.</p>
 <h3 lang="ko">공식 파트너 혜택</h3>
 <ul lang="ko"><li>지역 페이지의 공식 파트너 배지와 우선 소개</li><li>역점사업, 특산품, 지역 기업을 쉬운 영어로 소개</li><li>루트마크 유튜브·인스타그램 영어 쇼츠·릴스</li><li>관광·투자·수출 담당 부서로 바로 연결</li></ul>
-<p class="pmail" lang="ko"><a href="mailto:info@chaeumllc.com?subject=%EB%A3%A8%ED%8A%B8%EB%A7%88%ED%81%AC%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EB%AC%B8%EC%9D%98">문의 info@chaeumllc.com</a></p>
+<div class="porder" lang="ko"><b>영어 쇼츠 패키지 · $490</b><span>기존 홍보 영상을 유튜브·인스타그램·틱톡용 영어 세로 쇼츠 3편으로 재편집해 드려요.</span><a class="pform" href="https://docs.google.com/forms/d/e/1FAIpQLSdUSpHj-pKVOyi88CA4nLMqGGl-Rw8F9IdLLcPWXnbgq7osTg/viewform" target="_blank" rel="noopener">쇼츠 패키지 신청하기 →</a></div>
+<p class="pmail" lang="ko"><a href="mailto:info@chaeumllc.com?subject=%EB%A3%A8%ED%8A%B8%EB%A7%88%ED%81%AC%20%ED%8C%8C%ED%8A%B8%EB%84%88%20%EB%AC%B8%EC%9D%98">문의 info@chaeumllc.com</a> <a href="https://www.youtube.com/@Routemarkk" target="_blank" rel="noopener">유튜브</a> <a href="https://www.instagram.com/routemarkk" target="_blank" rel="noopener">인스타그램</a></p>
 <p class="note">Routemark is operated by Chaeum LLC. · 루트마크는 Chaeum LLC가 운영합니다.</p>
 </div></div></div>
 
 <footer><div class="wrap">
-<span>© 2026 Chaeum LLC · Routemark Korea · <button class="flink" type="button" data-partner="1">About &amp; partners</button> · <a href="mailto:info@chaeumllc.com">info@chaeumllc.com</a></span>
+<span>© 2026 Chaeum LLC · Routemark Korea · <button class="flink" type="button" data-partner="1">About &amp; partners</button> · <a href="mailto:info@chaeumllc.com">info@chaeumllc.com</a> · <a href="https://www.youtube.com/@Routemarkk" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/routemarkk" target="_blank" rel="noopener">Instagram</a></span>
 <span id="f2">Official tourism info: <a href="https://english.visitkorea.or.kr">VisitKorea</a> · Travel hotline 1330 (from Korea)</span>
 <span id="f1">Some booking links may be affiliate links: we may earn a commission at no extra cost to you. Bookings are made on the partner’s site.</span>
 </div></footer>
@@ -914,7 +916,7 @@ const SEASON=[
 [11,"Late autumn colour","늦가을 단풍","Foliage moves south: Naejangsan and Seonunsa are at their best in early November.","단풍이 남쪽으로 내려와요. 내장산·선운사는 11월 초가 절정.",["north-jeolla","Naejangsan autumn foliage","Seonunsa Temple, Gochang","Jeonju Hanok Village","Jeondong Cathedral"]],
 [12,"Winter lights & tangerines","겨울 불빛과 귤","City light shows in Seoul, and tangerine-picking season in Jeju.","서울의 겨울 불빛, 제주 귤 따기 철.",["seoul","Cheonggyecheon Stream","Myeongdong shopping street","Lotte World Tower & Seoul Sky","Starfield Library, COEX"]]];
 const I18N={
-ko:{ui:{brands:"가볼 만한 브랜드 명소",search:"음식, 동네, 볼거리 검색 — 예: 김밥, DMZ, 굴",back:"← 전국 보기",korea:"대한민국",whereTo:"어디로 갈까요?",homeIntro:"지도나 아래에서 지역을 고르세요. 그 지역의 대표 명물과 동네가 펼쳐집니다.",famous:"대표 명물 — 동네를 눌러 보세요",eatAll:"현지인 맛집",eatIn:"{x} 맛집",see:"꼭 가볼 곳",stay:"숙소",go:"가는 법",proj:"주요 사업",near:"주변 찾기",try:"추천 체험",spec:"특산물",showAll:"{n}곳 모두 보기",showFewer:"접기",all:"전체",eatNote:"이름을 누르면 네이버 지도에서 열립니다. 오래된 현지 맛집 위주이며, 방문 전 영업시간을 확인하세요.",nopicks:"{x}에는 아직 맛집이 없어 {r} 전체를 보여드려요.",nearNote:"{x} 주변 또는 입력한 숙소 주변을 네이버 지도에서 검색합니다.",stayPh:"숙소 이름이나 주소 (선택)",projNote:"정부 승인을 받았거나 공사 중인 사업만 싣습니다. 2026년 12월 확인, 연도는 공식 목표이며 바뀔 수 있어요.",ktx:"KTX 예약",flights:"항공권 찾기",ferry:"여객선 안내",tours:"투어·티켓",book:"예약 →",openMap:"지도에서 열기",photos:"사진 보기",photoNote:"사진은 웹에서 열립니다. 이후 버전에서 사용 허가된 사진이 들어갑니다.",kRegion:"지역",kTown:"동네",kSight:"볼거리",kEat:"맛집",kProject:"사업",none:"결과가 없어요 — 음식, 동네, 볼거리로 찾아보세요",enNote:"세부 설명 일부는 영어로 제공됩니다.",foot1:"일부 예약 링크는 제휴 링크로, 추가 비용 없이 수수료를 받을 수 있습니다. 예약은 제휴사 사이트에서 진행됩니다.",foot2:"관광 안내: VisitKorea · 관광통역안내 1330",tip:"지역이나 도시를 눌러 보세요"},
+ko:{ui:{brands:"가볼 만한 브랜드 명소",search:"음식·동네·볼거리 검색",back:"← 전국 보기",korea:"대한민국",whereTo:"어디로 갈까요?",homeIntro:"지도나 아래에서 지역을 고르세요. 그 지역의 대표 명물과 동네가 펼쳐집니다.",famous:"대표 명물 — 동네를 눌러 보세요",eatAll:"현지인 맛집",eatIn:"{x} 맛집",see:"꼭 가볼 곳",stay:"숙소",go:"가는 법",proj:"주요 사업",near:"주변 찾기",try:"추천 체험",spec:"특산물",showAll:"{n}곳 모두 보기",showFewer:"접기",all:"전체",eatNote:"이름을 누르면 네이버 지도에서 열립니다. 오래된 현지 맛집 위주이며, 방문 전 영업시간을 확인하세요.",nopicks:"{x}에는 아직 맛집이 없어 {r} 전체를 보여드려요.",nearNote:"{x} 주변 또는 입력한 숙소 주변을 네이버 지도에서 검색합니다.",stayPh:"숙소 이름이나 주소 (선택)",projNote:"정부 승인을 받았거나 공사 중인 사업만 싣습니다. 2026년 12월 확인, 연도는 공식 목표이며 바뀔 수 있어요.",ktx:"KTX 예약",flights:"항공권 찾기",ferry:"여객선 안내",tours:"투어·티켓",book:"예약 →",openMap:"지도에서 열기",photos:"사진 보기",photoNote:"사진은 웹에서 열립니다. 이후 버전에서 사용 허가된 사진이 들어갑니다.",kRegion:"지역",kTown:"동네",kSight:"볼거리",kEat:"맛집",kProject:"사업",none:"결과가 없어요 — 음식, 동네, 볼거리로 찾아보세요",enNote:"세부 설명 일부는 영어로 제공됩니다.",foot1:"일부 예약 링크는 제휴 링크로, 추가 비용 없이 수수료를 받을 수 있습니다. 예약은 제휴사 사이트에서 진행됩니다.",foot2:"관광 안내: VisitKorea · 관광통역안내 1330",tip:"지역이나 도시를 눌러 보세요"},
 near:["올리브영","약국","병원","편의점","마트","전통시장","우체국","환전소","ATM","지하철역"],
 T:{FD:"파인다이닝",M:"고기·구이",N:"면",S:"국·찌개",SF:"해산물",C:"치킨",B:"빵·간식",CK:"중식",K:"한상차림",ST:"분식"}},
 ja:{ui:{brands:"訪れたいブランドスポット",search:"グルメ・町・名所を検索 — 例：キンパ、DMZ、牡蠣",back:"← 韓国全体へ",korea:"韓国",whereTo:"どこへ行く？",homeIntro:"地図か下のリストから地域を選んでください。名物と町が表示されます。",famous:"名物 — 町をタップ",eatAll:"地元の人気店",eatIn:"{x}のお店",see:"必見スポット",stay:"宿泊エリア",go:"アクセス",proj:"主要プロジェクト",near:"周辺を探す",try:"おすすめ体験",spec:"特産品",showAll:"{n}件すべて表示",showFewer:"閉じる",all:"すべて",eatNote:"店名をタップするとNAVERマップで開きます。老舗中心のリストです。営業時間は事前にご確認ください。",nopicks:"{x}のお店はまだないため、{r}全体を表示しています。",nearNote:"{x}周辺、または入力したホテル周辺をNAVERマップで検索します。",stayPh:"ホテル名または住所（任意）",projNote:"2026年12月時点の情報です。計画は変わることがあります。",ktx:"KTXを予約",flights:"航空券を探す",ferry:"フェリー情報",tours:"ツアー・チケット",book:"予約 →",openMap:"地図で開く",photos:"写真を見る",photoNote:"写真はWebで開きます。今後のバージョンで使用許可済みの写真を掲載します。",kRegion:"地域",kTown:"町",kSight:"名所",kEat:"グルメ",kProject:"計画",none:"見つかりません — グルメ・町・名所で検索してください",enNote:"一部の詳細は英語で表示されます。",foot1:"一部の予約リンクはアフィリエイトリンクで、追加料金なしで手数料を受け取る場合があります。予約は提携先サイトで行われます。",foot2:"観光案内: VisitKorea · 観光案内電話 1330",tip:"地域や都市をタップ"},
@@ -950,7 +952,7 @@ ja:{seoul:["王宮","Kビューティー","太刀魚の煮付け","ピンデト�
 zh:{seoul:["宫殿","韩妆购物","炖带鱼","绿豆煎饼","炒年糕","独立音乐","K-pop与奢华","世界美食","咖啡馆"],busan:["海滩","活鱼市场","鳀鱼与鳗鱼","猪肉汤饭","壁画村","广安大桥夜景"],daegu:["辣炖排骨","烤牛肠","夜市","炸鸡胗","韩药材","湖边散步与咖啡","缆车与夜景"],incheon:["炸酱面","人参与支石墓","天际线公园","机场与海滩"],gwangju:["肉饼","鸭汤","艺术与文化","企鹅村","西瓜与登山"],daejeon:["圣心堂面包","温泉","科学城","森林"],ulsan:["烤肉","鲸鱼","第一缕日出","竹林"],sejong:["桃子与葱炸鸡","湖泊公园","老式刀切面"],gyeonggi:["排骨与城郭","大米与陶瓷","DMZ","二东排骨","豪华露营","爱宝乐园","多元美食街","Lake Park & KINTEX","Gwangmyeong Cave","Where two rivers meet","Pangyo tech valley","Pottery & King Sejong's tomb"],gangwon:["铁板鸡","生鱼片","咖啡与豆腐","滑雪","韩牛","冲浪","五日集市","Sky-high suspension bridge","Mureung Valley","Caves & sea rail bike"],"north-chungcheong":["大蒜与悬崖","苹果与湖","直指","红枣","辣椒","韩方","Pepper country"],"south-chungcheong":["核桃饼","血肠","百济与栗子","百济古都","泥浆节","人参","牡蛎","海滩","Hot springs","Gyeryongsan mountain","Strawberries"],"north-jeolla":["拌饭","辣椒酱","奶酪","覆盆子","复古街与面包店","春香传","马耳山","Baekje Mireuksa site","Golden rice plains","Naejangsan autumn leaves"],"south-jeolla":["夜海","绿茶","血蚶","竹林","湿地","小章鱼","黄花鱼干","鲍鱼","牛骨汤","火车村与玫瑰","Baegyangsa Temple","Jirisan & sansuyu blossoms"],"north-gyeongsang":["新罗历史","炖鸡与鲭鱼","雪蟹","风干鱼与日出","紫菜包饭","香瓜","柿子","五味子","丰基人参","Snow crab & hot springs","Garlic","Grapes & stargazing","College town"],"south-gyeongsang":["牡蛎","冷面与灯会","海岛花园","大蒜与梯田","绿茶","樱花","海印寺","Yeongnamnu pavilion","Gaya kingdom","Masan fish market"],jeju:["黑猪","橘子","日出峰","登山","度假村","翡翠海滩","海女"],"ulleung-dokdo":["鱿鱼","韩国最东端"]}
 };
 
-const EN={brands:"Brand spots to visit",search:"Search a food, town or sight — e.g. gimbap, DMZ, oysters",back:"← All of Korea",korea:"Korea",whereTo:"Where to?",homeIntro:"Pick a region on the map or below. Each one opens what it's famous for, then the towns inside it.",famous:"Famous for — tap a town",eatAll:"Where locals eat",eatIn:"Eat in {x}",see:"Must-see",stay:"Where to stay",go:"Getting there",proj:"Big projects",near:"Find nearby",try:"Try this",spec:"Local specialties",showAll:"Show all {n}",showFewer:"Show fewer",all:"All",eatNote:"Tap a name to open it on Naver Map. Long-running local favourites; check opening hours before you go.",nopicks:"No picks inside {x} yet — showing all of {r}.",nearNote:"Opens Naver Map around {x} — or around your hotel.",stayPh:"Your hotel or address (optional)",projNote:"Only government-approved or under-construction projects are listed. Status checked December 2026; years are official targets and can change.",ktx:"Book KTX train",flights:"Find flights",ferry:"Ferry info",tours:"Tours & tickets",book:"Book →",openMap:"Open on map",photos:"See photos",photoNote:"Photos open on the web; licensed photos will appear here in a later version.",kRegion:"Region",kTown:"Town",kSight:"Sight",kEat:"Eat",kProject:"Project",none:"No match — try a food, town or sight",enNote:"",foot1:"Some booking links may be affiliate links: we may earn a commission at no extra cost to you. Bookings are made on the partner’s site.",foot2:"",tip:"Tap a region or city"};
+const EN={brands:"Brand spots to visit",search:"Search food, towns, sights",back:"← All of Korea",korea:"Korea",whereTo:"Where to?",homeIntro:"Pick a region on the map or below. Each one opens what it's famous for, then the towns inside it.",famous:"Famous for — tap a town",eatAll:"Where locals eat",eatIn:"Eat in {x}",see:"Must-see",stay:"Where to stay",go:"Getting there",proj:"Big projects",near:"Find nearby",try:"Try this",spec:"Local specialties",showAll:"Show all {n}",showFewer:"Show fewer",all:"All",eatNote:"Tap a name to open it on Naver Map. Long-running local favourites; check opening hours before you go.",nopicks:"No picks inside {x} yet — showing all of {r}.",nearNote:"Opens Naver Map around {x} — or around your hotel.",stayPh:"Your hotel or address (optional)",projNote:"Only government-approved or under-construction projects are listed. Status checked December 2026; years are official targets and can change.",ktx:"Book KTX train",flights:"Find flights",ferry:"Ferry info",tours:"Tours & tickets",book:"Book →",openMap:"Open on map",photos:"See photos",photoNote:"Photos open on the web; licensed photos will appear here in a later version.",kRegion:"Region",kTown:"Town",kSight:"Sight",kEat:"Eat",kProject:"Project",none:"No match — try a food, town or sight",enNote:"",foot1:"Some booking links may be affiliate links: we may earn a commission at no extra cost to you. Bookings are made on the partner’s site.",foot2:"",tip:"Tap a region or city"};
 const ST={ko:{Approved:"승인",Building:"공사 중",Planned:"계획",Bidding:"유치 추진",Event:"행사",Debated:"논의 중",Delayed:"지연",Done:"완료"},ja:{Approved:"承認済み",Building:"工事中",Planned:"計画中",Bidding:"誘致中",Event:"イベント",Debated:"議論中",Delayed:"遅延",Done:"完了"},zh:{Approved:"已批准",Building:"建设中",Planned:"规划中",Bidding:"申办中",Event:"活动",Debated:"讨论中",Delayed:"延期",Done:"已完成"}};
 let LANG='en';try{const s=localStorage.getItem('rm-lang');if(s==='ko')LANG=s;}catch(e){}
 if(LANG==='en'){const n=(navigator.language||'').slice(0,2);if(n==='ko'&&!(function(){try{return localStorage.getItem('rm-lang')}catch(e){return null}})())LANG=n;}
@@ -1124,8 +1126,9 @@ function runSearch(){const v=sIn.value.trim().toLowerCase();if(v.length<2){sOut.
  sOut.hidden=false;sIn.setAttribute('aria-expanded','true');}
 sIn.addEventListener('input',runSearch);
 sIn.addEventListener('focus',runSearch);
-sIn.addEventListener('keydown',e=>{if(e.key==='Enter'&&hits[0]){e.preventDefault();pick(0);}if(e.key==='Escape'){sOut.hidden=true;}});
-function pick(i){const h=hits[i];sOut.hidden=true;sIn.value='';sIn.blur();h.go();}
+sIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(hits.length===1){pick(0);return;}runSearch();const f=sOut.querySelector('button');if(f&&!sOut.hidden)f.focus();}if(e.key==='ArrowDown'){const f=sOut.querySelector('button');if(f&&!sOut.hidden){e.preventDefault();f.focus();}}if(e.key==='Escape'){sOut.hidden=true;}});
+sOut.addEventListener('keydown',e=>{const bs=[...sOut.querySelectorAll('button')];const i=bs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowDown'){e.preventDefault();(bs[i+1]||bs[i]).focus();}if(e.key==='ArrowUp'){e.preventDefault();(i>0?bs[i-1]:sIn).focus();}if(e.key==='Escape'){sOut.hidden=true;sIn.focus();}});
+function pick(i){const h=hits[i];sOut.hidden=true;sIn.blur();h.go();}
 sOut.addEventListener('click',e=>{const b=e.target.closest('[data-hit]');if(b)pick(+b.dataset.hit);});
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))sOut.hidden=true;});
 
@@ -1271,7 +1274,7 @@ function usLine(id){if(!USL[id])return '';const k=KO_();let d='';
  if(id!=='seoul'){const p=SPOTS[id][0];const mi=Math.round(hav(SEOUL_,[p[3],p[4]])*0.621*1.2/10)*10;
   if(id==='jeju'||id==='ulleung-dokdo')d=k?` · 서울에서 약 ${Math.round(mi*1.609/10)*10}km`:` · about ${mi} mi from Seoul`;
   else{const c=USDIST.slice(0,6).reduce((a,b)=>Math.abs(b[1]-mi)<Math.abs(a[1]-mi)?b:a);d=k?` · 서울에서 약 ${Math.round(mi*1.609/10)*10}km`:` · about ${mi} mi from Seoul, like ${c[0]}`;}}
- return `<p class="us">🇺🇸 ${esc(k?USL[id][1]:USL[id][0])}${esc(d)}</p>`;}
+ return `<p class="us"><span class="usb">US</span> ${esc(k?USL[id][1]:USL[id][0])}${esc(d)}</p>`;}
 const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
 function sayKo(txt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ko-KR';u.rate=.8;speechSynthesis.speak(u);}catch(e){}}
 let PASS=[];try{PASS=JSON.parse(localStorage.getItem('rm-pass')||'[]')||[];}catch(e){}
@@ -1311,7 +1314,7 @@ function setEra(f){window.RM_FUT=f;document.querySelectorAll('[data-era]').forEa
 function timelineHTML(){const k=KO_();const rows=PGEO.map(g=>({g,p:PROJ[g[0]][g[1]]})).filter(x=>x.p).sort((a,b)=>(a.g[4]||9999)-(b.g[4]||9999));
  return `<div class="tl">${rows.map(({g,p})=>`<button class="tlr" type="button" data-region="${g[0]}"><span class="ty">${g[4]||(KO_()?'미정':'TBD')}</span><span class="tb"><b>${esc(p[0])}</b><small>${esc(rg(g[0],0))} · ${esc(p[3])}</small></span><span class="st st-${p[4].toLowerCase()}">${esc(stt(p[4]))}</span></button>`).join('')}</div><p class="note">${esc(t('projNote'))}</p>`;}
 window.homeExtras=function(){const k=KO_();
- const feats=`<div class="feats"><button type="button" data-open="ai" class="fai"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>${k?'여행 경로 짜기 · 3개 비교':'Plan my route · compare 3'}</button><button type="button" data-open="story"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 9.5l3 2.5-3 2.5z"/></svg></span>${k?'스와이프로 둘러보기':'Swipe Korea'}</button><button type="button" data-open="pass"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1 1-2M12 7c0-1 1-1 1-2M16 7c0-1 1-1 1-2"/></svg></span>${k?'음식 여권':'Food passport'} <span>${PASS.length}/18</span></button><button type="button" data-open="k101"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>${k?'첫 한국 여행 가이드':'Korea 101'}</button><button type="button" data-open="ktx"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4M9 14h.01M15 14h.01"/></svg></span>${k?'KTX로 가는 곳':'KTX towns'}</button><button type="button" data-open="quest"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></span>${k?'퀘스트 (데모)':'Quest (demo)'}</button></div>`;
+ const feats=`<div class="feats"><button type="button" data-open="ai" class="fai"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>${k?'여행 경로 짜기 · 3개 비교':'Plan my route · compare 3'}</button><button type="button" data-open="story"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 9.5l3 2.5-3 2.5z"/></svg></span>${k?'스와이프로 둘러보기':'Swipe Korea'}</button><button type="button" data-open="pass"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1 1-2M12 7c0-1 1-1 1-2M16 7c0-1 1-1 1-2"/></svg></span>${k?'음식 여권':'Food passport'} <span>${PASS.length}/18</span></button><button type="button" data-open="k101"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>${k?'첫 한국 여행 가이드':'Korea 101'}</button><button type="button" data-open="ktx"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4M9 14h.01M15 14h.01"/></svg></span>${k?'KTX로 가는 곳':'KTX towns'}</button><button type="button" data-open="quest"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></span>${k?'루트마크 퀘스트':'Routemark Quest'}</button></div><div class="follow"><a href="https://www.youtube.com/@Routemarkk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube</a><a href="https://www.instagram.com/routemarkk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a><button type="button" data-partner="1">${k?'지자체·기업 파트너 문의':'For governments & partners'}</button></div>`;
  const fut=window.RM_FUT?`<div class="pb"><h3 class="sh">${k?'Korea 2030: 지금 만들어지는 한국':'Korea 2030: what Korea is building'}</h3><p class="lead">${k?'지도의 보라색 점은 정부 승인을 받았거나 공사 중인 공항·철도·박람회예요. 눌러서 지역의 역점사업을 보세요.':'Purple dots are approved or under-construction airports, rail lines and expos. Tap one to see that region’s big projects.'}</p>${timelineHTML()}</div>`:'';
  return `<div class="pb">${feats}</div>${fut}`;};
 /* Modals */
@@ -1525,49 +1528,77 @@ const RP=[
 ["south-gyeongsang","Tongyeong",34.85,128.43,"beach food nature","Cable car, Dongpirang murals and oysters","케이블카, 동피랑 벽화마을, 굴"],
 ["south-gyeongsang","Geoje",34.88,128.62,"beach nature","Windy Hill and Oedo garden island","바람의 언덕과 외도 보타니아"],
 ["south-gyeongsang","Namhae",34.84,127.89,"nature offbeat","German village and Daraengi rice terraces","독일마을과 다랭이마을"],
-["jeju","Seogwipo",33.25,126.56,"nature beach","Fly to Jeju: waterfalls and Olle trail walks","제주로 비행: 폭포와 올레길"],
+["jeju","Seogwipo",33.25,126.56,"nature beach star","Waterfalls and Olle trail walks","정방·천지연 폭포와 올레길"],
+["jeju","Jeju City",33.50,126.53,"food kculture","Dongmun night market and Yongduam rock","동문시장 야시장과 용두암"],
+["jeju","Hallasan",33.36,126.53,"nature","Hike Hallasan, Korea's highest peak","한라산 등반"],
+["jeju","Hyeopjae",33.39,126.24,"beach","Hyeopjae beach and Hallim park","협재해변과 한림공원"],
+["jeju","Jungmun",33.25,126.41,"beach kculture","Jungmun resort and Jusangjeolli lava cliffs","중문 관광단지와 주상절리"],
+["jeju","Gujwa",33.52,126.85,"offbeat nature","Manjanggul lava tube and Woljeong beach","만장굴과 월정리 해변"],
+["incheon","Ganghwa",37.75,126.49,"history offbeat","Ganghwa dolmens and island temples","강화 고인돌과 섬 사찰"],
+["gyeonggi","Gapyeong",37.83,127.51,"nature kculture","Petite France and the Garden of Morning Calm","쁘띠프랑스와 아침고요수목원"],
+["gyeonggi","Icheon",37.27,127.44,"offbeat food","Ceramic village and Icheon rice meals","도자기 마을과 이천쌀밥"],
+["gangwon","Jeongseon",37.38,128.66,"nature offbeat","Five-day market and the skywalk","정선 5일장과 스카이워크"],
+["gangwon","Yangyang",38.08,128.62,"beach nature","Surf beaches and Naksansa temple","서핑 해변과 낙산사"],
+["daejeon",null,36.35,127.38,"food offbeat","Sungsimdang bakery and Yuseong hot springs","성심당과 유성온천"],
+["north-chungcheong","Chungju",36.99,127.93,"nature","Chungju Lake cruise","충주호 유람선"],
+["north-jeolla","Gunsan",35.97,126.74,"history offbeat","1930s old-town streets and Lee Sung-dang bakery","근대 거리와 이성당"],
+["north-jeolla","Namwon",35.42,127.39,"history nature","Gwanghallu garden and the Jirisan foothills","광한루원과 지리산 자락"],
+["south-jeolla","Mokpo",34.81,126.39,"food beach","Sea cable car and fresh octopus","해상케이블카와 낙지"],
+["south-jeolla","Boseong",34.77,127.08,"nature","Green tea terraces","보성 녹차밭"],
+["south-jeolla","Wando",34.31,126.76,"beach offbeat","Island ferries and abalone","섬 여행과 전복"],
+["south-jeolla","Gurye",35.20,127.46,"nature","Jirisan and Hwaeomsa temple","지리산과 화엄사"],
+["north-gyeongsang","Pohang",36.02,129.34,"beach food","Homigot sunrise and Jukdo market","호미곶 일출과 죽도시장"],
+["north-gyeongsang","Mungyeong",36.59,128.19,"history nature kculture","Saejae pass and the drama-set village","문경새재와 드라마 촬영장"],
+["north-gyeongsang","Yeongju",36.81,128.62,"history","Buseoksa temple and Sosu seowon","부석사와 소수서원"],
+["south-gyeongsang","Hadong",35.07,127.75,"nature offbeat","Wild tea fields and Hwagae market","야생차밭과 화개장터"],
+["south-gyeongsang","Hapcheon",35.57,128.17,"history","Haeinsa and the Tripitaka Koreana","해인사와 팔만대장경"],
+["south-gyeongsang","Jinhae",35.13,128.71,"nature","Cherry blossom streets (spring)","벚꽃 거리 (봄)"],
+["ulsan",null,35.54,129.31,"nature beach","Taehwagang bamboo forest and Daewangam","태화강 십리대숲과 대왕암"],
 ["jeju","Seongsan",33.46,126.94,"nature beach offbeat","Seongsan sunrise peak and haenyeo divers","성산일출봉과 해녀"]
 ];
-const RP2={seoul:["Hongdae, Seongsu cafés and the Han River at night","홍대, 성수 카페, 한강 야경"],busan:["Gwangalli bridge at night and Haedong Yonggungsa","광안리 야경과 해동용궁사"]};
+const RP2={seoul:["Hongdae, Seongsu cafés and the Han River at night","홍대, 성수 카페, 한강 야경"],busan:["Gwangalli bridge at night and Haedong Yonggungsa","광안리 야경과 해동용궁사"],jeju:["Hamdeok beach and Saryeoni forest","함덕해변과 사려니숲길"],daegu:["Kim Gwang-seok street and Donghwasa temple","김광석길과 동화사"],cheongju:["Cheongnamdae presidential villa","청남대"],muan:["Mudeungsan and the 5·18 memorial sites","무등산과 5·18 기념 공간"]};
+const RPS={seoul:["seoul",null,"Seoul (Incheon·Gimpo)","서울 (인천·김포)"],busan:["busan",null,"Busan (Gimhae)","부산 (김해)"],jeju:["jeju","Jeju City","Jeju","제주"],daegu:["daegu",null,"Daegu","대구"],cheongju:["north-chungcheong","Cheongju","Cheongju","청주"],muan:["gwangju",null,"Gwangju (Muan)","광주·전남 (무안)"]};
 const AIINT=[["food","Food","맛집","🍜"],["history","History","역사","🏯"],["nature","Nature","자연","⛰️"],["kculture","K-culture","K-컬처","🎤"],["beach","Beaches","바다","🌊"],["offbeat","Hidden gems","숨은 명소","🧭"]];
 const RPN={food:["Food trail","맛집 여행"],history:["History & heritage","역사 여행"],nature:["Nature escape","자연 여행"],kculture:["K-culture","K-컬처 여행"],beach:["Coast & beaches","바다 여행"],offbeat:["Hidden Korea","숨은 한국"]};
 let AIRES=null,AISEL={days:5,start:"seoul",ints:["food","history"]};
 const regName=id=>R[id]?(KO_()?R[id].ko:R[id].en):id;
 const townOK=(id,t)=>t&&SPOTS[id]&&SPOTS[id].some(s=>s[0]===t);
 const rpKm=(a,b)=>{const r=Math.PI/180,x=(b[3]-a[3])*r*Math.cos((a[2]+b[2])/2*r),y=(b[2]-a[2])*r;return Math.sqrt(x*x+y*y)*6371;};
-function planRoutes(){const {days,start,ints}=AISEL;const st=RP.find(p=>p[0]===start&&!p[1]);
+function planRoutes(){const {days,start,ints}=AISEL;const sp=RPS[start];const st=RP.find(p=>p[0]===sp[0]&&p[1]===sp[1]);const fromJ=st[0]==='jeju';
  const lim=days<=3?230:days<=5?380:9999;const pick=ints.length?ints:['food','history','nature'];
- const focus=[...new Set(pick.concat(['food','history','nature','kculture','beach','offbeat']))].slice(0,3);
+ const focus=[...new Set(pick.concat(['food','history','nature','kculture','beach','offbeat']))];
  const used={};const out=[];
  focus.forEach(f=>{
-  const cand=RP.filter(p=>p!==st&&!(p[0]==='jeju'&&days<7)&&rpKm(st,p)<=lim).map(p=>{const tg=p[4].split(' ');
+  const cand=RP.filter(p=>p!==st&&(fromJ?(p[0]==='jeju'||(days>=7&&rpKm(st,p)<=400)):(!(p[0]==='jeju'&&days<7)&&rpKm(st,p)<=lim))).map(p=>{const tg=p[4].split(' ');
    let s=(tg.includes(f)?3:0)+(tg.includes('star')?0.8:0)+pick.reduce((a,i)=>a+(i!==f&&tg.includes(i)?0.5:0),0)-(used[p[0]+p[1]]||0)*2.5-rpKm(st,p)/300;return [s,p];})
    .sort((a,b)=>b[0]-a[0]);
   const n=days-1-(days>=5?1:0);let chosen=cand.slice(0,n).map(x=>x[1]);
-  if(chosen.some(p=>p[0]==='jeju'))chosen=chosen.filter(p=>p[0]!=='jeju').slice(0,n-2).concat(RP.filter(p=>p[0]==='jeju'));
-  let cur=st;const ordered=[];const left=chosen.filter(p=>p[0]!=='jeju');
+  if(fromJ){const jj=cand.filter(x=>x[1][0]==='jeju').map(x=>x[1]),mm=cand.filter(x=>x[1][0]!=='jeju').map(x=>x[1]);chosen=days>=7?jj.slice(0,3).concat(mm.slice(0,n-3)):jj.slice(0,n);}
+  else if(chosen.some(p=>p[0]==='jeju'))chosen=chosen.filter(p=>p[0]!=='jeju').slice(0,n-2).concat(cand.filter(x=>x[1][0]==='jeju').slice(0,2).map(x=>x[1]));
+  let cur=st;const ordered=[];const isJ=p=>p[0]==='jeju';const left=chosen.filter(p=>isJ(p)===fromJ);
   while(left.length){left.sort((a,b)=>rpKm(cur,a)-rpKm(cur,b));cur=left.shift();ordered.push(cur);}
-  chosen.filter(p=>p[0]==='jeju').forEach(p=>ordered.push(p));
+  const rest=chosen.filter(p=>isJ(p)!==fromJ);cur=rest.length?rest.slice().sort((a,b)=>rpKm(cur,a)-rpKm(cur,b))[0]:cur;while(rest.length){rest.sort((a,b)=>rpKm(cur,a)-rpKm(cur,b));cur=rest.shift();ordered.push(cur);}
   const d=[[st[0],null,st[5],st[6]]];if(days>=5)d.push([st[0],null,RP2[start][0],RP2[start][1]]);
-  ordered.forEach(p=>{used[p[0]+p[1]]=(used[p[0]+p[1]]||0)+1;d.push([p[0],p[1],p[5],p[6]]);});
+  let prev=st;ordered.forEach(p=>{used[p[0]+p[1]]=(used[p[0]+p[1]]||0)+1;const fly=isJ(p)!==isJ(prev);prev=p;d.push([p[0],p[1],(fly?'✈️ Fly · ':'')+p[5],(fly?'✈️ 비행기 이동 · ':'')+p[6]]);});
   const tops=ordered.slice(0,3).map(p=>p[1]||R[p[0]].en);const topsK=ordered.slice(0,3).map(p=>p[1]?(SPOTS[p[0]].find(s=>s[0]===p[1])||[0,p[1]])[1]:R[p[0]].ko);
   out.push({n:RPN[f],v:[tops.join(' · '),topsK.join(' · ')],d:d.slice(0,days)});});
- return out;}
+ const seen=new Set();return out.filter(r=>{const k=r.d.map(x=>x[0]+x[1]).join();if(seen.has(k))return false;seen.add(k);return true;});}
+let AIMORE=false;
 function aiCol(rt,ai){const k=KO_();
  const days=rt.d.map((x,i)=>{const [id,town,en,ko]=x;const ktx=townOK(id,town)?window.ktxTown&&window.ktxTown(id,[town]):(typeof ktxOf==='function'?ktxOf(id).some(q=>!q[1]):false);
   const label=town?(k?(SPOTS[id].find(s=>s[0]===town)||[0,town])[1]:town):regName(id);
   const quest=id==='busan';
   return `<li><span class="dn">${k?(i+1)+'일':'Day '+(i+1)}</span><div><b><button type="button" class="aigo" data-aigo="${esc(id+'|'+(town||''))}">${esc(label)}</button>${town?`<small> · ${esc(regName(id))}</small>`:''}</b><p>${esc(k?ko:en)}</p><div class="tags">${ktx?'<i class="tg k">KTX</i>':''}${quest?`<i class="tg q">${k?'퀘스트':'Quest'}</i>`:''}</div></div></li>`;}).join('');
  return `<article class="aic"><div class="ah"><b>${esc(rt.n[k?1:0])}</b><span>${esc(rt.v[k?1:0])}</span>${ai?`<em>${k?'AI 생성':'AI draft'}</em>`:''}</div><ol>${days}</ol><button type="button" class="aisave" data-aisave="${esc(JSON.stringify(rt.d.map(x=>[x[0],x[1]])))}">${k?'+ 내 동선에 담기':'+ Save to My trip'}</button></article>`;}
-function aiRender(){const d=document.getElementById('aiplan');if(!d)return;const k=KO_();const list=AIRES||planRoutes();
- d.querySelector('.aires').innerHTML=`<p class="aih">${AIRES?(k?'✨ AI가 새로 짠 경로 3개예요.':'✨ Three new routes made by AI.'):(k?`${AISEL.days}일 추천 경로 3개`:`3 routes for ${AISEL.days} days`)}</p><div class="aigrid">${list.map(r=>aiCol(r,!!AIRES)).join('')}</div><p class="note">${k?'도시 이름을 누르면 지도에서 열려요 · KTX = KTX가 서는 곳 · 퀘스트 = 지자체 인증 퀘스트 · 열차 시간은 코레일에서 확인하세요.':'Tap a place to open it on the map · KTX = has a KTX stop · Quest = city-verified quest · Check train times on Korail.'}</p>`;}
+function aiRender(){const d=document.getElementById('aiplan');if(!d)return;const k=KO_();const all=AIRES||planRoutes();const list=AIRES||AIMORE?all:all.slice(0,3);
+ d.querySelector('.aires').innerHTML=`<p class="aih">${AIRES?(k?'✨ AI가 새로 짠 경로 3개예요.':'✨ Three new routes made by AI.'):(k?`${AISEL.days}일 추천 경로 ${list.length}개`:`${list.length} routes for ${AISEL.days} days`)}</p><div class="aigrid">${list.map(r=>aiCol(r,!!AIRES)).join('')}</div>${!AIRES&&all.length>list.length?`<button type="button" id="aimore">${k?`경로 더 보기 (+${all.length-list.length})`:`More routes (+${all.length-list.length})`}</button>`:''}<p class="note">${k?'도시 이름을 누르면 지도에서 열려요 · KTX = KTX가 서는 곳 · 퀘스트 = 지자체 인증 퀘스트 · 열차 시간은 코레일에서 확인하세요.':'Tap a place to open it on the map · KTX = has a KTX stop · Quest = city-verified quest · Check train times on Korail.'}</p>`;}
 async function aiRun(btn){const k=KO_();const st=document.getElementById('aistat');
  const sample=await (window.claude&&window.claude.use?window.claude.use("sample").catch(()=>null):null);
  if(!sample){btn.hidden=true;st.textContent='';return;}
  const ids=order.filter(id=>id!=='ulleung-dokdo');
  const towns=ids.map(id=>id+': '+SPOTS[id].map(s=>s[0]).join(', ')).join('\n');
  const ints=AISEL.ints.map(i=>AIINT.find(x=>x[0]===i)[1]).join(', ')||'anything';
- const prompt=`You plan trips in South Korea for first-time visitors from the US. Make 3 clearly different routes for a ${AISEL.days}-day trip starting in ${R[AISEL.start].en}. Interests: ${ints}. One stop per day, realistic travel by KTX/bus, no backtracking.
+ const prompt=`You plan trips in South Korea for first-time visitors from the US. Make 3 clearly different routes for a ${AISEL.days}-day trip, landing at ${RPS[AISEL.start][2]} airport. Interests: ${ints}. One stop per day, realistic travel by KTX/bus, no backtracking.
 Use ONLY these region ids and town names (town may be null for the region's main city):
 ${towns}
 Return JSON only: {"routes":[{"name_en":"","name_ko":"","vibe_en":"","vibe_ko":"","days":[{"region":"<id>","town":"<town or null>","plan_en":"<max 12 words>","plan_ko":"<max 30 chars>"}]}]} with exactly ${AISEL.days} days each.`;
@@ -1579,7 +1610,7 @@ Return JSON only: {"routes":[{"name_en":"","name_ko":"","vibe_en":"","vibe_ko":"
  finally{btn.disabled=false;}}
 function aiChips(){const k=KO_();const c=(attr,val,on,label)=>`<button type="button" ${attr}="${val}" aria-pressed="${on}">${label}</button>`;
  return `<div class="aistep"><b>${k?'① 며칠 여행해요?':'① How many days?'}</b><div class="aiints">${[3,5,7].map(n=>c('data-aidays',n,AISEL.days===n,k?n+'일':n+' days')).join('')}</div></div>
- <div class="aistep"><b>${k?'② 어디로 도착해요?':'② Where do you land?'}</b><div class="aiints">${[['seoul','Seoul (Incheon)','서울 (인천공항)'],['busan','Busan (Gimhae)','부산 (김해공항)']].map(s=>c('data-aistart',s[0],AISEL.start===s[0],k?s[2]:s[1])).join('')}</div></div>
+ <div class="aistep"><b>${k?'② 어느 공항으로 도착해요?':'② Which airport do you land at?'}</b><div class="aiints">${Object.keys(RPS).map(id=>c('data-aistart',id,AISEL.start===id,'✈️ '+(k?RPS[id][3]:RPS[id][2]))).join('')}</div></div>
  <div class="aistep"><b>${k?'③ 뭐가 좋아요? (여러 개 OK)':'③ What do you like? (pick any)'}</b><div class="aiints">${AIINT.map(i=>c('data-aiint',i[0],AISEL.ints.includes(i[0]),i[3]+' '+(k?i[2]:i[1]))).join('')}</div></div>`;}
 function openAI(){const k=KO_();const d=mkModal('aiplan',k?'여행 경로 짜기':'Plan my route',true);d.querySelector('.mbox').classList.add('xwide');AIRES=null;
  const canAI=!!(window.claude&&window.claude.use);
@@ -1589,11 +1620,12 @@ function openAI(){const k=KO_();const d=mkModal('aiplan',k?'여행 경로 짜기
  <div class="aires"></div></div>`;
  aiRender();openM(d);}
 window.openAI=openAI;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-aiint],[data-aidays],[data-aistart],#airun,[data-aigo],[data-aisave]');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aiint],[data-aidays],[data-aistart],#airun,#aimore,[data-aigo],[data-aisave]');if(!b)return;
+ if(b.id==='aimore'){AIMORE=true;aiRender();return;}
  if(b.dataset.aiint||b.dataset.aidays||b.dataset.aistart){
   if(b.dataset.aiint){const v=b.dataset.aiint;AISEL.ints=AISEL.ints.includes(v)?AISEL.ints.filter(x=>x!==v):AISEL.ints.concat(v);}
   if(b.dataset.aidays)AISEL.days=+b.dataset.aidays;if(b.dataset.aistart)AISEL.start=b.dataset.aistart;
-  AIRES=null;const d=document.getElementById('aiplan');d.querySelector('.aichips').innerHTML=aiChips();aiRender();return;}
+  AIRES=null;AIMORE=false;const d=document.getElementById('aiplan');d.querySelector('.aichips').innerHTML=aiChips();aiRender();return;}
  if(b.id==='airun'){aiRun(b);return;}
  if(b.dataset.aigo){const [id,t]=b.dataset.aigo.split('|');document.getElementById('aiplan').hidden=true;const i=t?SPOTS[id].findIndex(s=>s[0]===t):-1;select(id,i>=0?i:null);return;}
  if(b.dataset.aisave){const arr=JSON.parse(b.dataset.aisave);const seen=new Set();arr.forEach(([id,t])=>{const key=id+'|'+(t||'');if(seen.has(key))return;seen.add(key);const s=t&&SPOTS[id].find(q=>q[0]===t);
@@ -1680,6 +1712,20 @@ footer{background:var(--surf)}
 @media(max-width:860px){.mapbox,.panel{height:auto}}
 
 </style>
+<style id="dodifix">
+html[lang=ko] #partner .pen,html[lang=ko] #partner hr{display:none}
+html:not([lang=ko]) #partner [lang=ko],html:not([lang=ko]) #partner hr{display:none}
+#partner .pmail{display:flex;flex-wrap:wrap;gap:8px}
+.porder{display:grid;gap:6px;margin:16px 0 10px;padding:16px;border-radius:18px;background:linear-gradient(120deg,#fff3ef,#f1edff);border:1px solid #f3d3ca}
+.porder b{font-size:17px}.porder span{font-size:14.5px;color:#3b4460;line-height:1.45}
+.porder .pform{justify-self:start;margin-top:4px;background:#D63E28;color:#fff!important;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 18px;min-height:44px;display:inline-flex;align-items:center}
+.follow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.follow a,.follow button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:14px;font-weight:700;color:#1F3FD1;background:#fff;border:1px solid #d9dff0;border-radius:999px;padding:8px 14px;min-height:40px;text-decoration:none;cursor:pointer}
+.follow button{color:#D63E28;border-color:#f3d3ca}
+.follow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.usb{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;color:#fff;background:linear-gradient(90deg,#1F3FD1 50%,#D63E28 50%);border-radius:5px;padding:2px 6px;vertical-align:1px}
+.mapbox::after{z-index:3;background:rgba(8,16,48,.55);padding:6px 10px;border-radius:999px;left:16px!important;bottom:16px!important;color:rgba(255,255,255,.8)!important}
+</style>
 <style id="aicss">
 .mbox.xwide{max-width:1040px!important}
 .feats button.fai{grid-column:1/-1!important;background:linear-gradient(120deg,#1F3FD1,#7d1f6e 70%,#D63E28)!important;color:#fff!important;font-size:16px}
@@ -1694,7 +1740,7 @@ footer{background:var(--surf)}
 .aiints button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:#0f1630;border-radius:999px;padding:8px 14px;min-height:40px}
 .aiints button[aria-pressed=true]{background:#1F3FD1;border-color:#1F3FD1;color:#fff}
 #airun{min-height:42px;font:inherit;font-size:14px;font-weight:700;background:#fff;color:#5b3fd0;border:1.5px solid #cfc4ff;border-radius:999px;padding:8px 16px;cursor:pointer}#airun:disabled{opacity:.6}
-.aistep{margin:10px 0 2px}.aistep>b{display:block;font-size:14.5px;margin-bottom:6px}.aistep .aiints{margin:0 0 6px}.airow{margin:8px 0 2px}
+.aistep{margin:10px 0 2px}.aistep>b{display:block;font-size:14.5px;margin-bottom:6px}.aistep .aiints{margin:0 0 6px}.airow{margin:8px 0 2px}#aimore{display:block;margin:12px auto 0;font:inherit;font-size:15px;font-weight:700;background:#1F3FD1;color:#fff;border:0;border-radius:999px;padding:11px 22px;min-height:44px;cursor:pointer}
 .aih{font-weight:700;margin:18px 0 10px}
 .aigrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:820px){.aigrid{grid-template-columns:minmax(0,1fr)}}
