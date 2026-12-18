@@ -83,7 +83,7 @@ window.RM_MONEY={
   'expedia.com':{wrap:''},                         /* Expedia Group affiliate deep link with {u} */
   'hotels.com':{wrap:''}
  },
- analytics:{goatcounter:'',ga4:''},                /* e.g. goatcounter:'routemark', ga4:'G-XXXXXXX' */
+ analytics:{gtm:'GTM-TZH3ND6L',ga4:'',goatcounter:''}, /* Google Tag Manager container; ga4:'G-XXXXXXX' only if not set up inside GTM */
  pay:{shorts:''},                                  /* Stripe Payment Link for the $490 Shorts pack */
  newsletter:{action:''}                            /* form action URL (e.g. Buttondown/beehiiv embed) */
 };
@@ -92,8 +92,9 @@ const M=window.RM_MONEY,K=()=>document.documentElement.lang==='ko'||(typeof LANG
 const esc_=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const live=/(^|\.)routemark\.kr$/.test(location.hostname);
 /* analytics */
-function track(name,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:title||name,event:true});if(window.gtag)gtag('event',name.split(':')[0],{label:name,title:title||''});}catch(e){}}
+function track(name,title){try{if(window.dataLayer&&M.analytics.gtm)dataLayer.push({event:'rm_event',rm_name:name,rm_type:name.split(':')[0],rm_title:title||''});if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:title||name,event:true});if(window.gtag)gtag('event',name.split(':')[0],{label:name,title:title||''});}catch(e){}}
 window.rmTrack=track;
+if(live&&/^GTM-[A-Z0-9]+$/.test(M.analytics.gtm)){window.dataLayer=window.dataLayer||[];dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+M.analytics.gtm;document.head.appendChild(s);}
 if(live&&M.analytics.goatcounter){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+M.analytics.goatcounter+'.goatcounter.com/count';document.head.appendChild(s);}
 if(live&&M.analytics.ga4){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+M.analytics.ga4;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',M.analytics.ga4);}
 /* affiliate rewriting: applied to any outbound link just before it opens */
