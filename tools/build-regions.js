@@ -9,6 +9,7 @@ const at=src.indexOf('\nconst order=');const end=src.indexOf('\n',at+1);
 if(at<0)throw new Error('order not found');
 const patched=src.slice(0,end)+hook+src.slice(end);
 const money=(src.match(/<script id="rm-money">[\s\S]*?<\/script>/)||[''])[0];
+const form=(src.match(/https:\/\/docs\.google\.com\/forms\/[^"'\s<]+/)||[''])[0];
 const icon=(src.match(/<link rel="icon"[^>]*>/)||[''])[0];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc=encodeURIComponent;
@@ -66,7 +67,7 @@ header{background:#081243;color:#fff}header .w{display:flex;align-items:center;j
 .w{max-width:920px;margin:0 auto;padding:0 20px}
 .hero{background:linear-gradient(140deg,#ff6b4a 0%,#D63E28 38%,#7d1f6e 75%,#1F3FD1 120%);color:#fff;padding:40px 0 48px}
 .crumb{font-size:14px;color:#ffe7df}.crumb a{color:#fff}
-h1{font:700 clamp(40px,7vw,64px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:10px 0 6px}h1 .ko{font-size:.45em;font-weight:600;opacity:.85;margin-left:8px}
+h1{font:700 clamp(40px,7vw,64px)/1.05 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:10px 0 6px}h1 .ko{font-size:.45em;font-weight:600;color:#ffe0d6;margin-left:8px}
 .sig{display:inline-block;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px}
 .hero p{max-width:640px;font-size:18px;color:#fff1ec}
 .btn{display:inline-block;padding:11px 18px;border-radius:999px;font-weight:600;text-decoration:none;margin:6px 8px 0 0}
@@ -109,7 +110,7 @@ ${towns?`<section><h2>Towns to know in ${esc(n)}</h2><ul class="l">${towns}</ul>
 </div></section>
 ${proj?`<section><h2>What ${esc(n)} is building</h2><ul class="l">${proj}</ul></section>`:''}
 ${g?`<section><h2>Official info</h2><dl class="facts"><div><dt>Government</dt><dd>${esc(g[0])}</dd></div><div><dt>Leader</dt><dd>${esc(g[4])}</dd></div><div><dt>Population</dt><dd>${esc(g[6])}</dd></div><div><dt>Area</dt><dd>${esc(g[7])}</dd></div></dl><p>${esc(g[12]||'')}</p><p>${g[10]?`<a href="${esc(g[10])}" rel="noopener" target="_blank">Official website ↗</a>`:''} ${g[11]?` · <a href="${esc(g[11])}" rel="noopener" target="_blank">Tourism site ↗</a>`:''}</p><p class="ko" style="font-size:13px">Leaders elected June 2026; population rounded (2025). Checked December 2026.</p></section>`:''}
-<section class="partner"><h2>Represent ${esc(n)}?</h2><p>Feature ${esc(n)}’s flagship projects, local products, companies and investment opportunities in clear English, with Shorts on Routemark’s channels. ${esc(r.ko)}의 역점사업·특산품·기업을 영어로 소개합니다.</p><a class="btn" href="mailto:info@chaeumllc.com?subject=${enc('Routemark partnership: '+n)}">Partner with Routemark</a></section>
+<section class="partner"><h2>Represent ${esc(n)}?</h2><p>Feature ${esc(n)}’s flagship projects, local products, companies and investment opportunities in clear English, with Shorts on Routemark’s channels. ${esc(r.ko)}의 역점사업·특산품·기업을 영어로 소개합니다.</p><a class="btn" href="mailto:info@chaeumllc.com?subject=${enc('Routemark partnership: '+n)}">Partner with Routemark</a>${form?` <a class="btn" style="background:var(--card);color:var(--red)" href="${esc(form)}" rel="noopener" target="_blank">English Shorts pack · $490 ↗</a>`:''}</section>
 <section><h2>More of Korea</h2><nav class="others">${others}</nav></section>
 </main>
 <footer><div class="w">© 2026 Chaeum LLC · Routemark Korea · <a href="mailto:info@chaeumllc.com">info@chaeumllc.com</a><br>Some booking links are affiliate links: we may earn a commission at no extra cost to you. Bookings are made on the partner’s site. Info checked December 2026; confirm details before you travel.</div></footer>

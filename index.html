@@ -1857,20 +1857,18 @@ function addKitBtn(){document.querySelectorAll('.feats').forEach(f=>{if(f.queryS
  b.innerHTML=`<span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M4 12h16"/></svg></span>${k?'여행 준비물':'Travel essentials'}`;
  f.insertBefore(b,f.querySelector('[data-open="ktx"]'));});}
 addKitBtn();new MutationObserver(addKitBtn).observe(document.body,{childList:true,subtree:true});
-/* services in the partner dialog */
+/* services in the partner dialog (the $490 Shorts card already lives in the dialog itself) */
 const pb=document.querySelector('#partner .pbody');
-if(pb&&!pb.querySelector('.svc')){const pay=M.pay.shorts,mail='mailto:info@chaeumllc.com?subject=';
+if(pb&&!pb.querySelector('.svc')){const mail='mailto:info@chaeumllc.com?subject=';
+ const card=(t,pr,d,subj,btn,ko)=>`<div class="sv"><b>${t}</b><span class="pr">${pr}</span><small>${d}</small><a class="b2" href="${mail+encodeURIComponent(subj)}">${btn}</a></div>`;
  const s=document.createElement('div');s.className='svc';
- s.innerHTML=`<h3>Services</h3><div class="svcg">
- <div class="sv"><b>English Shorts pack</b><span class="pr">$490</span><small>Your existing videos re-edited into 3 English vertical Shorts for YouTube, Instagram and TikTok.</small><a class="b1" href="${pay?esc_(pay):mail+encodeURIComponent('Shorts pack $490')}"${pay?' target="_blank" rel="noopener"':''}>${pay?'Order now':'Request'}</a></div>
- <div class="sv"><b>Official Region Partner</b><span class="pr">Annual</span><small>Featured placement, partner badge, flagship projects in English and a Shorts series. Ask for rates.</small><a class="b2" href="${mail+encodeURIComponent('Official Region Partner')}">Ask for rates</a></div>
- <div class="sv"><b>Brand spot</b><span class="pr">Monthly</span><small>Korean products and companies featured in “Made in” cards and Shorts for US buyers.</small><a class="b2" href="${mail+encodeURIComponent('Brand spot')}">Ask for rates</a></div></div>
- <p class="note" lang="ko">서비스: 영어 쇼츠 패키지 $490 (기존 영상 → 영어 세로 쇼츠 3편), 지자체 공식 파트너(연간), 브랜드 스팟(월간). 요금은 문의 주세요.</p>`;
- const hr=pb.querySelector('hr');pb.insertBefore(s,hr||null);
- s.addEventListener('click',e=>{const a=e.target.closest('a');if(a)track('lead:'+a.textContent.trim().toLowerCase().replace(/\s+/g,'-'));});}
+ s.innerHTML=`<div class="pen"><h3>More ways to work with us</h3><div class="svcg">${card('Official Region Partner','Annual','Featured placement, partner badge, flagship projects in English and a Shorts series.','Official Region Partner','Ask for rates')}${card('Brand spot','Monthly','Korean products and companies featured in “Made in” cards and Shorts for US buyers.','Brand spot','Ask for rates')}</div></div>
+ <div lang="ko"><h3>다른 협업 방법</h3><div class="svcg">${card('지자체 공식 파트너','연간','지역 페이지 우선 노출, 파트너 배지, 역점사업 영어 소개와 쇼츠 시리즈.','루트마크 지자체 공식 파트너 문의','요금 문의')}${card('브랜드 스팟','월간','한국 제품과 기업을 "Made in" 카드와 쇼츠로 미국 바이어에게 소개.','루트마크 브랜드 스팟 문의','요금 문의')}</div></div>`;
+ const notes=pb.querySelectorAll(':scope > p.note');pb.insertBefore(s,notes.length?notes[notes.length-1]:null);
+ s.addEventListener('click',e=>{const a=e.target.closest('a');if(a)track('lead:'+(a.closest('.sv').querySelector('b').textContent.trim()));});}
 /* footer: advertise link + newsletter (only when configured) */
 const f1=document.getElementById('f1');
-if(f1&&!document.getElementById('fadv')){const a=document.createElement('button');a.type='button';a.className='flink';a.id='fadv';a.dataset.partner='1';a.textContent='Advertise · Services';f1.parentNode.insertBefore(a,f1);f1.parentNode.insertBefore(document.createTextNode(' '),f1);}
+if(f1&&!document.getElementById('fadv')){const a=document.createElement('button');a.type='button';a.className='flink';a.id='fadv';a.dataset.partner='1';a.textContent=K()?'광고 · 협업 문의':'Advertise · Services';new MutationObserver(()=>{a.textContent=K()?'광고 · 협업 문의':'Advertise · Services';}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});f1.parentNode.insertBefore(a,f1);f1.parentNode.insertBefore(document.createTextNode(' '),f1);}
 if(M.newsletter.action&&f1&&!document.getElementById('nl')){const f=document.createElement('form');f.id='nl';f.method='post';f.action=M.newsletter.action;f.target='_blank';
  f.innerHTML=`<label for="nle">${K()?'한국 지역 소식 받기 (월 2회)':'Korea regions, twice a month'}</label><input id="nle" name="email" type="email" required placeholder="you@email.com"><button class="b1" type="submit">${K()?'구독':'Subscribe'}</button>`;
  f.addEventListener('submit',()=>track('lead:newsletter'));f1.parentNode.insertBefore(f,f1);}
