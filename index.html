@@ -850,8 +850,9 @@ const GL={en:["Official info","Government","Leader","Population","Area","Divisio
 ko:["지자체 정보","자치단체","단체장","인구","면적","행정구역","공식 홈페이지","관광 사이트","공식 로고(CI)와 상징물은 공식 홈페이지에서 볼 수 있습니다.","여행자 도움","단체장은 2026년 6월 지방선거 당선자, 인구는 2025년 기준 반올림입니다. 2026년 12월 확인. 최신 정보는 공식 홈페이지에서 확인하세요."],
 ja:["自治体情報","自治体","首長","人口","面積","行政区域","公式サイト","観光サイト","公式ロゴ（CI）とシンボルは公式サイトで確認できます。","旅行者サポート","首長は2026年6月の地方選挙で当選、人口は2025年の概数です。"],
 zh:["官方信息","地方政府","首长","人口","面积","行政区划","官方网站","旅游网站","官方标志（CI）和象征物请见官方网站。","游客帮助","首长为2026年6月地方选举当选者，人口为2025年约数。"]};
+const popKo=v=>{const m=/^([\d.]+) million$/.exec(v||'');return m?Math.round(+m[1]*100).toLocaleString('en-US')+'만 명':v;};
 function govHTML(id){const g=GOVD[GOVID[id]||id];if(!g)return '';const L=GL[LANG]||GL.en,k=LANG==='ko';const f=(a,b)=>k?b:a;
- const items=[[L[2],f(g[4],g[5])],[L[3],g[6]],[L[4],g[7]],[L[5],f(g[8],g[9])]].filter(x=>x[1]);
+ const items=[[L[2],f(g[4],g[5])],[L[3],k?popKo(g[6]):g[6]],[L[4],k?String(g[7]).replace(/^about /,'약 '):g[7]],[L[5],f(g[8],g[9])]].filter(x=>x[1]);
  const links=[[L[6],g[10]],[L[7],g[11]||'https://english.visitkorea.or.kr']].filter(x=>x[1]);
  return `<p class="govname">${esc(k?g[1]:g[0])}<small>${esc(k?g[0]:g[1])} · ${esc(f(g[2],g[3]))}</small></p><dl class="gov">${items.map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl><p class="lead">${esc(f(g[12],g[13]))}</p><div class="cats">${links.map(x=>`<a href="${x[1]}">${esc(x[0])} ↗</a>`).join('')}</div><p class="note">${esc(L[8])}</p><p class="sub">${esc(L[9])}</p><div class="help"><span>1330 ${esc(f('Korea Travel Hotline (English, 24/7)','관광통역안내 (외국어, 24시간)'))}</span><span>112 ${esc(f('Police','경찰'))}</span><span>119 ${esc(f('Fire & ambulance','화재·구급'))}</span></div><p class="note">${esc(L[10])}</p>`;}
 const BRANDS={
@@ -993,7 +994,7 @@ function boxFor(id){
  return padBox(b);}
 function padBox(b,mn=40){const ar=650/631;let w=b.width*1.3,h=b.height*1.3;w=Math.max(w,mn);h=Math.max(h,mn);if(w/h>ar)h=w/ar;else w=h*ar;return [b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h];}
 const OFF={r:[7,4,'start'],l:[-7,4,'end'],t:[0,-8,'middle'],b:[0,15,'middle']};
-function place(t,x,y,pos,s){const o=OFF[pos];t.setAttribute('x',x+o[0]*s);t.setAttribute('y',y+o[1]*s);t.setAttribute('text-anchor',o[2]);if(t.firstElementChild)t.firstElementChild.setAttribute('dx',5*s);}
+function place(t,x,y,pos,s){const o=OFF[pos];t.setAttribute('x',x+o[0]*s);t.setAttribute('y',y+o[1]*s);t.setAttribute('text-anchor',o[2]);if(t.firstElementChild)t.firstElementChild.setAttribute('dx',8*s);}
 function marker(x,y,id,label,sub,cls,scale,pos,extra){
  const g=mk('g',{class:'mk '+cls,tabindex:0,role:'button'});g.dataset.id=id;if(extra!=null)g.dataset.spot=extra;
  const c=mk('circle',{cx:x,cy:y,r:(cls.includes('major')?4.4:3.4)*scale,'stroke-width':1.4*scale});c.dataset.id=id;if(extra!=null)c.dataset.spot=extra;g.appendChild(c);
@@ -1004,13 +1005,14 @@ function marker(x,y,id,label,sub,cls,scale,pos,extra){
  place(t,x,y,pos||'r',scale);g.appendChild(t);layer.appendChild(g);return {t,x,y,scale};}
 const ov=(a,b)=>Math.max(0,Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y));
 function declutter(items){const placed=[];const out=b=>{const m=vb[2]*.01;return Math.max(0,vb[0]+m-b.x)+Math.max(0,b.x+b.width-(vb[0]+vb[2]-m))+Math.max(0,vb[1]+m-b.y)+Math.max(0,b.y+b.height-(vb[1]+vb[3]-m));};
- const pad=b=>{const q=2.5*(items[0]?items[0].scale:1);return {x:b.x-q,y:b.y-q,width:b.width+2*q,height:b.height+2*q};};const score=(it,p)=>{place(it.t,it.x,it.y,p,it.scale);const bb=pad(it.t.getBBox());return placed.reduce((s,q)=>s+ov(bb,q),0)+out(bb)*bb.height*4;};
+ const dots=items.map(it=>{const r=6*it.scale;return {x:it.x-r,y:it.y-r,width:2*r,height:2*r,it};});
+ const pad=b=>{const q=4*(items[0]?items[0].scale:1);return {x:b.x-q,y:b.y-q,width:b.width+2*q,height:b.height+2*q};};const score=(it,p)=>{place(it.t,it.x,it.y,p,it.scale);const bb=pad(it.t.getBBox());return placed.reduce((s,q)=>s+ov(bb,q),0)+dots.reduce((s,d)=>d.it===it?s:s+ov(bb,d),0)+out(bb)*bb.height*4;};
  for(const it of items){let best=it.pref,bestO=1e9;for(const p of [it.pref,'r','l','t','b']){const o=score(it,p);if(o<bestO){bestO=o;best=p;}if(o===0)break;}
   if(bestO>0&&it.t.firstElementChild){it.t.firstElementChild.remove();for(const p of [it.pref,'r','l','t','b']){const o=score(it,p);if(o<bestO){bestO=o;best=p;}if(o===0)break;}}
   place(it.t,it.x,it.y,best,it.scale);if(bestO>0&&!it.keep){it.t.style.display='none';continue;}placed.push(pad(it.t.getBBox()));}}
 function drawCities(){layer.innerHTML='';if(window.RM_FUT&&window.drawFuture){window.drawFuture();return;}for(const [n,lat,lon,id,m,pos] of C)marker(X(lon),Y(lat),id,cn(n,id),'',m===2?'red':m?'major':'',1,pos);}
 function drawSpots(id,sel){layer.innerHTML='';const k=vb[2]/650;const sp=SPOTS[id];
- const items=sp.map((s,i)=>{const x=X(s[4]),y=Y(s[3]);const left=x>vb[0]+vb[2]*.62;const m=marker(x,y,id,sn(s),ss(id,i),(i===sel?'sel major':'major'),k*1.15,s[5]||(left?'l':'r'),i);m.pref=s[5]||(left?'l':'r');m.keep=i===sel;return m;});items.sort((a,b)=>b.keep-a.keep);declutter(items);}
+ const items=sp.map((s,i)=>{const x=X(s[4]),y=Y(s[3]);const left=x>vb[0]+vb[2]*.62;const m=marker(x,y,id,sn(s),ss(id,i),(i===sel?'sel major':'major'),k*(narrow.matches?1.45:1.15),s[5]||(left?'l':'r'),i);m.pref=s[5]||(left?'l':'r');m.keep=i===sel;return m;});items.sort((a,b)=>b.keep-a.keep);declutter(items);}
 let state={id:null,spot:null,tab:'overview',filter:'All'},stayText='';
 function crumbs(){let h=`<button data-go="">${esc(t('korea'))}</button>`;if(state.id){h+=`<span>›</span>`+(state.spot!=null?`<button data-go="${state.id}">${esc(rg(state.id,0))}</button><span>›</span><span>${esc(sn(SPOTS[state.id][state.spot]))}</span>`:`<span>${esc(rg(state.id,0))}</span>`);}return `<nav class="crumb" aria-label="Breadcrumb">${h}</nav>`;}
 function home(){
@@ -1035,7 +1037,7 @@ function render(){
  const shown=eat.filter(e=>state.filter==='All'||META[e[1]][0]===state.filter);
  const lim=state.all?shown.length:6;
  const eatHTML=eatNote+` <div class="chips">${types.map(c=>`<button class="chip${c===state.filter?' on':''}" data-filter="${esc(c)}">${esc(c==='All'?t('all'):tt(c))}</button>`).join('')}</div>
- <ul class="eat">${shown.slice(0,lim).map(e=>{const m=META[e[1]];return `<li><span class="t">${esc(tt(m[0]))}</span><a href="${naver(e[1]+' '+kc(state.id))}">${esc(rest(e))}</a><span class="k">${esc(LANG==='ko'?e[0]:e[1])} · ${esc(e[2])}</span><span class="dish">${esc(m[1])}</span><button class="addt sm" data-add='${esc(JSON.stringify({name:e[0],ko:e[1],q:e[1]+' '+kc(state.id),sub:e[2]}))}'>${LANG==='ko'?'+ 동선':'+ Trip'}</button></li>`;}).join('')}</ul>
+ <ul class="eat">${shown.slice(0,lim).map(e=>{const m=META[e[1]];return `<li><span class="t">${esc(tt(m[0]))}</span><a href="${naver(e[1]+' '+kc(state.id))}">${esc(rest(e))}</a><span class="k">${esc(LANG==='ko'?e[0]:e[1])} · ${esc(e[2])}</span><span class="dish">${esc(m[1])}</span><button class="addt sm" data-add='${esc(JSON.stringify({name:e[0],ko:e[1],q:e[1]+' '+kc(state.id),sub:e[2],rid:state.id}))}'>${LANG==='ko'?'+ 동선':'+ Trip'}</button></li>`;}).join('')}</ul>
  ${shown.length>6?`<button class="more" data-more="1">${state.all?esc(t('showFewer')):esc(t('showAll',{n:shown.length}))}</button>`:''}`;
  const seeHTML=`<ol class="see">${r.see.map((s,i)=>`<li><button class="sbtn" data-sight="${i}"><b>${esc(LANG==='ko'?(SK[s]||s):s)}</b>${LANG!=='ko'&&SK[s]?`<em class="skk">${esc(SK[s])}</em>`:''}<span>${esc(SD[s].split('. ')[0].replace(/\.$/,''))}.</span></button></li>`).join('')}</ol><p class="sub">${esc(t('try'))}</p><ul class="dot">${r.do.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`;
  const stays=STAY[state.id]||[];
@@ -1043,7 +1045,7 @@ function render(){
  const otaQ=(sp?sp[0]+', ':'')+r.q+', South Korea';
  const otaHTML=`<p class="sub">${LANG==='ko'?esc((sp?sp[1]:r.ko)+' 숙소 바로 찾기'):'Search hotels in '+esc(sp?sp[0]:r.en)}</p><div class="otas">${OTAS(otaQ).map(o=>`<a href="${o[1]}">${o[0]}</a>`).join('')}</div>`;
  const stayHTML=otaHTML+`<p class="lead">${esc(rg(state.id,4))}</p><ul class="areas">${stays.map(a=>`<li><a href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(a[0]+', '+r.q+', South Korea')}"><b>${esc(a[0])}</b><span>${esc(a[1])}</span><i>${esc(t('book'))}</i></a></li>`).join('')}</ul>`;
- const goHTML=`${window.ktxLine?window.ktxLine(state.id,sp):''}<p class="lead">${esc(rg(state.id,3))}</p><div class="btns"><a class="b1" href="${state.id==='jeju'?'https://www.google.com/travel/flights?q=Flights%20to%20Jeju':state.id==='ulleung-dokdo'?'https://www.ulleungdo.go.kr':(LANG==='ko'?'https://www.letskorail.com/':'https://www.letskorail.com/ebizbf/EbizbfForeign_pr16100.do?gubun=1')}">${esc(t(state.id==='jeju'?'flights':state.id==='ulleung-dokdo'?'ferry':'ktx'))}</a><a class="b2" href="https://www.klook.com/search/result/?query=${encodeURIComponent(whereEn)}">${esc(t('tours'))}</a></div><p class="sub">${esc(t('spec'))}</p><ul class="dot">${r.food.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
+ const goHTML=`${window.ktxLine?window.ktxLine(state.id,sp):''}<p class="lead">${esc(rg(state.id,3))}</p><div class="btns"><a class="b1" href="${state.id==='jeju'?'https://www.google.com/travel/flights?q=Flights%20to%20Jeju':state.id==='ulleung-dokdo'?'https://www.ulleungdo.go.kr':(LANG==='ko'?'https://www.letskorail.com/':'https://www.korail.com/global/eng')}">${esc(t(state.id==='jeju'?'flights':state.id==='ulleung-dokdo'?'ferry':'ktx'))}</a><a class="b2" href="https://www.klook.com/search/result/?query=${encodeURIComponent(whereEn)}">${esc(t('tours'))}</a></div><p class="sub">${esc(t('spec'))}</p><ul class="dot">${r.food.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
  const nearHTML=`<input id="stay" type="text" placeholder="${esc(t('stayPh'))}" value="${esc(stayText)}" aria-label="${esc(t('stayPh'))}"><div class="cats" id="cats">${nearLinks(where)}</div><p class="note">${esc(t('nearNote',{x:sp?sn(sp):rg(state.id,0)}))}</p>`;
  const towns=SPOTS[state.id].map((s,i)=>`<button class="town${i===state.spot?' on':''}" data-spot="${i}"><b>${esc(sn(s))}${window.ktxTown&&window.ktxTown(state.id,s)?'<i class="kt" title="KTX">🚄</i>':''}</b><em>${esc(ss(state.id,i))}</em></button>`).join('');
  panel.innerHTML=`<div class="hero">${crumbs()}<div class="ko">${esc(LANG==='ko'?(sp?sp[0]+' · '+r.en:r.en):(sp?sp[1]+' · '+r.ko:r.ko))}</div><h2>${esc(sp?sn(sp):rg(state.id,0))}</h2><span class="sig">${esc(sp?ss(state.id,state.spot):rg(state.id,1))}</span>${sp?'':`<p class="why">${esc(rg(state.id,2))}</p>`}${window.heroExtras?window.heroExtras(state.id,sp):''}</div>
@@ -1055,7 +1057,7 @@ function render(){
  ${card('c-stay','stay',t('stay'),stayHTML)}
  ${card('c-go','go',t('go'),goHTML)}
  ${PROJ[state.id]?card('c-proj','build',t('proj'),`<ul class="proj">${PROJ[state.id].map(p=>`<li><div class="ph2"><b>${esc(p[0])}</b><span class="st st-${p[4].toLowerCase()}">${esc(stt(p[4]))}</span></div><span class="wh">${esc(p[1])} · ${esc(p[3])}</span><p>${esc(p[2])}</p></li>`).join('')}</ul><p class="note">${esc(t('projNote'))}</p>`):''}
- ${BRANDS[state.id]?card('c-brand','star',t('brands'),`<ul class="brands">${BRANDS[state.id].map(b=>`<li><a href="${naver(b[1])}"><b>${esc(LANG==='ko'?b[1]:b[0])}</b>${LANG==='ko'||LANG==='en'?'':`<span class="k">${esc(b[1])}</span>`}<span>${esc(LANG==='ko'?b[3]:b[2])}</span></a><button class="addt sm" data-add='${esc(JSON.stringify({name:b[0],ko:b[1],q:b[1],sub:rg(state.id,0)}))}'>${LANG==='ko'?'+ 동선':'+ Trip'}</button></li>`).join('')}</ul>`):''}
+ ${BRANDS[state.id]?card('c-brand','star',t('brands'),`<ul class="brands">${BRANDS[state.id].map(b=>`<li><a href="${naver(b[1])}"><b>${esc(LANG==='ko'?b[1]:b[0])}</b>${LANG==='ko'||LANG==='en'?'':`<span class="k">${esc(b[1])}</span>`}<span>${esc(LANG==='ko'?b[3]:b[2])}</span></a><button class="addt sm" data-add='${esc(JSON.stringify({name:b[0],ko:b[1],q:b[1],sub:rg(state.id,0),rid:state.id}))}'>${LANG==='ko'?'+ 동선':'+ Trip'}</button></li>`).join('')}</ul>`):''}
  ${window.madeCard?window.madeCard(state.id):''}${card('c-near','near',t('near'),nearHTML)}${card('c-partner','star',LANG==='ko'?rg(state.id,0)+' 관계자이신가요?':'Represent '+rg(state.id,0)+'?',partnerCTA(state.id))}${t('enNote')?`<p class="note ennote">${esc(t('enNote'))}</p>`:''}
  </div>`;
  const inp=document.getElementById('stay');if(inp)inp.addEventListener('input',()=>{stayText=inp.value;document.getElementById('cats').innerHTML=nearLinks(where);});
@@ -1091,15 +1093,17 @@ function applyLang(){document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;do
  if(state.id)drawSpots(state.id,state.spot);else drawCities();render();{const td=document.getElementById('trip');if(td&&!td.hidden)renderTrip();}const tb=document.getElementById('tripbtn');if(tb)tb.firstChild.textContent=LANG==='ko'?'내 동선 ':'My trip ';
  {const K=LANG==='ko';const ft=document.querySelectorAll('.futtog button');if(ft[0]){ft[0].textContent=K?'현재':'Now';ft[1].textContent=K?'2030 한국':'Korea 2030';}
  const fl=document.querySelector('footer .flink');if(fl)fl.textContent=K?'소개 · 파트너':'About & partners';
- const mb=document.getElementById('mapbox');if(mb)mb.dataset.cap=K?'대한민국':'South Korea';}}
+ const mb=document.getElementById('mapbox');if(mb)mb.dataset.cap=K?'대한민국':'South Korea';
+ const to=document.getElementById('toast');if(to){to.classList.remove('on');to.textContent='';}}}
 document.getElementById('lang').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;LANG=b.dataset.l;try{localStorage.setItem('rm-lang',LANG);}catch(_){}applyLang();});
 drawCities();applyLang();fromHash();
+try{narrow.addEventListener('change',()=>{if(state.id)drawSpots(state.id,state.spot);});}catch(e){}
 
 const dlg=document.getElementById('sight');
 function openSight(i){const r=R[state.id],s=r.see[i],clean=s.replace(/\s*\(.*?\)/,'');
  dlg.querySelector('.sbody').innerHTML=`<div class="sban"><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true">${IC.see}</svg><span>${esc(rg(state.id,0))}</span></div>
  <h3>${esc(LANG==='ko'?(SK[s]||s):s)}</h3>${SK[s]?`<p class="skk">${esc(LANG==='ko'?s:SK[s])}</p>`:''}<p>${esc(SD[s])}</p>
- <button class="addt" data-add='${esc(JSON.stringify({name:s,ko:SK[s]||s,q:(SK[s]||clean)+' '+kc(state.id),sub:rg(state.id,0)}))}'>${LANG==='ko'?'+ 동선에 추가':'+ Add to trip'}</button><div class="btns3"><a href="${naver((SK[s]||clean)+' '+kc(state.id))}">${esc(t('openMap'))}</a><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(clean+' '+r.q+' Korea')}">${esc(t('photos'))}</a><a href="https://www.klook.com/search/result/?query=${encodeURIComponent(clean)}">${esc(t('tours'))}</a></div>
+ <button class="addt" data-add='${esc(JSON.stringify({name:s,ko:SK[s]||s,q:(SK[s]||clean)+' '+kc(state.id),sub:rg(state.id,0),rid:state.id}))}'>${LANG==='ko'?'+ 동선에 추가':'+ Add to trip'}</button><div class="btns3"><a href="${naver((SK[s]||clean)+' '+kc(state.id))}">${esc(t('openMap'))}</a><a href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(clean+' '+r.q+' Korea')}">${esc(t('photos'))}</a><a href="https://www.klook.com/search/result/?query=${encodeURIComponent(clean)}">${esc(t('tours'))}</a></div>
  <p class="note">${esc(t('photoNote'))}</p>`;
  dlg.hidden=false;dlg.querySelector('.x').focus();}
 function closeSight(){dlg.hidden=true;}
@@ -1153,14 +1157,27 @@ function optimize(){const start=areaOf()?[areaOf()[3],areaOf()[4]]:null;const wi
 function geoOf(s){if(GEO[s.name])return GEO[s.name];if(s.geo)return s.geo;const nm=((s.name||'')+' '+(s.q||'')).toLowerCase();
  for(const id of order)for(const t of SPOTS[id])if(nm.includes(t[0].toLowerCase())||(t[1]&&(s.q||'').includes(t[1])))return [t[3],t[4],'a'];
  for(const c of C)if(nm.includes(String(c[0]).toLowerCase()))return [c[1],c[2],'a'];
- const rid=order.find(id=>s.sub&&(s.sub===R[id].en||s.sub===R[id].ko||s.sub===rg(id,0)));if(rid){const t=SPOTS[rid][0];return [t[3],t[4],'a'];}return null;}
-function legHTML(aName,bName,aP,bP){
+ const rid=ridOf(s);if(rid){const sb=normG(s.sub);if(sb){const t=SPOTS[rid].find(t=>normG(t[0])===sb||(t[1]&&normG(t[1])===sb));if(t)return [t[3],t[4],'a'];}
+  const c=C.find(c=>c[3]===rid&&c[4]);if(c)return [c[1],c[2],'a'];const t=SPOTS[rid][0];return [t[3],t[4],'a'];}return null;}
+const normG=x=>String(x||'').toLowerCase().replace(/[\s\-·.]/g,'');
+function ridOf(s){if(!s)return null;if(s.rid&&R[s.rid])return s.rid;
+ const q=s.q||'';let id=order.find(id=>q.endsWith(' '+kc(id)));if(id)return id;
+ return order.find(id=>s.sub&&(s.sub===R[id].en||s.sub===R[id].ko||s.sub===rg(id,0)))||null;}
+function ktxSt(rid){const m=KT.filter(k=>k[0]===rid);if(!m.length)return null;const e=m.find(k=>!k[1])||m[0];return e[3][0];}
+function legHTML(aName,bName,aP,bP,aR,bR){
  let est='';const apx=(aP&&aP[2])||(bP&&bP[2]);
  if(aP&&bP&&apx&&hav(aP,bP)<0.3)est=`<span class="mode muted">${L2('Same area: check the exact route below.','같은 지역이에요. 아래 길찾기로 정확한 경로를 확인하세요.')}</span>`;
  else if(aP&&bP){const km=hav(aP,bP)*1.3;
   if(km<1.2)est=`<span class="mode">🚶 ${L2('Walk','도보')} ~${Math.max(5,Math.round(km/4.5*60))}${L2(' min','분')}</span>`;
-  else{const tx=taxi(km);est=(inSeoul(aP)&&inSeoul(bP)?`<span class="mode">🚇 ${L2('Subway/bus','지하철·버스')} ≈ ${won(subFare(km))} · ~${Math.round(km/22*60+10)}${L2(' min','분')}</span>`:`<span class="mode">🚌 ${L2('Bus/train: see map for fare','버스·기차 요금은 지도에서 확인')}</span>`)+`<span class="mode">🚕 ${L2('Taxi','택시')} ≈ ${won(tx)}–${won(tx*1.25)} · ~${Math.round(km/25*60+5)}${L2(' min','분')}</span>`;}}
+  else{const tx=taxi(km);est=(inSeoul(aP)&&inSeoul(bP)?`<span class="mode">🚇 ${L2('Subway/bus','지하철·버스')} ≈ ${won(subFare(km))} · ~${Math.round(km/22*60+10)}${L2(' min','분')}</span>`:`<span class="mode">🚌 ${L2('Bus/train: see map for fare','버스·기차 요금은 지도에서 확인')}</span>`)+`<span class="mode">🚕 ${L2('Taxi','택시')} ≈ ${won(tx)}–${won(tx*1.25)} · ~${Math.round(km>=60?km/80*60+15:km/25*60+5)}${L2(' min','분')}</span>`;}}
  else est=`<span class="mode muted">${L2('Use the route links below for this stop.','이 장소는 아래 길찾기로 경로를 확인하세요.')}</span>`;
+ const isl=r=>r==='jeju'||r==='ulleung-dokdo';
+ if(aR&&bR&&aR!==bR&&(isl(aR)||isl(bR))){const to=isl(bR)?bR:aR;const k=LANG==='ko';
+  est=to==='jeju'?`<span class="mode">✈️ ${k?'국내선 항공편 (제주는 섬이라 육로 이동 불가)':'Domestic flight (Jeju is an island, no road link)'} · <a href="https://www.google.com/travel/flights?q=${encodeURIComponent('Flights to Jeju')}">${k?'항공권 찾기':'Find flights'}</a></span>`
+   :`<span class="mode">⛴ ${k?'여객선 (포항·후포·묵호·강릉 출항)':'Ferry from Pohang, Hupo, Mukho or Gangneung'} · <a href="https://www.ulleung.go.kr">${k?'운항 정보':'Ferry info'}</a></span>`;
+  return `<div class="leg">${est}<span class="lk"><a href="${kakao(aName,bName)}">${L2('Exact route & fare (Kakao Map)','정확한 경로·요금 (카카오맵)')}</a><a href="${gdir(aName,bName)}">Google Maps</a></span></div>`;}
+ if(aP&&bP&&hav(aP,bP)*1.3>150)est=est.replace(/<span class="mode">🚕[\s\S]*?<\/span>$/,`<span class="mode muted">🚕 ${L2('Taxi: not practical for this distance','택시: 이 거리는 권하지 않아요')}</span>`);
+ if(aP&&bP&&aR&&bR&&aR!==bR&&hav(aP,bP)*1.3>=60){const sa=ktxSt(aR),sb=ktxSt(bR);if(sa&&sb&&sa[0]!==sb[0]){const k=LANG==='ko';est=`<span class="mode">🚄 KTX ${esc(k?sa[1]+'역 → '+sb[1]+'역':sa[0]+' Station → '+sb[0]+' Station')} · <a href="${k?'https://www.letskorail.com/':'https://www.korail.com/global/eng'}">${k?'코레일 예매':'Book on Korail'}</a></span>`+est;}}
  return `<div class="leg">${est}<span class="lk"><a href="${kakao(aName,bName)}">${L2('Exact route & fare (Kakao Map)','정확한 경로·요금 (카카오맵)')}</a><a href="${gdir(aName,bName)}">Google Maps</a></span></div>`;}
 function renderTrip(){
  const box=document.querySelector('#trip .tbody');const a=areaOf();
@@ -1170,7 +1187,7 @@ function renderTrip(){
   const fly=rid==='jeju'||rid==='busan'||(rid==='south-gyeongsang'&&km>300);
   air=`<div class="opts">
   ${rid==='jeju'?`<div class="opt best"><b>✈️ ${L2('Fly to Jeju','제주행 국내선')}</b><span>${L2('AREX to Gimpo Airport (about 35 min), then a domestic flight of about 1 h 10 min','공항철도로 김포공항(약 35분) → 국내선 약 1시간 10분')}</span><small>${L2('Book the domestic flight with your international ticket or separately.','국내선은 국제선과 함께 또는 따로 예약하세요.')} <a href="https://www.google.com/travel/flights?q=${encodeURIComponent('Flights from GMP to CJU')}">${L2('Find flights','항공권 찾기')}</a></small></div>`:''}
-  ${rid!=='jeju'&&!near?`<div class="opt best"><b>🚄 ${L2('Train','기차')}: ${L2('AREX to Seoul Station, then KTX/SRT to '+rg(rid,0)+(nm!==rg(rid,0)?' (then local transport to '+nm+')':''),'공항철도로 서울역 → KTX/SRT로 '+rg(rid,0)+(nm!==rg(rid,0)?' → 시내 교통으로 '+nm:''))}</b><span>${L2('AREX ₩4,750 (T1) + KTX fare','공항철도 4,750원(T1) + KTX 요금')}</span><small>${L2('The most reliable way to most cities. Check times and fares on','대부분 도시로 가는 가장 확실한 방법. 시간·요금은')} <a href="${LANG==='ko'?'https://www.letskorail.com/':'https://www.letskorail.com/ebizbf/EbizbfForeign_pr16100.do?gubun=1'}">Korail</a> · <a href="https://etk.srail.kr/">SRT</a></small></div>`:''}
+  ${rid!=='jeju'&&!near?`<div class="opt best"><b>🚄 ${L2('Train','기차')}: ${L2('AREX to Seoul Station, then KTX/SRT to '+rg(rid,0)+(nm!==rg(rid,0)?' (then local transport to '+nm+')':''),'공항철도로 서울역 → KTX/SRT로 '+rg(rid,0)+(nm!==rg(rid,0)?' → 시내 교통으로 '+nm:''))}</b><span>${L2('AREX ₩4,750 (T1) + KTX fare','공항철도 4,750원(T1) + KTX 요금')}</span><small>${L2('The most reliable way to most cities. Check times and fares on','대부분 도시로 가는 가장 확실한 방법. 시간·요금은')} <a href="${LANG==='ko'?'https://www.letskorail.com/':'https://www.korail.com/global/eng'}">Korail</a> · <a href="https://etk.srail.kr/">SRT</a></small></div>`:''}
   ${fly&&rid!=='jeju'?`<div class="opt"><b>✈️ ${L2('Domestic flight','국내선')}</b><span>${L2('AREX to Gimpo Airport, then fly to Gimhae (Busan)','공항철도로 김포공항 → 김해(부산)행 국내선')}</span><small><a href="https://www.google.com/travel/flights?q=${encodeURIComponent('Flights from GMP to PUS')}">${L2('Find flights','항공권 찾기')}</a></small></div>`:''}
   ${rid!=='jeju'?`<div class="opt${near?' best':''}"><b>🚌 ${L2('Direct airport bus','공항 직행버스')}</b><span>${RBUS[rid]?L2('Direct bus from Incheon Airport to '+RBUS[rid][0],'인천공항 → '+RBUS[rid][1]+' 직행 시외버스 운행'):L2('Some cities have direct buses from Incheon Airport — check before you go','일부 도시는 인천공항 직행버스가 있어요 — 미리 확인하세요')}</span><small>${L2('Times and tickets: Incheon Airport bus counters on arrival, or the route search in Kakao Map.','시간·승차권: 공항 도착층 버스 매표소 또는 카카오맵 길찾기에서 확인.')}</small></div>`:''}
   ${rid==='jeju'?'':km>150?`<div class="opt"><b>🚕 ${L2('Taxi','택시')}</b><span>${L2('Not practical for this distance','이 거리는 택시를 권하지 않아요')}</span><small>${L2('About '+km+' km by road — a taxi would cost several times the train or bus fare.','도로로 약 '+km+'km — 기차·버스의 몇 배가 들어요.')}</small></div>`:(()=>{const f=rid==='incheon'?[1,1.25]:[1.2,1.5];return `<div class="opt"><b>🚕 ${L2('Taxi','택시')}</b><span>≈ ${won(taxi(km)*f[0])}–${won(taxi(km)*f[1])} + ${L2('tolls','통행료')} · ~${Math.round(km/60*60+10)}${L2(' min','분')}</span><small>${L2('Rough estimate from distance (about '+km+' km by road)'+(rid==='incheon'?'.':', including the 20% out-of-city surcharge.'),'거리(도로 약 '+km+'km) 기준 대략 추정'+(rid==='incheon'?'.':', 시계외 할증 20% 포함.'))}</small></div>`;})()}
@@ -1183,8 +1200,8 @@ function renderTrip(){
   <div class="opt"><b>🚕 ${L2('Taxi','택시')}</b><span>≈ ${won(tx)}–${won(tx*1.3)} + ${L2('tolls','통행료')} · ${L2('about 60–80 min','약 60~80분')}</span><small>${L2('Meter starts at ₩4,800. No out-of-city surcharge to Seoul; +20–40% from 10 pm to 4 am. Use the official taxi stands only.','기본요금 4,800원. 서울행은 시계할증 없음, 밤 10시~새벽 4시 20~40% 할증. 공식 택시 승차장만 이용.')}</small></div>
   </div><div class="lk"><a href="${kakao('인천국제공항 제1여객터미널',hotel)}">${L2('Exact route from the airport (Kakao Map)','공항 → 숙소 정확한 경로 (카카오맵)')}</a><a href="${gdir('Incheon International Airport',TRIP.hotel.trim()||a[1]+' Seoul')}">Google Maps</a></div>`;}
  const stops=TRIP.stops;let legs='';
- if(stops.length){let prevN=hotel||null,prevP=a?[a[3],a[4]]:null;
-  legs=stops.map((s,i)=>{const p=geoOf(s);const lg=prevN?legHTML(prevN,s.q,prevP,p):'';prevN=s.q;prevP=p;
+ if(stops.length){let prevN=hotel||null,prevP=a?[a[3],a[4]]:null,prevR=a?((a[0].startsWith('t:')||a[0].startsWith('h:'))?a[6]:'seoul'):null;
+  legs=stops.map((s,i)=>{const p=geoOf(s),rr=ridOf(s);const lg=prevN?legHTML(prevN,s.q,prevP,p,prevR,rr):'';prevN=s.q;prevP=p;prevR=rr;
    return `${lg}<div class="stop"><span class="n">${i+1}</span><div><b>${esc(LANG==='ko'?s.ko:s.name)}</b><small>${esc(s.sub||'')}</small></div><span class="act"><button data-up="${i}" aria-label="Move up">↑</button><button data-down="${i}" aria-label="Move down">↓</button><button data-rm="${i}" aria-label="Remove">✕</button></span></div>`;}).join('');}
  box.innerHTML=`<h2>${L2('My trip','내 여행 동선')}</h2>
  <section><h3>1. ${L2('Getting to Korea','한국 가기')}</h3><label>${L2('Flying from','출발지')}<input id="tfrom" value="${esc(TRIP.from)}"></label>
@@ -1294,7 +1311,7 @@ function setEra(f){window.RM_FUT=f;document.querySelectorAll('[data-era]').forEa
 function timelineHTML(){const k=KO_();const rows=PGEO.map(g=>({g,p:PROJ[g[0]][g[1]]})).filter(x=>x.p).sort((a,b)=>(a.g[4]||9999)-(b.g[4]||9999));
  return `<div class="tl">${rows.map(({g,p})=>`<button class="tlr" type="button" data-region="${g[0]}"><span class="ty">${g[4]||(KO_()?'미정':'TBD')}</span><span class="tb"><b>${esc(p[0])}</b><small>${esc(rg(g[0],0))} · ${esc(p[3])}</small></span><span class="st st-${p[4].toLowerCase()}">${esc(stt(p[4]))}</span></button>`).join('')}</div><p class="note">${esc(t('projNote'))}</p>`;}
 window.homeExtras=function(){const k=KO_();
- const feats=`<div class="feats"><button type="button" data-open="ai" class="fai"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>${k?'AI 경로 비교':'Compare AI routes'}</button><button type="button" data-open="story"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 9.5l3 2.5-3 2.5z"/></svg></span>${k?'스와이프로 둘러보기':'Swipe Korea'}</button><button type="button" data-open="pass"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1 1-2M12 7c0-1 1-1 1-2M16 7c0-1 1-1 1-2"/></svg></span>${k?'음식 여권':'Food passport'} <span>${PASS.length}/18</span></button><button type="button" data-open="k101"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>${k?'첫 한국 여행 가이드':'Korea 101'}</button><button type="button" data-open="ktx"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4M9 14h.01M15 14h.01"/></svg></span>${k?'KTX로 가는 곳':'KTX towns'}</button><button type="button" data-open="quest"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></span>${k?'퀘스트 (데모)':'Quest (demo)'}</button></div>`;
+ const feats=`<div class="feats"><button type="button" data-open="ai" class="fai"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>${k?'여행 경로 짜기 · 3개 비교':'Plan my route · compare 3'}</button><button type="button" data-open="story"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 9.5l3 2.5-3 2.5z"/></svg></span>${k?'스와이프로 둘러보기':'Swipe Korea'}</button><button type="button" data-open="pass"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1 1-2M12 7c0-1 1-1 1-2M16 7c0-1 1-1 1-2"/></svg></span>${k?'음식 여권':'Food passport'} <span>${PASS.length}/18</span></button><button type="button" data-open="k101"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>${k?'첫 한국 여행 가이드':'Korea 101'}</button><button type="button" data-open="ktx"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4M9 14h.01M15 14h.01"/></svg></span>${k?'KTX로 가는 곳':'KTX towns'}</button><button type="button" data-open="quest"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></span>${k?'퀘스트 (데모)':'Quest (demo)'}</button></div>`;
  const fut=window.RM_FUT?`<div class="pb"><h3 class="sh">${k?'Korea 2030: 지금 만들어지는 한국':'Korea 2030: what Korea is building'}</h3><p class="lead">${k?'지도의 보라색 점은 정부 승인을 받았거나 공사 중인 공항·철도·박람회예요. 눌러서 지역의 역점사업을 보세요.':'Purple dots are approved or under-construction airports, rail lines and expos. Tap one to see that region’s big projects.'}</p>${timelineHTML()}</div>`:'';
  return `<div class="pb">${feats}</div>${fut}`;};
 /* Modals */
@@ -1474,60 +1491,113 @@ function openKTX(){const k=KO_();const d=mkModal('ktx','KTX towns',true);
  const go=x=>{const i=x[1]?SPOTS[x[0]].findIndex(q=>q[0]===x[1]):-1;return x[0]+'|'+i;};
  d.querySelector('.mb').innerHTML=`<h3>🚄 ${k?'KTX로 갈 수 있는 곳':'Towns you can reach by KTX'}</h3><p class="note">${k?'KTX·KTX-산천·KTX-이음·KTX-청룡이 서는 시·군이에요. 노선별 시간표 기준, 2026년 12월 확인. 열차마다 정차역이 달라요.':'Cities and counties with a KTX, KTX-Sancheon, KTX-Eum or KTX-Cheongryong stop. Checked against line timetables, December 2026. Not every train stops at every station.'}</p>`+
  Object.keys(KL).map(c=>`<div class="kln"><b>${esc(KL[c][k?1:0])}${k?'':' line'}</b><div>${[...new Set(by[c]||[])].map(i=>`<button type="button" data-ktxgo="${esc(go(KT[i]))}">${esc(name(KT[i]))}</button>`).join('')}</div></div>`).join('')+
- `<p class="note">${k?'코레일 예매: ':'Book on Korail: '}<a href="${k?'https://www.letskorail.com/':'https://www.letskorail.com/ebizbf/EbizbfForeign_pr16100.do?gubun=1'}">letskorail.com</a></p>`;
+ `<p class="note">${k?'코레일 예매: ':'Book on Korail: '}<a href="${k?'https://www.letskorail.com/':'https://www.korail.com/global/eng'}">letskorail.com</a></p>`;
  openM(d);}
 window.openKTX=openKTX;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ktxgo]');if(!b)return;const [id,i]=b.dataset.ktxgo.split('|');document.getElementById('ktx').hidden=true;select(id,+i>=0?+i:null);});
 
-/* ===== AI route compare ===== */
-const AIP=[
-{n:["Classic Korea","클래식 코리아"],v:["Palaces, Silla history and the sea","궁궐, 신라 역사, 바다"],d:[["seoul",null,"Palaces, Bukchon, Myeongdong street food","궁궐, 북촌, 명동 길거리 음식"],["seoul",null,"DMZ day tour or Hongdae evening","DMZ 투어 또는 홍대 저녁"],["north-gyeongsang","Gyeongju","KTX to Gyeongju: tombs, Cheomseongdae, Woljeong bridge at night","KTX로 경주: 대릉원, 첨성대, 월정교 야경"],["north-gyeongsang","Gyeongju","Bulguksa and Seokguram","불국사와 석굴암"],["busan",null,"Haeundae, Gamcheon village, Jagalchi market","해운대, 감천문화마을, 자갈치시장"]]},
-{n:["Food trail","미식 여행"],v:["Bibimbap, tteokgalbi and island seafood","비빔밥, 떡갈비, 섬 해산물"],d:[["seoul",null,"Gwangjang market and Euljiro","광장시장과 을지로"],["north-jeolla","Jeonju","KTX to Jeonju: hanok village and bibimbap","KTX로 전주: 한옥마을과 비빔밥"],["gwangju",null,"Tteokgalbi and the art street","떡갈비와 예술의 거리"],["south-jeolla","Yeosu","Night sea, gat kimchi and seafood","밤바다, 갓김치, 해산물"],["south-jeolla","Gokseong","Train village and rose garden on the way back","돌아오는 길에 기차마을과 장미공원"]]},
-{n:["Mountains & east sea","산과 동해"],v:["Ski towns, coffee street and Confucian villages","스키 마을, 커피 거리, 전통 마을"],d:[["seoul",null,"Arrive and settle in","도착 후 휴식"],["gangwon","Gangneung","KTX-Eum to Gangneung: Anmok coffee street, Gyeongpo beach","KTX-이음으로 강릉: 안목 커피거리, 경포해변"],["gangwon","Sokcho","Seoraksan cable car and raw-fish market","설악산 케이블카와 수산시장"],["north-gyeongsang","Andong","Hahoe village and Andong jjimdak","하회마을과 안동찜닭"],["north-chungcheong","Danyang","Cliffs, caves and the Danyang paragliding view","단양 절벽, 동굴, 패러글라이딩 전망"]]}
+/* ===== Route planner (instant, local) + optional AI ===== */
+const RP=[
+["seoul",null,37.57,126.98,"kculture food history","Palaces, Bukchon hanok lanes, Myeongdong street food","경복궁, 북촌 한옥마을, 명동 길거리 음식"],
+["busan",null,35.16,129.06,"beach food kculture","Haeundae beach, Gamcheon village, Jagalchi fish market","해운대, 감천문화마을, 자갈치시장"],
+["incheon","Chinatown",37.47,126.62,"food offbeat","Chinatown jjajangmyeon and the fairy-tale village","차이나타운 짜장면과 동화마을"],
+["gyeonggi","Suwon",37.28,127.01,"history food","Hwaseong Fortress walk and Suwon galbi","수원화성 성곽길과 수원갈비"],
+["gyeonggi","Paju",37.76,126.78,"history offbeat","DMZ, Imjingak and the border view","DMZ, 임진각, 접경지 전망"],
+["gyeonggi","Yongin",37.24,127.18,"kculture history","Korean Folk Village and Everland","한국민속촌과 에버랜드"],
+["gangwon","Chuncheon",37.88,127.73,"food nature kculture","Dakgalbi and Nami Island","닭갈비와 남이섬"],
+["gangwon","Gangneung",37.75,128.90,"beach food star","Anmok coffee street and Gyeongpo beach","안목 커피거리와 경포해변"],
+["gangwon","Sokcho",38.21,128.59,"nature beach star","Seoraksan cable car and the fish market","설악산 케이블카와 수산시장"],
+["gangwon","Pyeongchang",37.37,128.39,"nature","Olympic park and Odaesan forest trails","올림픽 공원과 오대산 숲길"],
+["north-chungcheong","Danyang",36.98,128.37,"nature offbeat","Dodamsambong, caves and the paragliding view","도담삼봉, 동굴, 패러글라이딩 전망"],
+["south-chungcheong","Gongju",36.46,127.12,"history","Gongsanseong fortress and Baekje royal tombs","공산성과 백제 왕릉"],
+["south-chungcheong","Buyeo",36.27,126.91,"history offbeat","Baekje capital, Busosanseong and Gungnamji pond","백제 수도, 부소산성, 궁남지"],
+["south-chungcheong","Boryeong",36.33,126.61,"beach","Daecheon beach (mud festival in July)","대천해수욕장 (7월 머드축제)"],
+["north-jeolla","Jeonju",35.82,127.15,"food history star","Hanok village and bibimbap","전주 한옥마을과 비빔밥"],
+["gwangju",null,35.16,126.85,"food kculture","Tteokgalbi and the Yangnim art streets","떡갈비와 양림동 예술거리"],
+["south-jeolla","Damyang",35.32,126.99,"nature offbeat","Juknokwon bamboo forest","죽녹원 대나무숲"],
+["south-jeolla","Gokseong",35.28,127.29,"offbeat nature","Train village and the rose garden","기차마을과 장미공원"],
+["south-jeolla","Suncheon",34.95,127.49,"nature","Suncheon Bay reed wetlands and the national garden","순천만 갈대습지와 국가정원"],
+["south-jeolla","Yeosu",34.76,127.66,"beach food","Night sea, Odongdo island and seafood","여수 밤바다, 오동도, 해산물"],
+["daegu",null,35.87,128.60,"food kculture","Seomun night market and the Apsan observatory","서문시장 야시장과 앞산 전망대"],
+["north-gyeongsang","Gyeongju",35.84,129.21,"history star","Bulguksa, royal tombs and Woljeonggyo at night","불국사, 대릉원, 월정교 야경"],
+["north-gyeongsang","Andong",36.57,128.73,"history food offbeat","Hahoe folk village and Andong jjimdak","하회마을과 안동찜닭"],
+["south-gyeongsang","Jinju",35.18,128.08,"history food","Jinjuseong fortress and Jinju bibimbap","진주성과 진주비빔밥"],
+["south-gyeongsang","Tongyeong",34.85,128.43,"beach food nature","Cable car, Dongpirang murals and oysters","케이블카, 동피랑 벽화마을, 굴"],
+["south-gyeongsang","Geoje",34.88,128.62,"beach nature","Windy Hill and Oedo garden island","바람의 언덕과 외도 보타니아"],
+["south-gyeongsang","Namhae",34.84,127.89,"nature offbeat","German village and Daraengi rice terraces","독일마을과 다랭이마을"],
+["jeju","Seogwipo",33.25,126.56,"nature beach","Fly to Jeju: waterfalls and Olle trail walks","제주로 비행: 폭포와 올레길"],
+["jeju","Seongsan",33.46,126.94,"nature beach offbeat","Seongsan sunrise peak and haenyeo divers","성산일출봉과 해녀"]
 ];
-const AIINT=[["food","Food","음식"],["history","History","역사"],["nature","Nature","자연"],["kculture","K-culture","K-컬처"],["beach","Beaches","바다"],["offbeat","Off the beaten path","숨은 명소"]];
+const RP2={seoul:["Hongdae, Seongsu cafés and the Han River at night","홍대, 성수 카페, 한강 야경"],busan:["Gwangalli bridge at night and Haedong Yonggungsa","광안리 야경과 해동용궁사"]};
+const AIINT=[["food","Food","맛집","🍜"],["history","History","역사","🏯"],["nature","Nature","자연","⛰️"],["kculture","K-culture","K-컬처","🎤"],["beach","Beaches","바다","🌊"],["offbeat","Hidden gems","숨은 명소","🧭"]];
+const RPN={food:["Food trail","맛집 여행"],history:["History & heritage","역사 여행"],nature:["Nature escape","자연 여행"],kculture:["K-culture","K-컬처 여행"],beach:["Coast & beaches","바다 여행"],offbeat:["Hidden Korea","숨은 한국"]};
 let AIRES=null,AISEL={days:5,start:"seoul",ints:["food","history"]};
 const regName=id=>R[id]?(KO_()?R[id].ko:R[id].en):id;
 const townOK=(id,t)=>t&&SPOTS[id]&&SPOTS[id].some(s=>s[0]===t);
+const rpKm=(a,b)=>{const r=Math.PI/180,x=(b[3]-a[3])*r*Math.cos((a[2]+b[2])/2*r),y=(b[2]-a[2])*r;return Math.sqrt(x*x+y*y)*6371;};
+function planRoutes(){const {days,start,ints}=AISEL;const st=RP.find(p=>p[0]===start&&!p[1]);
+ const lim=days<=3?230:days<=5?380:9999;const pick=ints.length?ints:['food','history','nature'];
+ const focus=[...new Set(pick.concat(['food','history','nature','kculture','beach','offbeat']))].slice(0,3);
+ const used={};const out=[];
+ focus.forEach(f=>{
+  const cand=RP.filter(p=>p!==st&&!(p[0]==='jeju'&&days<7)&&rpKm(st,p)<=lim).map(p=>{const tg=p[4].split(' ');
+   let s=(tg.includes(f)?3:0)+(tg.includes('star')?0.8:0)+pick.reduce((a,i)=>a+(i!==f&&tg.includes(i)?0.5:0),0)-(used[p[0]+p[1]]||0)*2.5-rpKm(st,p)/300;return [s,p];})
+   .sort((a,b)=>b[0]-a[0]);
+  const n=days-1-(days>=5?1:0);let chosen=cand.slice(0,n).map(x=>x[1]);
+  if(chosen.some(p=>p[0]==='jeju'))chosen=chosen.filter(p=>p[0]!=='jeju').slice(0,n-2).concat(RP.filter(p=>p[0]==='jeju'));
+  let cur=st;const ordered=[];const left=chosen.filter(p=>p[0]!=='jeju');
+  while(left.length){left.sort((a,b)=>rpKm(cur,a)-rpKm(cur,b));cur=left.shift();ordered.push(cur);}
+  chosen.filter(p=>p[0]==='jeju').forEach(p=>ordered.push(p));
+  const d=[[st[0],null,st[5],st[6]]];if(days>=5)d.push([st[0],null,RP2[start][0],RP2[start][1]]);
+  ordered.forEach(p=>{used[p[0]+p[1]]=(used[p[0]+p[1]]||0)+1;d.push([p[0],p[1],p[5],p[6]]);});
+  const tops=ordered.slice(0,3).map(p=>p[1]||R[p[0]].en);const topsK=ordered.slice(0,3).map(p=>p[1]?(SPOTS[p[0]].find(s=>s[0]===p[1])||[0,p[1]])[1]:R[p[0]].ko);
+  out.push({n:RPN[f],v:[tops.join(' · '),topsK.join(' · ')],d:d.slice(0,days)});});
+ return out;}
 function aiCol(rt,ai){const k=KO_();
- const days=rt.d.map((x,i)=>{const [id,town,en,ko]=x;const ktx=townOK(id,town)?window.ktxTown&&window.ktxTown(id,[town]):(ktxOf?ktxOf(id).some(q=>!q[1]):false);
+ const days=rt.d.map((x,i)=>{const [id,town,en,ko]=x;const ktx=townOK(id,town)?window.ktxTown&&window.ktxTown(id,[town]):(typeof ktxOf==='function'?ktxOf(id).some(q=>!q[1]):false);
   const label=town?(k?(SPOTS[id].find(s=>s[0]===town)||[0,town])[1]:town):regName(id);
   const quest=id==='busan';
   return `<li><span class="dn">${k?(i+1)+'일':'Day '+(i+1)}</span><div><b><button type="button" class="aigo" data-aigo="${esc(id+'|'+(town||''))}">${esc(label)}</button>${town?`<small> · ${esc(regName(id))}</small>`:''}</b><p>${esc(k?ko:en)}</p><div class="tags">${ktx?'<i class="tg k">KTX</i>':''}${quest?`<i class="tg q">${k?'퀘스트':'Quest'}</i>`:''}</div></div></li>`;}).join('');
  return `<article class="aic"><div class="ah"><b>${esc(rt.n[k?1:0])}</b><span>${esc(rt.v[k?1:0])}</span>${ai?`<em>${k?'AI 생성':'AI draft'}</em>`:''}</div><ol>${days}</ol><button type="button" class="aisave" data-aisave="${esc(JSON.stringify(rt.d.map(x=>[x[0],x[1]])))}">${k?'+ 내 동선에 담기':'+ Save to My trip'}</button></article>`;}
-function aiRender(){const d=document.getElementById('aiplan');if(!d)return;const k=KO_();const list=AIRES||AIP;
- d.querySelector('.aires').innerHTML=`<p class="aih">${AIRES?(k?'AI가 짠 경로 3개를 비교해 보세요.':'Three AI-made routes, side by side.'):(k?'대표 경로 3개예요. 조건을 넣으면 AI가 새로 짜 드려요.':'Three signature routes. Set your trip and AI will make new ones.')}</p><div class="aigrid">${list.map(r=>aiCol(r,!!AIRES)).join('')}</div><p class="note">${k?'KTX = KTX가 서는 곳 · 퀘스트 = 지자체 인증 퀘스트 · AI 경로는 초안이니 열차 시간은 코레일에서 확인하세요.':'KTX = has a KTX stop · Quest = city-verified quest · AI routes are drafts: check train times on Korail.'}</p>`;}
+function aiRender(){const d=document.getElementById('aiplan');if(!d)return;const k=KO_();const list=AIRES||planRoutes();
+ d.querySelector('.aires').innerHTML=`<p class="aih">${AIRES?(k?'✨ AI가 새로 짠 경로 3개예요.':'✨ Three new routes made by AI.'):(k?`${AISEL.days}일 추천 경로 3개`:`3 routes for ${AISEL.days} days`)}</p><div class="aigrid">${list.map(r=>aiCol(r,!!AIRES)).join('')}</div><p class="note">${k?'도시 이름을 누르면 지도에서 열려요 · KTX = KTX가 서는 곳 · 퀘스트 = 지자체 인증 퀘스트 · 열차 시간은 코레일에서 확인하세요.':'Tap a place to open it on the map · KTX = has a KTX stop · Quest = city-verified quest · Check train times on Korail.'}</p>`;}
 async function aiRun(btn){const k=KO_();const st=document.getElementById('aistat');
  const sample=await (window.claude&&window.claude.use?window.claude.use("sample").catch(()=>null):null);
- if(!sample){st.textContent=k?'이 화면에서는 AI를 쓸 수 없어요. 대표 경로를 보여 드려요.':'AI is not available in this view, so here are our signature routes.';return;}
+ if(!sample){btn.hidden=true;st.textContent='';return;}
  const ids=order.filter(id=>id!=='ulleung-dokdo');
  const towns=ids.map(id=>id+': '+SPOTS[id].map(s=>s[0]).join(', ')).join('\n');
  const ints=AISEL.ints.map(i=>AIINT.find(x=>x[0]===i)[1]).join(', ')||'anything';
- const prompt=`You plan trips in South Korea for first-time visitors from the US. Make 3 clearly different routes for a ${AISEL.days}-day trip starting in ${regName(AISEL.start)} (English name: ${R[AISEL.start].en}). Interests: ${ints}. One stop per day, realistic travel by KTX/bus, no backtracking.
+ const prompt=`You plan trips in South Korea for first-time visitors from the US. Make 3 clearly different routes for a ${AISEL.days}-day trip starting in ${R[AISEL.start].en}. Interests: ${ints}. One stop per day, realistic travel by KTX/bus, no backtracking.
 Use ONLY these region ids and town names (town may be null for the region's main city):
 ${towns}
 Return JSON only: {"routes":[{"name_en":"","name_ko":"","vibe_en":"","vibe_ko":"","days":[{"region":"<id>","town":"<town or null>","plan_en":"<max 12 words>","plan_ko":"<max 30 chars>"}]}]} with exactly ${AISEL.days} days each.`;
- btn.disabled=true;st.textContent=k?'AI가 경로를 짜는 중…':'AI is planning your routes…';
+ btn.disabled=true;st.textContent=k?'AI가 경로를 짜는 중… (10초쯤)':'AI is planning… (about 10 s)';
  try{const j=await sample.json(prompt,{modelTier:'default'});
   const rs=(j&&j.routes||[]).slice(0,3).map(r=>({n:[String(r.name_en||'Route'),String(r.name_ko||r.name_en||'경로')],v:[String(r.vibe_en||''),String(r.vibe_ko||'')],d:(r.days||[]).filter(x=>R[x.region]).map(x=>[x.region,townOK(x.region,x.town)?x.town:null,String(x.plan_en||''),String(x.plan_ko||x.plan_en||'')])})).filter(r=>r.d.length);
   if(!rs.length)throw {message:'empty'};AIRES=rs;st.textContent='';aiRender();}
- catch(e){st.textContent=e&&e.code==='rate_limited'?(k?'잠시 후 다시 시도해 주세요.':'Too many requests: try again in a minute.'):(k?'AI 경로를 만들지 못했어요. 대표 경로를 보여 드려요.':'Could not make AI routes, so here are our signature routes.');}
+ catch(e){st.textContent=e&&e.code==='rate_limited'?(k?'잠시 후 다시 눌러 주세요.':'Try again in a minute.'):(k?'AI가 지금 응답하지 않아요. 아래 추천 경로를 써 주세요.':'AI did not answer. Use the routes below.');}
  finally{btn.disabled=false;}}
-function openAI(){const k=KO_();const d=mkModal('aiplan','AI routes',true);d.querySelector('.mbox').classList.add('xwide');
- d.querySelector('.mb').innerHTML=`<div class="pbody"><h2>${k?'AI 경로 비교':'Compare AI routes'}</h2><p class="lead">${k?'경로는 AI가 짜고, 루트마크는 KTX·지자체 인증 퀘스트·혜택을 붙여 드려요.':'AI plans the route. Routemark adds KTX stops, city-verified quests and partner perks.'}</p>
- <div class="aiform"><label>${k?'일정':'Days'}<select id="aidays">${[3,4,5,7].map(n=>`<option${n===AISEL.days?' selected':''}>${n}</option>`).join('')}</select></label><label>${k?'출발':'Start'}<select id="aistart">${['seoul','busan','incheon'].map(id=>`<option value="${id}"${id===AISEL.start?' selected':''}>${esc(regName(id))}</option>`).join('')}</select></label></div>
- <div class="aiints" role="group" aria-label="Interests">${AIINT.map(i=>`<button type="button" data-aiint="${i[0]}" aria-pressed="${AISEL.ints.includes(i[0])}">${esc(k?i[2]:i[1])}</button>`).join('')}</div>
- <button type="button" id="airun" class="pbtn">${k?'AI로 경로 3개 만들기':'Make 3 routes with AI'}</button> <span id="aistat" class="note" role="status"></span>
+function aiChips(){const k=KO_();const c=(attr,val,on,label)=>`<button type="button" ${attr}="${val}" aria-pressed="${on}">${label}</button>`;
+ return `<div class="aistep"><b>${k?'① 며칠 여행해요?':'① How many days?'}</b><div class="aiints">${[3,5,7].map(n=>c('data-aidays',n,AISEL.days===n,k?n+'일':n+' days')).join('')}</div></div>
+ <div class="aistep"><b>${k?'② 어디로 도착해요?':'② Where do you land?'}</b><div class="aiints">${[['seoul','Seoul (Incheon)','서울 (인천공항)'],['busan','Busan (Gimhae)','부산 (김해공항)']].map(s=>c('data-aistart',s[0],AISEL.start===s[0],k?s[2]:s[1])).join('')}</div></div>
+ <div class="aistep"><b>${k?'③ 뭐가 좋아요? (여러 개 OK)':'③ What do you like? (pick any)'}</b><div class="aiints">${AIINT.map(i=>c('data-aiint',i[0],AISEL.ints.includes(i[0]),i[3]+' '+(k?i[2]:i[1]))).join('')}</div></div>`;}
+function openAI(){const k=KO_();const d=mkModal('aiplan',k?'여행 경로 짜기':'Plan my route',true);d.querySelector('.mbox').classList.add('xwide');AIRES=null;
+ const canAI=!!(window.claude&&window.claude.use);
+ d.querySelector('.mb').innerHTML=`<div class="pbody"><h2>${k?'여행 경로 짜기':'Plan my route'}</h2><p class="lead">${k?'아래에서 골라만 주세요. 누를 때마다 경로 3개가 바로 바뀌어요.':'Just tap your picks. Three routes update instantly.'}</p>
+ <div class="aichips">${aiChips()}</div>
+ ${canAI?`<div class="airow"><button type="button" id="airun">${k?'✨ AI로 새로 짜 보기':'✨ Try new routes with AI'}</button> <span id="aistat" class="note" role="status"></span></div>`:''}
  <div class="aires"></div></div>`;
  aiRender();openM(d);}
 window.openAI=openAI;
-document.addEventListener('change',e=>{if(e.target.id==='aidays')AISEL.days=+e.target.value;if(e.target.id==='aistart')AISEL.start=e.target.value;});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-aiint],#airun,[data-aigo],[data-aisave]');if(!b)return;
- if(b.dataset.aiint){const v=b.dataset.aiint;AISEL.ints=AISEL.ints.includes(v)?AISEL.ints.filter(x=>x!==v):AISEL.ints.concat(v);b.setAttribute('aria-pressed',AISEL.ints.includes(v));return;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aiint],[data-aidays],[data-aistart],#airun,[data-aigo],[data-aisave]');if(!b)return;
+ if(b.dataset.aiint||b.dataset.aidays||b.dataset.aistart){
+  if(b.dataset.aiint){const v=b.dataset.aiint;AISEL.ints=AISEL.ints.includes(v)?AISEL.ints.filter(x=>x!==v):AISEL.ints.concat(v);}
+  if(b.dataset.aidays)AISEL.days=+b.dataset.aidays;if(b.dataset.aistart)AISEL.start=b.dataset.aistart;
+  AIRES=null;const d=document.getElementById('aiplan');d.querySelector('.aichips').innerHTML=aiChips();aiRender();return;}
  if(b.id==='airun'){aiRun(b);return;}
  if(b.dataset.aigo){const [id,t]=b.dataset.aigo.split('|');document.getElementById('aiplan').hidden=true;const i=t?SPOTS[id].findIndex(s=>s[0]===t):-1;select(id,i>=0?i:null);return;}
  if(b.dataset.aisave){const arr=JSON.parse(b.dataset.aisave);const seen=new Set();arr.forEach(([id,t])=>{const key=id+'|'+(t||'');if(seen.has(key))return;seen.add(key);const s=t&&SPOTS[id].find(q=>q[0]===t);
-  const name=s?s[0]:R[id].en,ko=s?s[1]:R[id].ko;if(!TRIP.stops.some(x=>x.name===name))TRIP.stops.push({name,ko,q:ko,sub:R[id].en});});saveTrip();toast(KO_()?'내 동선에 담았어요':'Saved to My trip');}});
+  const name=s?s[0]:R[id].en,ko=s?s[1]:R[id].ko;if(!TRIP.stops.some(x=>x.name===name))TRIP.stops.push({name,ko,q:ko+' '+kc(id),sub:s?s[0]:R[id].en,rid:id});});saveTrip();toast(KO_()?'내 동선에 담았어요':'Saved to My trip');}});
 
 importTrip();
 try{document.fonts&&document.fonts.ready.then(()=>{if(state.id)drawSpots(state.id,state.spot);else drawCities();});}catch(e){}
@@ -1623,7 +1693,8 @@ footer{background:var(--surf)}
 .aiints{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
 .aiints button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:#0f1630;border-radius:999px;padding:8px 14px;min-height:40px}
 .aiints button[aria-pressed=true]{background:#1F3FD1;border-color:#1F3FD1;color:#fff}
-#airun{min-height:46px}#airun:disabled{opacity:.6}
+#airun{min-height:42px;font:inherit;font-size:14px;font-weight:700;background:#fff;color:#5b3fd0;border:1.5px solid #cfc4ff;border-radius:999px;padding:8px 16px;cursor:pointer}#airun:disabled{opacity:.6}
+.aistep{margin:10px 0 2px}.aistep>b{display:block;font-size:14.5px;margin-bottom:6px}.aistep .aiints{margin:0 0 6px}.airow{margin:8px 0 2px}
 .aih{font-weight:700;margin:18px 0 10px}
 .aigrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:820px){.aigrid{grid-template-columns:minmax(0,1fr)}}
