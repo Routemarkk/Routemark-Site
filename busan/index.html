@@ -156,7 +156,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=document.ge
 function addKitBtn(){document.querySelectorAll('.feats').forEach(f=>{if(f.querySelector('[data-kit]'))return;const k=K();const b=document.createElement('button');b.type='button';b.dataset.kit='1';
  b.innerHTML=`<span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M4 12h16"/></svg></span>${k?'여행 준비물':'Travel essentials'}`;
  f.insertBefore(b,f.querySelector('[data-open="ktx"]'));});}
-let rmBusy=false;function rmPass(){if(rmBusy)return;rmBusy=true;try{addKitBtn();addAds();hygiene(document);addKKday();}finally{rmBusy=false;}}
+let rmBusy=false;function rmPass(){if(rmBusy)return;rmBusy=true;try{addKitBtn();addAds();hygiene(document);addKKday();document.querySelectorAll('a[href^="http"]').forEach(monetize);}finally{rmBusy=false;}}
 setTimeout(rmPass,0);new MutationObserver(rmPass).observe(document.body,{childList:true,subtree:true});window.addEventListener('hashchange',()=>setTimeout(rmPass,0));
 /* local ad slots on each region view */
 const RN={seoul:['Seoul','서울'],busan:['Busan','부산'],jeju:['Jeju','제주'],incheon:['Incheon','인천'],gyeonggi:['Gyeonggi','경기'],gangwon:['Gangwon','강원'],'north-gyeongsang':['North Gyeongsang','경북'],'south-gyeongsang':['South Gyeongsang','경남'],'north-jeolla':['Jeonbuk','전북'],'south-jeolla':['South Jeolla','전남'],daegu:['Daegu','대구'],gwangju:['Gwangju','광주'],daejeon:['Daejeon','대전'],ulsan:['Ulsan','울산'],sejong:['Sejong','세종'],'north-chungcheong':['North Chungcheong','충북'],'south-chungcheong':['South Chungcheong','충남'],'ulleung-dokdo':['Ulleungdo & Dokdo','울릉·독도']};
