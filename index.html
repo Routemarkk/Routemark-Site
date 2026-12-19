@@ -1685,7 +1685,7 @@ try{document.fonts&&document.fonts.ready.then(()=>{if(state.id)drawSpots(state.i
 const pdlg=document.getElementById('partner');
 document.addEventListener('click',e=>{if(e.target.closest('[data-partner]')){pdlg.hidden=false;pdlg.querySelector('.x').focus();return;}if(e.target===pdlg||e.target.closest('#partner .x'))pdlg.hidden=true;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pdlg.hidden)pdlg.hidden=true;});
-if(!state.id)home();
+if(!state.id)home();else render();
 
 }
 </script>
