@@ -1422,13 +1422,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say],[data
 const QUESTS={gokseong:{en:'Gokseong Train Village Quest',ko:'곡성 기차마을 퀘스트',gift:['Gokseong specialty or experience voucher (sample)','곡성 특산품 또는 체험권 (예시)'],code:'0517',pin:'2027',key:'rm_quest_gokseong',
  steps:[{id:'g1',type:'gps',en:'Gokseong Station (KTX)',ko:'곡성역 (KTX)',lat:35.2837,lng:127.3038},
  {id:'g2',type:'photo',en:'Steam locomotive, Seomjin River Train Village',ko:'섬진강기차마을 증기기관차 앞'},
- {id:'g3',type:'receipt',en:'Ride the steam train or rail bike',ko:'증기기관차 또는 레일바이크 타기'},
- {id:'g4',type:'code',en:'Tourist taxi or partner restaurant',ko:'관광택시 또는 협력 식당'}]},
+ {id:'g3',type:'photo',en:'Seomjin River rail bike',ko:'섬진강 레일바이크'}]},
  busan:{en:'Busan Harbor Quest',ko:'부산 항구 퀘스트',gift:['Local specialty gift (sample)','지역 특산품 선물 (예시)'],code:'4827',pin:'2027',key:'rm_quest',
  steps:[{id:'s1',type:'gps',en:'Haeundae Beach',ko:'해운대 해수욕장',lat:35.1587,lng:129.1604},
  {id:'s2',type:'photo',en:'Gamcheon Culture Village',ko:'감천문화마을',lat:35.0975,lng:129.0106},
- {id:'s3',type:'receipt',en:'Eat at Jagalchi Market',ko:'자갈치시장에서 식사',lat:35.0966,lng:129.0306},
- {id:'s4',type:'code',en:'Partner café',ko:'협력 카페',lat:35.1003,lng:129.0325}]}};
+ {id:'s3',type:'receipt',en:'Eat at Jagalchi Market',ko:'자갈치시장에서 식사',lat:35.0966,lng:129.0306}]}};
 let QID='gokseong',QUEST=QUESTS[QID];
 function qLoad(){try{return JSON.parse(localStorage.getItem(QUEST.key)||'')||{p:{}};}catch(e){return {p:{}};}}
 function qUse(id){if(!QUESTS[id])return;QID=id;QUEST=QUESTS[id];QS=qLoad();}
@@ -1459,9 +1457,9 @@ function openQuest(){const k=KO_(),d=mkModal('quest','Quest demo',true),P=QS.p,d
   :all?`<div class="qfinal"><h3>${k?'마지막 단계: 관광안내소 직원 확인':'Last step: show this at the tourist information center'}</h3><p>${k?'직원이 여권으로 외국인인지 확인하고, 아래 기록을 검토한 뒤 직원 PIN을 넣어요. 선물은 여권 1개당 1번만.':'Staff check your passport, review the record below, then enter their PIN. One gift per passport.'}</p>
    ${flags.length?flags.map(x=>`<p class="qflag">⚠ ${esc(x)}</p>`).join(''):`<p class="qproof">${k?'이상 신호 없음':'No red flags'}</p>`}
    <div class="qrow"><input type="text" id="qpp" placeholder="${k?'여권 번호 (직원 입력)':'Passport no. (staff)'}" autocomplete="off"><input type="password" id="qpin" placeholder="${k?'직원 PIN (데모: 2027)':'Staff PIN (demo: 2027)'}"></div><button type="button" data-q="redeem">${k?'확인하고 선물 지급':'Verify & give gift'}</button></div>`:'';
- d.querySelector('.mb').innerHTML=`<div class="pbody qbody"><p class="demo">${k?'데모예요. 지자체 협력 전이라 실제 선물은 없어요.':'Demo only. No real gift yet: this shows partner governments how it would work.'}</p>
+ d.querySelector('.mb').innerHTML=`<div class="pbody qbody"><p class="demo">${k?'샘플 코스예요. 지자체와 협의하기 전 제안용이라 실제 선물은 없어요.':'Sample route for proposals. Not yet agreed with the local government, so there is no real gift.'}</p>
   <div class="qtabs" role="group">${Object.keys(QUESTS).map(id=>`<button type="button" data-q="use" data-id="${id}" aria-pressed="${id===QID}">${esc(k?QUESTS[id].ko:QUESTS[id].en)}</button>`).join('')}</div>
-  <h2>🎁 ${esc(k?QUEST.ko:QUEST.en)} · ${done}/${QUEST.steps.length}</h2><p>${k?'네 곳을 다 인증하면 관광안내소에서 지자체가 직접 선물을 줘요. 장소마다 증명 방법이 달라서 집에서 가짜로 채우기 어려워요.':'Prove each stop, then the local government hands you a gift at its tourist information center. Each stop uses a different proof, so it can’t be faked from home.'}</p>
+  <h2>🎁 ${esc(k?QUEST.ko:QUEST.en)} · ${done}/${QUEST.steps.length}</h2><p>${k?QUEST.steps.length+'곳을 다 인증하면 관광안내소에서 지자체가 직접 선물을 줘요. 장소마다 증명 방법이 달라서 집에서 가짜로 채우기 어려워요.':'Prove each stop, then the local government hands you a gift at its tourist information center. Each stop uses a different proof, so it can’t be faked from home.'}</p>
   <ol class="qsteps">${QUEST.steps.map(step).join('')}</ol>${fin}<p class="note"><button type="button" class="more" data-q="reset">${k?'데모 초기화':'Reset demo'}</button></p></div>`;
  if(!d.dataset.qw){d.dataset.qw=1;d.addEventListener('click',qClick);d.addEventListener('change',qFile);}
  if(d.hidden)openM(d);}
