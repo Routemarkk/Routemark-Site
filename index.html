@@ -207,6 +207,7 @@ header p{margin:0;font-size:14px;opacity:.9}
 .chip:focus-visible,.spot:focus-visible,.town:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </style>
 <style>
+.qdesk{font:800 52px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-align:center;margin:18px 0 6px}
 .qtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.qtabs button{font:inherit;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;min-height:36px}.qtabs button[aria-pressed=true]{background:#D63E28;border-color:#D63E28;color:#fff}
 .qbody .demo{background:#fff3cd;color:#6b4e00;border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:700;margin:0 0 12px}
 .qsteps{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
@@ -1370,7 +1371,7 @@ function mkModal(id,label,wide){let d=document.getElementById(id);if(d)return d;
  d.innerHTML=`<div class="mbox${wide?' wide':''}"><button class="x" aria-label="Close">×</button><div class="mb"></div></div>`;document.body.appendChild(d);
  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x'))d.hidden=true;});return d;}
 function openM(d){d.hidden=false;d.querySelector('.x').focus();}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')['story','pass','k101','quest','ktx','aiplan'].forEach(i=>{const d=document.getElementById(i);if(d)d.hidden=true;});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')['story','pass','k101','quest','qdesk','ktx','aiplan'].forEach(i=>{const d=document.getElementById(i);if(d)d.hidden=true;});});
 const SHORTS=window.RM_SHORTS={ // region id -> YouTube Short (verified by 도디, Dec 2026)
  "busan":"https://www.youtube.com/shorts/AS68JlhnCGU",
  "south-gyeongsang":"https://www.youtube.com/shorts/UAGgddYpUDo",
@@ -1454,7 +1455,9 @@ function openQuest(){const k=KO_(),d=mkModal('quest','Quest demo',true),P=QS.p,d
   return `<li class="qstep${p&&!p.sim?' ok':''}"><h3><span>${esc(k?s.ko:s.en)}</span><span class="how">${k?h[1]:h[0]}</span></h3><p>${k?h[3]:h[2]}</p>${proof}${acts?`<div class="acts">${acts}</div>`:''}</li>`;};
  const flags=qFlags();
  const fin=QS.r?`<div class="qgift">🎁 ${k?'인증 완료! 선물 수령':'Verified! Gift received'}<br><small>${esc(k?QUEST.gift[1]:QUEST.gift[0])} · ${qT(QS.r.t)} · #${QS.r.c}</small></div>`
-  :all?`<div class="qfinal"><h3>${k?'마지막 단계: 관광안내소 직원 확인':'Last step: show this at the tourist information center'}</h3><p>${k?'직원이 여권으로 외국인인지 확인하고, 아래 기록을 검토한 뒤 직원 PIN을 넣어요. 선물은 여권 1개당 1번만.':'Staff check your passport, review the record below, then enter their PIN. One gift per passport.'}</p>
+  :all?`<div class="qfinal"><h3>${k?'마지막 단계: 관광안내소 직원 확인':'Last step: show this at the tourist information center'}</h3>
+   ${QS.desk?`<p class="qproof">✓ ${k?'안내소 코드 확인됨':'Desk code confirmed'} · ${qT(QS.desk)}</p>`:`<p>${k?'1) 안내소 화면에 뜬 6자리 코드를 넣어요 (30초마다 바뀜).':'1) Enter the 6-digit code on the desk screen (changes every 30 s).'}</p><div class="qrow"><input type="text" inputmode="numeric" maxlength="6" id="qdin" placeholder="${k?'안내소 코드 6자리':'6-digit desk code'}"><button type="button" data-q="desk">${k?'확인':'Check'}</button></div><p class="note"><a href="#quest-desk-${QID}">${k?'샘플 안내소 화면 열기':'Open sample desk screen'}</a></p>`}
+   <p>${k?'2) 직원이 여권을 확인하고 PIN을 넣어요.':'2) Staff check your passport and enter their PIN.'}</p><p>${k?'직원이 여권으로 외국인인지 확인하고, 아래 기록을 검토한 뒤 직원 PIN을 넣어요. 선물은 여권 1개당 1번만.':'Staff check your passport, review the record below, then enter their PIN. One gift per passport.'}</p>
    ${flags.length?flags.map(x=>`<p class="qflag">⚠ ${esc(x)}</p>`).join(''):`<p class="qproof">${k?'이상 신호 없음':'No red flags'}</p>`}
    <div class="qrow"><input type="text" id="qpp" placeholder="${k?'여권 번호 (직원 입력)':'Passport no. (staff)'}" autocomplete="off"><input type="password" id="qpin" placeholder="${k?'직원 PIN (데모: 2027)':'Staff PIN (demo: 2027)'}"></div><button type="button" data-q="redeem">${k?'확인하고 선물 지급':'Verify & give gift'}</button></div>`:'';
  d.querySelector('.mb').innerHTML=`<div class="pbody qbody"><p class="demo">${k?'샘플 코스예요. 지자체와 협의하기 전 제안용이라 실제 선물은 없어요.':'Sample route for proposals. Not yet agreed with the local government, so there is no real gift.'}</p>
@@ -1472,6 +1475,7 @@ function qClick(e){const b=e.target.closest('[data-q]');if(!b)return;const k=KO_
    ()=>toast(k?'위치 권한이 필요해요. 데모 버튼을 써 보세요.':'Location blocked. Try the demo button.'),{enableHighAccuracy:true,timeout:15000,maximumAge:0});return;}
  if(q==='code'){const v=(document.getElementById('qc')||{}).value;if(v===QUEST.code)qStamp(s.id,{});else toast(k?'코드가 맞지 않아요':'Wrong code');return;}
  if(q==='reset'){QS={p:{}};qSave();openQuest();return;}
+ if(q==='desk'){const v=((document.getElementById("qdin")||{}).value||'').trim(),w=Math.floor(Date.now()/30000);Promise.all([qDeskCode(QID,w),qDeskCode(QID,w-1)]).then(c=>{if(c.includes(v)){QS.desk=Date.now();qSave();toast(k?'안내소 코드 확인':'Desk code confirmed');openQuest();}else toast(k?'코드가 맞지 않거나 시간이 지났어요':'Wrong or expired code');});return;}
  if(q==='redeem')qRedeem();}
 function qFile(e){const inp=e.target.closest('[data-qf]');if(!inp||!inp.files[0])return;const k=KO_(),id=inp.dataset.qf,s=QUEST.steps.find(x=>x.id===id);let extra={};
  if(s.type==='receipt'){const g=i=>(document.getElementById(i)||{}).value.trim();extra={store:g('qr-store'),amt:g('qr-amt'),date:g('qr-date'),no:g('qr-no')};
@@ -1479,12 +1483,18 @@ function qFile(e){const inp=e.target.closest('[data-qf]');if(!inp||!inp.files[0]
   let used=[];try{used=JSON.parse(localStorage.getItem('rm_quest_rcpt')||'[]');}catch(x){}const key=(extra.store+'|'+extra.no).toLowerCase();
   if(used.includes(key)){toast(k?'이미 사용된 영수증이에요':'This receipt was already used');inp.value='';return;}used.push(key);try{localStorage.setItem('rm_quest_rcpt',JSON.stringify(used));}catch(x){}}
  const img=new Image(),u=URL.createObjectURL(inp.files[0]);img.onload=()=>{const c=document.createElement('canvas'),sc=240/Math.max(img.width,img.height);c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);qStamp(id,Object.assign({img:c.toDataURL('image/jpeg',.6)},extra));};img.src=u;}
-async function qRedeem(){const k=KO_(),pp=(document.getElementById('qpp').value||'').trim().toUpperCase(),pin=document.getElementById('qpin').value;
+async function qRedeem(){if(!QS.desk){toast(KO_()?'먼저 안내소 코드를 넣어 주세요':'Enter the desk code first');return;}const k=KO_(),pp=(document.getElementById('qpp').value||'').trim().toUpperCase(),pin=document.getElementById('qpin').value;
  if(pin!==QUEST.pin){toast(k?'직원 PIN이 틀려요':'Wrong staff PIN');return;}if(pp.length<6){toast(k?'여권 번호를 확인해 주세요':'Check the passport number');return;}
  let h=pp;try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rm-quest:'+pp));h=[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch(e){}
  let L=[];try{L=JSON.parse(localStorage.getItem(QUEST.key+'_pp')||'[]');}catch(e){}if(L.includes(h)){toast(k?'이 여권은 이미 선물을 받았어요':'This passport already got a gift');return;}
  L.push(h);try{localStorage.setItem(QUEST.key+'_pp',JSON.stringify(L));}catch(e){}QS.r={t:Date.now(),c:Math.random().toString(36).slice(2,8).toUpperCase()};qSave();toast(k?'선물 지급 완료':'Gift given');openQuest();}
-function qHash(){const m=location.hash.match(/^#quest(?:-([a-z]+))?$/);if(m){qUse(m[1]||'gokseong');openQuest();}}
+async function qDeskCode(id,w){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rm-desk:'+id+':'+w));const v=new DataView(b).getUint32(0);return String(v%1e6).padStart(6,'0');}catch(e){return '000000';}}
+let qDeskT=0;
+function openDesk(id){const k=KO_(),q=QUESTS[id]||QUESTS.gokseong,d=mkModal('qdesk','Desk code',false);
+ d.querySelector('.mb').innerHTML=`<div class="pbody qbody"><p class="demo">${k?'샘플 화면이에요. 실제로는 관광안내소 모니터나 태블릿에 띄워 둬요.':'Sample screen. In real use it runs on the tourist information center monitor or tablet.'}</p><h2>${esc(k?q.ko:q.en)} · ${k?'안내소 확인 코드':'Desk code'}</h2><p>${k?'방문객이 이 코드를 앱에 넣어요. 30초마다 바뀌어서 사진으로 찍어 보내도 곧 못 써요. (정식 버전은 QR로 띄워요.)':'Visitors type this code into the app. It changes every 30 seconds, so a shared screenshot soon stops working. (The live version shows it as a QR.)'}</p><p class="qdesk" id="qdc">------</p><p class="note" id="qdt"></p></div>`;
+ clearInterval(qDeskT);const tick=async()=>{if(d.hidden&&qDeskT){clearInterval(qDeskT);return;}const n=Date.now(),w=Math.floor(n/30000),el=document.getElementById('qdc'),t=document.getElementById('qdt');if(!el)return;el.textContent=await qDeskCode(id,w);t.textContent=(k?'다음 코드까지 ':'Next code in ')+(30-Math.floor(n/1000)%30)+(k?'초':'s');};
+ tick();qDeskT=setInterval(tick,1000);if(d.hidden)openM(d);}
+function qHash(){const dm=location.hash.match(/^#quest-desk(?:-([a-z]+))?$/);if(dm){openDesk(dm[1]||'gokseong');return;}const m=location.hash.match(/^#quest(?:-([a-z]+))?$/);if(m){qUse(m[1]||'gokseong');openQuest();}}
 window.addEventListener('hashchange',qHash);setTimeout(qHash,0);
 svg.addEventListener('click',e=>{if(window.RM_FUT&&e.target.closest('.mk.fut'))setTimeout(()=>{const c=document.querySelector('.c-proj');if(c)c.scrollIntoView({behavior:reduce.matches?'auto':'smooth',block:'start'});},600);});
 // ===== KTX towns (checked Dec 2026 against line timetables) =====
