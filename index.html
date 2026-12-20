@@ -1045,8 +1045,8 @@ function place(t,x,y,pos,s){const o=OFF[pos];t.setAttribute('x',x+o[0]*s);t.setA
 function marker(x,y,id,label,sub,cls,scale,pos,extra){
  const g=mk('g',{class:'mk '+cls,tabindex:0,role:'button'});g.dataset.id=id;if(extra!=null)g.dataset.spot=extra;
  const c=mk('circle',{cx:x,cy:y,r:(cls.includes('major')?4.4:3.4)*scale,'stroke-width':1.4*scale});c.dataset.id=id;if(extra!=null)c.dataset.spot=extra;g.appendChild(c);
- const fs=(cls.includes('major')?14:11.5)*scale;
- const t=mk('text',{'font-size':fs,'stroke-width':3.5*scale});t.dataset.id=id;if(extra!=null)t.dataset.spot=extra;
+ const fs=(cls.includes('major')?16:13.5)*scale;
+ const t=mk('text',{'font-size':fs,'stroke-width':4.5*scale});t.dataset.id=id;if(extra!=null)t.dataset.spot=extra;
  t.appendChild(document.createTextNode(label));
  if(sub){const s=mk('tspan',{class:'s','font-size':fs*.9});s.textContent=sub;s.dataset.id=id;if(extra!=null)s.dataset.spot=extra;t.appendChild(s);}
  place(t,x,y,pos||'r',scale);g.appendChild(t);layer.appendChild(g);return {t,x,y,scale};}
@@ -2033,6 +2033,11 @@ details.more>summary::before{content:'+ ';}details.more[open]>summary::before{co
 details.more .pb{padding-left:0!important;padding-right:0!important}
 a.hxb{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 #nl button{padding:8px 16px;border-radius:999px;border:0;background:#D63E28;color:#fff;font-weight:600}
+</style>
+<style id="rm-read">
+#kmap .mk text{font-family:'Inter Tight','Gothic A1',system-ui,sans-serif!important;font-weight:800!important;letter-spacing:.01em;stroke-linejoin:round;stroke-linecap:round;text-rendering:geometricPrecision}
+#kmap .mk text .s{fill:#b3260f!important;font-weight:700!important}
+#kmap .mk.red text{fill:#ff8a70!important;stroke:#081243!important}
 </style>
 </body>
 </html>
