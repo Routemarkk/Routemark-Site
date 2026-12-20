@@ -1427,7 +1427,7 @@ const QUESTS={gokseong:{en:'Gokseong Train Village Quest',ko:'곡성 기차마�
  busan:{en:'Busan Harbor Quest',ko:'부산 항구 퀘스트',gift:['Local specialty gift (sample)','지역 특산품 선물 (예시)'],code:'4827',pin:'2027',key:'rm_quest',
  steps:[{id:'s1',type:'gps',en:'Haeundae Beach',ko:'해운대 해수욕장',lat:35.1587,lng:129.1604},
  {id:'s2',type:'photo',en:'Gamcheon Culture Village',ko:'감천문화마을',lat:35.0975,lng:129.0106},
- {id:'s3',type:'receipt',en:'Eat at Jagalchi Market',ko:'자갈치시장에서 식사',lat:35.0966,lng:129.0306}]}};
+ {id:'s3',type:'gps',en:'Jagalchi Market',ko:'자갈치시장',lat:35.0966,lng:129.0306}]}};
 let QID='gokseong',QUEST=QUESTS[QID];
 function qLoad(){try{return JSON.parse(localStorage.getItem(QUEST.key)||'')||{p:{}};}catch(e){return {p:{}};}}
 function qUse(id){if(!QUESTS[id])return;QID=id;QUEST=QUESTS[id];QS=qLoad();}
