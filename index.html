@@ -1059,7 +1059,7 @@ function declutter(items){const placed=[];const out=b=>{const m=vb[2]*.01;return
   place(it.t,it.x,it.y,best,it.scale);if(bestO>0&&!it.keep){it.t.style.display='none';continue;}placed.push(pad(it.t.getBBox()));}}
 function drawCities(){layer.innerHTML='';if(window.RM_FUT&&window.drawFuture){window.drawFuture();return;}for(const [n,lat,lon,id,m,pos] of C)marker(X(lon),Y(lat),id,cn(n,id),'',m===2?'red':m?'major':'',1,pos);}
 function drawSpots(id,sel){layer.innerHTML='';const k=vb[2]/650;const sp=SPOTS[id];
- const items=sp.map((s,i)=>{const x=X(s[4]),y=Y(s[3]);const left=x>vb[0]+vb[2]*.62;const m=marker(x,y,id,sn(s),ss(id,i),(i===sel?'sel major':'major'),k*(narrow.matches?1.45:1.15),s[5]||(left?'l':'r'),i);m.pref=s[5]||(left?'l':'r');m.keep=i===sel;return m;});items.sort((a,b)=>b.keep-a.keep);declutter(items);}
+ const items=sp.map((s,i)=>{const x=X(s[4]),y=Y(s[3]);const left=x>vb[0]+vb[2]*.62;const m=marker(x,y,id,sn(s),i===sel?ss(id,i):"",(i===sel?'sel major':'major'),k*(narrow.matches?1.45:1.15),s[5]||(left?'l':'r'),i);m.pref=s[5]||(left?'l':'r');m.keep=i===sel;return m;});items.sort((a,b)=>b.keep-a.keep);declutter(items);}
 let state={id:null,spot:null,tab:'overview',filter:'All'},stayText='';
 function crumbs(){let h=`<button data-go="">${esc(t('korea'))}</button>`;if(state.id){h+=`<span>›</span>`+(state.spot!=null?`<button data-go="${state.id}">${esc(rg(state.id,0))}</button><span>›</span><span>${esc(sn(SPOTS[state.id][state.spot]))}</span>`:`<span>${esc(rg(state.id,0))}</span>`);}return `<nav class="crumb" aria-label="Breadcrumb">${h}</nav>`;}
 function home(){const k=LANG==='ko';
@@ -1078,8 +1078,8 @@ function render(){
  if(!state.id){home();return;}
  const r=R[state.id],sp=state.spot!=null?SPOTS[state.id][state.spot]:null;
  const where=sp?sp[1]:kc(state.id),whereEn=sp?sp[0]:r.q;
- let eat=r.eat,eatNote='';
- if(sp){const m=r.eat.filter(e=>norm(e[2]).includes(norm(sp[0])));if(m.length)eat=m;else eatNote=`<p class="note">${esc(t('nopicks',{x:sn(sp),r:rg(state.id,0)}))}</p>`;}
+ let eat=r.eat,eatNote='',noTown=0;
+ if(sp){const m=r.eat.filter(e=>norm(e[2]).includes(norm(sp[0])));if(m.length)eat=m;else{const ko=LANG==='ko',metro=['seoul','busan','daegu','incheon','gwangju','daejeon','ulsan'].includes(state.id),q=(metro?kc(state.id)+' ':'')+sp[1]+' 맛집',g='https://www.google.com/maps/search/'+encodeURIComponent('restaurants in '+sp[0]+', '+(metro?R[state.id].city+', ':'')+'South Korea');noTown=1;eatNote=`<div class="townfind"><p class="note">${ko?esc(sp[1])+' 맛집은 지도에서 바로 찾아보세요. 아래는 '+esc(rg(state.id,0))+' 추천 맛집이에요.':'We don’t have hand-picked restaurants in '+esc(sp[0])+' yet. Find places to eat there on the map, or see our picks elsewhere in '+esc(rg(state.id,0))+' below.'}</p><div class="tfb"><a href="${naver(q)}" target="_blank" rel="noopener">${ko?'네이버 지도: '+esc(sp[1])+' 맛집':'Naver Map: '+esc(sp[0])}</a><a href="${g}" target="_blank" rel="noopener">${ko?'구글 지도: ':'Google Maps: '}${ko?esc(sp[1])+' 식당':'restaurants in '+esc(sp[0])}</a></div></div>`;}}
  const types=['All',...new Set(eat.map(e=>META[e[1]][0]))];if(!types.includes(state.filter))state.filter='All';
  const shown=eat.filter(e=>state.filter==='All'||META[e[1]][0]===state.filter);
  const lim=state.all?shown.length:6;
@@ -1099,7 +1099,7 @@ function render(){
  <div class="townbar"><p>${ico('star')}${esc(t('famous'))}</p><div class="towns">${towns}</div></div>
  <div class="cards">
  ${sp?'':card('c-gov','build',(GL[LANG]||GL.en)[0],govHTML(state.id))}
- ${card('c-eat','eat',(sp?t('eatIn',{x:sn(sp)}):t('eatAll'))+' ('+eat.length+')',eatHTML+(window.dietLinks?window.dietLinks(state.id):''))}
+ ${card('c-eat','eat',(sp&&!noTown?t('eatIn',{x:sn(sp)}):t('eatAll'))+' ('+eat.length+')',eatHTML+(window.dietLinks?window.dietLinks(state.id):''))}
  ${card('c-see','see',t('see'),seeHTML)}
  ${card('c-stay','stay',t('stay'),stayHTML)}
  ${card('c-go','go',t('go'),goHTML)}
@@ -2035,6 +2035,7 @@ a.hxb{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 #nl button{padding:8px 16px;border-radius:999px;border:0;background:#D63E28;color:#fff;font-weight:600}
 </style>
 <style id="rm-read">
+.townfind{margin:0 0 12px}.tfb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tfb a{font-weight:800;font-size:14.5px;padding:10px 14px;border-radius:12px;background:#D63E28;color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.tfb a+a{background:var(--card);color:var(--blue2,#1F3FD1);border:1.5px solid var(--line)}
 #kmap .mk text{font-family:'Inter Tight','Gothic A1',system-ui,sans-serif!important;font-weight:800!important;letter-spacing:.01em;stroke-linejoin:round;stroke-linecap:round;text-rendering:geometricPrecision}
 #kmap .mk text .s{fill:#b3260f!important;font-weight:700!important}
 #kmap .mk.red text{fill:#ff8a70!important;stroke:#081243!important}
