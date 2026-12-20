@@ -55,6 +55,7 @@ header p{margin:0;font-size:14px;opacity:.9}
 <header><div class="wrap">
 <a class="logo" href="#"><svg class="mark" viewBox="0 0 100 120" aria-hidden="true"><rect x="12" y="10" width="18" height="100" rx="9" fill="#fff"/><path d="M84 16 L40 60 L80 100" fill="none" stroke="#FF6B4A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="84" cy="16" r="11" fill="#FF6B4A" stroke="#1F3FD1" stroke-width="5"/><circle cx="80" cy="102" r="13" fill="#1F3FD1" stroke="#FF6B4A" stroke-width="8"/></svg>Routemark<span class="tag">Korea</span></a>
 <div class="search" role="search"><input id="q" type="search" placeholder="Search food, towns, sights" aria-label="Search" aria-controls="qres" aria-expanded="false" autocomplete="off"><ul id="qres" hidden></ul></div>
+<nav class="topnav" aria-label="Main"><button type="button" data-goregions="1">Regions</button><button type="button" data-open="story">Shorts</button><button type="button" data-kit="1">Travel</button><button type="button" data-partner="1">For Governments</button></nav>
 <button class="tripbtn" id="tripbtn" type="button">My trip <span></span></button>
 <div class="lang" id="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ko" aria-pressed="false">한국어</button></div>
 </div></header>
@@ -1059,10 +1060,10 @@ function drawSpots(id,sel){layer.innerHTML='';const k=vb[2]/650;const sp=SPOTS[i
  const items=sp.map((s,i)=>{const x=X(s[4]),y=Y(s[3]);const left=x>vb[0]+vb[2]*.62;const m=marker(x,y,id,sn(s),ss(id,i),(i===sel?'sel major':'major'),k*(narrow.matches?1.45:1.15),s[5]||(left?'l':'r'),i);m.pref=s[5]||(left?'l':'r');m.keep=i===sel;return m;});items.sort((a,b)=>b.keep-a.keep);declutter(items);}
 let state={id:null,spot:null,tab:'overview',filter:'All'},stayText='';
 function crumbs(){let h=`<button data-go="">${esc(t('korea'))}</button>`;if(state.id){h+=`<span>›</span>`+(state.spot!=null?`<button data-go="${state.id}">${esc(rg(state.id,0))}</button><span>›</span><span>${esc(sn(SPOTS[state.id][state.spot]))}</span>`:`<span>${esc(rg(state.id,0))}</span>`);}return `<nav class="crumb" aria-label="Breadcrumb">${h}</nav>`;}
-function home(){
- panel.innerHTML=`<div class="ph">${crumbs()}<h2>${esc(t('whereTo'))}</h2><p class="why">${esc(t('homeIntro'))}</p></div>${window.homeExtras?window.homeExtras():''}
- <div class="pb"><h3 class="sh">${LANG==='ko'?'월별 추천 루트':LANG==='ja'?'月別おすすめルート':LANG==='zh'?'每月推荐路线':'Best route by month'}</h3><div id="season">${(()=>{try{return seasonHTML()}catch(e){return ''}})()}</div></div>
- <div class="pb"><div class="regions">${order.map(id=>`<button class="spot" data-region="${id}"><b>${esc(rg(id,0))}</b><small>${esc(LANG==='ko'?R[id].en:R[id].ko)}</small><em>${esc(rg(id,1))}</em></button>`).join('')}</div></div>
+function home(){const k=LANG==='ko';
+ panel.innerHTML=`<div class="ph hmin">${crumbs()}<h2>${k?'지역별로 만나는 한국':'Discover Korea, region by region'}</h2><p class="why">${k?'지도에서 지역을 고르면 대표 명물, 맛집, 가는 법이 펼쳐져요.':'Pick a region on the map to see what it’s famous for, where to eat and how to get there.'}</p><button class="hcta" type="button" data-goregions="1">${k?'지역 둘러보기 →':'Explore regions →'}</button></div>
+ <div class="pb" id="regions-pb"><h3 class="sh">${k?'지역':'Regions'}</h3><div class="regions">${order.map(id=>`<button class="spot" data-region="${id}"><b>${esc(rg(id,0))}</b><small>${esc(k?R[id].en:R[id].ko)}</small><em>${esc(rg(id,1))}</em></button>`).join('')}</div></div>
+ <div class="pb"><details class="more"><summary>${k?'더 보기 · 경로 짜기, 쇼츠, 음식 여권, Korea 2030, 월별 루트':'More to explore · route planner, Shorts, food passport, Korea 2030, best route by month'}</summary>${window.homeExtras?window.homeExtras():''}<div class="pb"><h3 class="sh">${k?'월별 추천 루트':'Best route by month'}</h3><div id="season">${(()=>{try{return seasonHTML()}catch(e){return ''}})()}</div></div></details></div>
  <div class="pb">${partnerCTA()}</div>`;}
 function partnerCTA(id){const k=LANG==='ko',n=id?rg(id,0):'';
  const msg=id?(k?n+'의 역점사업, 특산품, 기업과 투자 정보를 영어로 소개하고 쇼츠로 알립니다. 이 자리에 공식 파트너로 소개될 수 있습니다.':'Feature '+n+'’s flagship projects, local products, companies and investment opportunities here in English, with Shorts on YouTube and Instagram.'):(k?'한국의 시·도와 기관을 미국과 해외에 소개합니다. 루트마크 공식 파트너가 되어 보세요.':'Are you a Korean city, province or agency? Introduce your region to US and global audiences as a Routemark Official Partner.');
@@ -1954,7 +1955,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=document.ge
 function addKitBtn(){document.querySelectorAll('.feats').forEach(f=>{if(f.querySelector('[data-kit]'))return;const k=K();const b=document.createElement('button');b.type='button';b.dataset.kit='1';
  b.innerHTML=`<span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M4 12h16"/></svg></span>${k?'여행 준비물':'Travel essentials'}`;
  f.insertBefore(b,f.querySelector('[data-open="ktx"]'));});}
-let rmBusy=false;function rmPass(){if(rmBusy)return;rmBusy=true;try{addKitBtn();addAds();hygiene(document);addKKday();document.querySelectorAll('a[href^="http"]').forEach(monetize);}finally{rmBusy=false;}}
+let rmBusy=false;function rmPass(){if(rmBusy)return;rmBusy=true;try{navLabels();addKitBtn();addAds();hygiene(document);addKKday();document.querySelectorAll('a[href^="http"]').forEach(monetize);}finally{rmBusy=false;}}
 setTimeout(rmPass,0);new MutationObserver(rmPass).observe(document.body,{childList:true,subtree:true});window.addEventListener('hashchange',()=>setTimeout(rmPass,0));
 /* local ad slots on each region view */
 const RN={seoul:['Seoul','서울'],busan:['Busan','부산'],jeju:['Jeju','제주'],incheon:['Incheon','인천'],gyeonggi:['Gyeonggi','경기'],gangwon:['Gangwon','강원'],'north-gyeongsang':['North Gyeongsang','경북'],'south-gyeongsang':['South Gyeongsang','경남'],'north-jeolla':['Jeonbuk','전북'],'south-jeolla':['South Jeolla','전남'],daegu:['Daegu','대구'],gwangju:['Gwangju','광주'],daejeon:['Daejeon','대전'],ulsan:['Ulsan','울산'],sejong:['Sejong','세종'],'north-chungcheong':['North Chungcheong','충북'],'south-chungcheong':['South Chungcheong','충남'],'ulleung-dokdo':['Ulleungdo & Dokdo','울릉·독도']};
@@ -1968,6 +1969,9 @@ function addAds(){const id=region();const host=document.querySelector('.panel .c
  if(!id){if(cur)cur.remove();return;}const key=id+'|'+(K()?'ko':'en');if(cur&&cur.dataset.key===key)return;if(cur)cur.remove();
  const w=document.createElement('div');w.innerHTML=adHTML(id);const el=w.firstElementChild;el.dataset.key=key;host.insertBefore(el,host.firstChild);
  el.addEventListener('click',e=>{if(e.target.closest('.rmad-b'))track('lead:ad-slot',id);});}
+/* top nav: labels follow language; "Regions" goes home and scrolls to the list */
+function navLabels(){const n=document.querySelector('.topnav');if(!n)return;const k=K(),L=k?['지역','쇼츠','여행 준비','지자체·기업']:['Regions','Shorts','Travel','For Governments'];n.querySelectorAll('button').forEach((b,i)=>{if(b.textContent!==L[i])b.textContent=L[i];});}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-goregions]'))return;const go=()=>{const el=document.getElementById('regions-pb');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});};if(region()){location.hash='';setTimeout(go,120);}else go();});
 /* services in the partner dialog (the $490 Shorts card already lives in the dialog itself) */
 const pb=document.querySelector('#partner .pbody');
 if(pb&&!pb.querySelector('.svc')){const mail='mailto:info@chaeumllc.com?subject=';
@@ -2006,6 +2010,17 @@ if(M.newsletter.action&&f1&&!document.getElementById('nl')){const f=document.cre
 .rmad-s,.rmad-e{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:#fff7f4;color:#0f1630;text-decoration:none}
 .rmad small{font-size:11px;font-weight:700;color:#8a5a50;text-transform:uppercase;letter-spacing:.05em}.rmad span{font-size:14px;color:#5d6680}
 .rmad-b{align-self:flex-start;margin-top:6px;font:inherit;font-weight:700;font-size:14px;border:0;border-radius:999px;padding:8px 14px;background:#D63E28;color:#fff;text-decoration:none;cursor:pointer}
+.topnav{display:flex;gap:4px;align-items:center}
+.topnav button{font:inherit;font-weight:600;font-size:14px;color:#dfe5ff;background:transparent;border:0;border-radius:999px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.topnav button:hover,.topnav button:focus-visible{background:rgba(255,255,255,.12);color:#fff}
+@media(max-width:900px){.topnav{order:9;flex-basis:100%;overflow-x:auto;padding-bottom:4px}}
+.hmin{padding-bottom:64px!important}.hmin h2{font-size:clamp(34px,4.4vw,56px)!important;line-height:1.05}
+.hcta{margin-top:14px;font:inherit;font-weight:700;font-size:16px;border:0;border-radius:999px;padding:12px 22px;background:#fff;color:#D63E28;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+details.more{border:1px solid #e4e8f2;border-radius:18px;background:#fff;padding:4px 14px}
+details.more>summary{cursor:pointer;font-weight:700;padding:12px 2px;color:#1F3FD1;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:'+ ';}details.more[open]>summary::before{content:'– ';}
+details.more .pb{padding-left:0!important;padding-right:0!important}
 a.hxb{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 #nl button{padding:8px 16px;border-radius:999px;border:0;background:#D63E28;color:#fff;font-weight:600}
 </style>

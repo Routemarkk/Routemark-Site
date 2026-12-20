@@ -156,7 +156,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const d=document.ge
 function addKitBtn(){document.querySelectorAll('.feats').forEach(f=>{if(f.querySelector('[data-kit]'))return;const k=K();const b=document.createElement('button');b.type='button';b.dataset.kit='1';
  b.innerHTML=`<span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M4 12h16"/></svg></span>${k?'여행 준비물':'Travel essentials'}`;
  f.insertBefore(b,f.querySelector('[data-open="ktx"]'));});}
-let rmBusy=false;function rmPass(){if(rmBusy)return;rmBusy=true;try{addKitBtn();addAds();hygiene(document);addKKday();document.querySelectorAll('a[href^="http"]').forEach(monetize);}finally{rmBusy=false;}}
+let rmBusy=false;function rmPass(){if(rmBusy)return;rmBusy=true;try{navLabels();addKitBtn();addAds();hygiene(document);addKKday();document.querySelectorAll('a[href^="http"]').forEach(monetize);}finally{rmBusy=false;}}
 setTimeout(rmPass,0);new MutationObserver(rmPass).observe(document.body,{childList:true,subtree:true});window.addEventListener('hashchange',()=>setTimeout(rmPass,0));
 /* local ad slots on each region view */
 const RN={seoul:['Seoul','서울'],busan:['Busan','부산'],jeju:['Jeju','제주'],incheon:['Incheon','인천'],gyeonggi:['Gyeonggi','경기'],gangwon:['Gangwon','강원'],'north-gyeongsang':['North Gyeongsang','경북'],'south-gyeongsang':['South Gyeongsang','경남'],'north-jeolla':['Jeonbuk','전북'],'south-jeolla':['South Jeolla','전남'],daegu:['Daegu','대구'],gwangju:['Gwangju','광주'],daejeon:['Daejeon','대전'],ulsan:['Ulsan','울산'],sejong:['Sejong','세종'],'north-chungcheong':['North Chungcheong','충북'],'south-chungcheong':['South Chungcheong','충남'],'ulleung-dokdo':['Ulleungdo & Dokdo','울릉·독도']};
@@ -170,6 +170,9 @@ function addAds(){const id=region();const host=document.querySelector('.panel .c
  if(!id){if(cur)cur.remove();return;}const key=id+'|'+(K()?'ko':'en');if(cur&&cur.dataset.key===key)return;if(cur)cur.remove();
  const w=document.createElement('div');w.innerHTML=adHTML(id);const el=w.firstElementChild;el.dataset.key=key;host.insertBefore(el,host.firstChild);
  el.addEventListener('click',e=>{if(e.target.closest('.rmad-b'))track('lead:ad-slot',id);});}
+/* top nav: labels follow language; "Regions" goes home and scrolls to the list */
+function navLabels(){const n=document.querySelector('.topnav');if(!n)return;const k=K(),L=k?['지역','쇼츠','여행 준비','지자체·기업']:['Regions','Shorts','Travel','For Governments'];n.querySelectorAll('button').forEach((b,i)=>{if(b.textContent!==L[i])b.textContent=L[i];});}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-goregions]'))return;const go=()=>{const el=document.getElementById('regions-pb');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});};if(region()){location.hash='';setTimeout(go,120);}else go();});
 /* services in the partner dialog (the $490 Shorts card already lives in the dialog itself) */
 const pb=document.querySelector('#partner .pbody');
 if(pb&&!pb.querySelector('.svc')){const mail='mailto:info@chaeumllc.com?subject=';
