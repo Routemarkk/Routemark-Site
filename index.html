@@ -1447,12 +1447,13 @@ function qFlags(){const k=KO_(),f=[],P=QS.p,seq=QUEST.steps.filter(s=>P[s.id]).m
  return f;}
 function openQuest(){const k=KO_(),d=mkModal('quest','Quest demo',true),P=QS.p,done=QUEST.steps.filter(s=>P[s.id]).length,all=done===QUEST.steps.length;
  const step=s=>{const p=P[s.id],h=QHOW[s.type];let proof='',acts='';
-  if(p){proof=`<p class="qproof">✓ ${qT(p.t)}${p.acc?` · ±${p.acc}m`:''}${p.store?` · ${esc(p.store)} · ₩${esc(p.amt||'')} · #${esc(p.no)}`:''}${p.img?`<img src="${p.img}" alt="">`:''}</p>`;}
-  else if(s.type==='gps')acts=`<button type="button" data-q="gps" data-s="${s.id}">📍 ${k?'여기 왔어요':'I’m here'}</button><button type="button" class="ghost" data-q="sim" data-s="${s.id}">${k?'데모: 위치 시뮬레이션':'Demo: simulate location'}</button>`;
+  if(p&&p.sim){proof=`<p class="qflag">🧪 ${k?'데모 도장: 실제 위치는 확인하지 않았어요':'Demo stamp: real location was NOT checked'} · ${qT(p.t)}</p>`;}
+  else if(p){proof=`<p class="qproof">✓ ${qT(p.t)}${p.acc?` · ±${p.acc}m`:''}${p.store?` · ${esc(p.store)} · ₩${esc(p.amt||'')} · #${esc(p.no)}`:''}${p.img?`<img src="${p.img}" alt="">`:''}</p>`;}
+  else if(s.type==='gps')acts=`<button type="button" data-q="gps" data-s="${s.id}">📍 ${k?'여기 왔어요':'I’m here'}</button><button type="button" class="ghost" data-q="sim" data-s="${s.id}">${k?'데모용 (위치 확인 없이 도장)':'Demo only (stamp without location check)'}</button>`;
   else if(s.type==='photo')acts=`<label class="fbtn">📷 ${k?'사진 찍기':'Take photo'}<input type="file" accept="image/*" capture="environment" hidden data-qf="${s.id}"></label>`;
   else if(s.type==='receipt')acts=`<div class="qrow"><input type="text" id="qr-store" placeholder="${k?'가게 이름':'Store name'}"><input type="number" id="qr-amt" placeholder="${k?'금액(원)':'Amount (₩)'}"><input type="date" id="qr-date"><input type="text" id="qr-no" placeholder="${k?'영수증 번호':'Receipt no.'}"></div><label class="fbtn">🧾 ${k?'영수증 찍고 제출':'Photo receipt & submit'}<input type="file" accept="image/*" capture="environment" hidden data-qf="${s.id}"></label>`;
   else acts=`<input type="text" inputmode="numeric" maxlength="4" id="qc" placeholder="${k?'4자리 코드 (데모: '+QUEST.code+')':'4-digit code (demo: '+QUEST.code+')'}"><button type="button" data-q="code" data-s="${s.id}">${k?'확인':'Check'}</button>`;
-  return `<li class="qstep${p?' ok':''}"><h3><span>${esc(k?s.ko:s.en)}</span><span class="how">${k?h[1]:h[0]}</span></h3><p>${k?h[3]:h[2]}</p>${proof}${acts?`<div class="acts">${acts}</div>`:''}</li>`;};
+  return `<li class="qstep${p&&!p.sim?' ok':''}"><h3><span>${esc(k?s.ko:s.en)}</span><span class="how">${k?h[1]:h[0]}</span></h3><p>${k?h[3]:h[2]}</p>${proof}${acts?`<div class="acts">${acts}</div>`:''}</li>`;};
  const flags=qFlags();
  const fin=QS.r?`<div class="qgift">🎁 ${k?'인증 완료! 선물 수령':'Verified! Gift received'}<br><small>${esc(k?QUEST.gift[1]:QUEST.gift[0])} · ${qT(QS.r.t)} · #${QS.r.c}</small></div>`
   :all?`<div class="qfinal"><h3>${k?'마지막 단계: 관광안내소 직원 확인':'Last step: show this at the tourist information center'}</h3><p>${k?'직원이 여권으로 외국인인지 확인하고, 아래 기록을 검토한 뒤 직원 PIN을 넣어요. 선물은 여권 1개당 1번만.':'Staff check your passport, review the record below, then enter their PIN. One gift per passport.'}</p>
