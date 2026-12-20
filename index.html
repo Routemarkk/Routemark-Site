@@ -9,6 +9,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://routemark.kr/">
 <link rel="canonical" href="https://routemark.kr/">
+<link rel="alternate" hreflang="en" href="https://routemark.kr/">
+<link rel="alternate" hreflang="x-default" href="https://routemark.kr/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#081243">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Crect x='12' y='10' width='18' height='100' rx='9' fill='%231F3FD1'/%3E%3Cpath d='M84 16 L40 60 L80 100' fill='none' stroke='%23FF6B4A' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='84' cy='16' r='11' fill='%23FF6B4A'/%3E%3Ccircle cx='80' cy='102' r='13' fill='%231F3FD1' stroke='%23FF6B4A' stroke-width='8'/%3E%3C/svg%3E">
@@ -999,7 +1001,6 @@ zh:{seoul:["宫殿","韩妆购物","炖带鱼","绿豆煎饼","炒年糕","独�
 const EN={brands:"Brand spots to visit",search:"Search food, towns, sights",back:"← All of Korea",korea:"Korea",whereTo:"Where to?",homeIntro:"Pick a region on the map or below. Each one opens what it's famous for, then the towns inside it.",famous:"Famous for — tap a town",eatAll:"Where locals eat",eatIn:"Eat in {x}",see:"Must-see",stay:"Where to stay",go:"Getting there",proj:"Big projects",near:"Find nearby",try:"Try this",spec:"Local specialties",showAll:"Show all {n}",showFewer:"Show fewer",all:"All",eatNote:"Tap a name to open it on Naver Map. Long-running local favourites; check opening hours before you go.",nopicks:"No picks inside {x} yet — showing all of {r}.",nearNote:"Opens Naver Map around {x} — or around your hotel.",stayPh:"Your hotel or address (optional)",projNote:"Only government-approved or under-construction projects are listed. Status checked December 2026; years are official targets and can change.",ktx:"Book KTX train",flights:"Find flights",ferry:"Ferry info",tours:"Tours & tickets",book:"Book →",openMap:"Open on map",photos:"See photos",photoNote:"Photos open on the web; licensed photos will appear here in a later version.",kRegion:"Region",kTown:"Town",kSight:"Sight",kEat:"Eat",kProject:"Project",none:"No match — try a food, town or sight",enNote:"",foot1:"Some booking links may be affiliate links: we may earn a commission at no extra cost to you. Bookings are made on the partner’s site.",foot2:"",tip:"Tap a region or city"};
 const ST={ko:{Approved:"승인",Building:"공사 중",Planned:"계획",Bidding:"유치 추진",Event:"행사",Debated:"논의 중",Delayed:"지연",Done:"완료"},ja:{Approved:"承認済み",Building:"工事中",Planned:"計画中",Bidding:"誘致中",Event:"イベント",Debated:"議論中",Delayed:"遅延",Done:"完了"},zh:{Approved:"已批准",Building:"建设中",Planned:"规划中",Bidding:"申办中",Event:"活动",Debated:"讨论中",Delayed:"延期",Done:"已完成"}};
 let LANG='en';try{const s=localStorage.getItem('rm-lang');if(s==='ko')LANG=s;}catch(e){}
-if(LANG==='en'){const n=(navigator.language||'').slice(0,2);if(n==='ko'&&!(function(){try{return localStorage.getItem('rm-lang')}catch(e){return null}})())LANG=n;}
 const t=(k,v={})=>{let s=(LANG!=='en'&&I18N[LANG].ui[k]!=null)?I18N[LANG].ui[k]:EN[k];for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s;};
 const rg=(id,i)=>LANG==='en'?[R[id].en,SIG[id],R[id].why,R[id].go,R[id].stay][i]:REG[id][LANG][i];
 const sn=s=>LANG==='ko'?s[1]:s[0];
