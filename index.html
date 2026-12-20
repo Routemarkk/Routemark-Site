@@ -1059,7 +1059,7 @@ function declutter(items){const placed=[];const out=b=>{const m=vb[2]*.01;return
   place(it.t,it.x,it.y,best,it.scale);if(bestO>0&&!it.keep){it.t.style.display='none';continue;}placed.push(pad(it.t.getBBox()));}}
 function drawCities(){layer.innerHTML='';if(window.RM_FUT&&window.drawFuture){window.drawFuture();return;}for(const [n,lat,lon,id,m,pos] of C)marker(X(lon),Y(lat),id,cn(n,id),'',m===2?'red':m?'major':'',1,pos);}
 function drawSpots(id,sel){layer.innerHTML='';const k=vb[2]/650;const sp=SPOTS[id];
- const items=sp.map((s,i)=>{const x=X(s[4]),y=Y(s[3]);const left=x>vb[0]+vb[2]*.62;const m=marker(x,y,id,sn(s),ss(id,i),(i===sel?'sel major':'major'),k*(narrow.matches?1.45:1.15),s[5]||(left?'l':'r'),i);m.pref=s[5]||(left?'l':'r');m.keep=i===sel;return m;});items.sort((a,b)=>b.keep-a.keep);declutter(items);}
+ const items=sp.map((s,i)=>{const x=X(s[4]),y=Y(s[3]);const left=x>vb[0]+vb[2]*.62;const m=marker(x,y,id,sn(s),i===sel?ss(id,i):"",(i===sel?'sel major':'major'),k*(narrow.matches?1.45:1.15),s[5]||(left?'l':'r'),i);m.pref=s[5]||(left?'l':'r');m.keep=i===sel;return m;});items.sort((a,b)=>b.keep-a.keep);declutter(items);}
 let state={id:null,spot:null,tab:'overview',filter:'All'},stayText='';
 function crumbs(){let h=`<button data-go="">${esc(t('korea'))}</button>`;if(state.id){h+=`<span>›</span>`+(state.spot!=null?`<button data-go="${state.id}">${esc(rg(state.id,0))}</button><span>›</span><span>${esc(sn(SPOTS[state.id][state.spot]))}</span>`:`<span>${esc(rg(state.id,0))}</span>`);}return `<nav class="crumb" aria-label="Breadcrumb">${h}</nav>`;}
 function home(){const k=LANG==='ko';
