@@ -52,6 +52,7 @@ const enc=encodeURIComponent;
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="${SITE}/${id}/">
+<meta property="og:image" content="${SITE}/og.png">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#081243">
 ${icon}
