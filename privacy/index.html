@@ -13,6 +13,7 @@
 body{font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:760px;margin:0 auto;padding:28px 20px 60px;color:#1b2340}
 h1{font-size:28px;margin:.2em 0}h2{font-size:19px;margin:1.6em 0 .3em}a{color:#D63E28}
 .muted{color:#667}.top{display:flex;justify-content:space-between;align-items:center}
+button{font:inherit;padding:7px 12px;margin:3px 0;border:1px solid #bbb;border-radius:8px;background:#fff;cursor:pointer}
 </style>
 </head>
 <body>
@@ -32,11 +33,34 @@ h1{font-size:28px;margin:.2em 0}h2{font-size:19px;margin:1.6em 0 .3em}a{color:#D
 <h2>Embedded videos and maps</h2>
 <p>Short videos come from YouTube and map links open Naver Map, Google Maps or Korail. Those services may set their own cookies when you use them.</p>
 
+<h2>Your choices</h2>
+
+<p>Visitors in the EU, UK and Switzerland are not tracked by analytics unless they accept. Anyone can change the choice here. Advertising signals are always off: we do not use your data for ads.</p>
+<p><button type="button" id="cc-y">Allow analytics</button> <button type="button" id="cc-n">Turn analytics off</button> <button type="button" id="cc-del">Delete everything Routemark saved on this device</button></p>
+<p id="cc-st" class="muted" role="status"></p>
+
+<h2>Security</h2>
+
+<p>The site is served only over HTTPS. We do not run user accounts or store passwords, payment cards or personal files on our servers. Payments, when offered, are handled by Stripe. To report a security problem, email <a href="mailto:info@chaeumllc.com">info@chaeumllc.com</a>.</p>
+
+<h2>한국어 요약</h2>
+
+<p>루트마크(routemark.kr, 운영: Chaeum LLC)는 회원가입이 없고 이름·이메일·전화번호 등 개인정보를 수집하거나 판매하지 않습니다. 방문 통계(Google Analytics)는 쿠키를 쓰며 위 버튼으로 끌 수 있습니다. 여행 일정·푸드 패스포트·퀘스트 기록은 이용자 기기에만 저장되며 위 "Delete" 버튼으로 지울 수 있습니다. 문의: info@chaeumllc.com</p>
+
 <h2>Contact</h2>
 <p>If you email us (for example about partnerships), we use your address only to reply. Questions about this policy: <a href="mailto:info@chaeumllc.com">info@chaeumllc.com</a>.</p>
 
 <h2>Changes</h2>
 <p>We may update this page. The date at the top shows the latest version.</p>
 <p class="muted">© Chaeum LLC</p>
+<script>
+(function(){const st=document.getElementById('cc-st');
+const set=v=>{try{localStorage.setItem('rm-consent',v);}catch(e){}st.textContent=v==='y'?'Analytics allowed. / 통계 허용됨':'Analytics off on this device. / 통계 꺼짐';};
+document.getElementById('cc-y').onclick=()=>set('y');document.getElementById('cc-n').onclick=()=>set('n');
+document.getElementById('cc-del').onclick=()=>{let n=0;try{Object.keys(localStorage).forEach(k=>{if(/^rm[-_]/.test(k)){localStorage.removeItem(k);n++;}});}catch(e){}
+ document.cookie.split(';').forEach(c=>{const k=c.split('=')[0].trim();if(/^_ga/.test(k)){document.cookie=k+'=;Max-Age=0;path=/;domain=.routemark.kr';document.cookie=k+'=;Max-Age=0;path=/';}});
+ st.textContent='Deleted '+n+' saved item(s) and analytics cookies. / 삭제 완료';};
+try{const c=localStorage.getItem('rm-consent');if(c)st.textContent=c==='y'?'Current: analytics allowed / 현재: 허용':'Current: analytics off / 현재: 꺼짐';}catch(e){}})();
+</script>
 </body>
 </html>
