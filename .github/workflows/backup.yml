@@ -1,0 +1,29 @@
+name: Weekly backup
+# Makes a full copy of the site's history (git bundle + zip) every Monday and keeps it for 90 days.
+# Restore: download the artifact from the Actions tab, then see BACKUP-AND-RECOVERY.md.
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Bundle full history and zip current site
+        run: |
+          d=$(date -u +%Y%m%d)
+          git bundle create "routemark-site-$d.bundle" --all
+          git archive --format=zip -o "routemark-site-$d.zip" HEAD
+          sha256sum routemark-site-$d.* > "routemark-site-$d.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: routemark-site-backup
+          path: routemark-site-*
+          retention-days: 90
