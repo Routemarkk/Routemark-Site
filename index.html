@@ -2098,7 +2098,7 @@ function kitItems(){const k=K();return [
  ['✈️',k?'한국행 항공권 (인천)':'Flights to Korea (ICN)',k?'인천공항(ICN)행 항공권을 비교해요.':'Compare flights into Incheon (ICN).','https://www.google.com/travel/flights?q=Flights%20to%20ICN'],
  ['🚐',k?'공항 픽업':'Airport pickup',k?'짐이 많거나 늦게 도착할 때.':'For late arrivals or lots of luggage.',KL('Incheon airport transfer')],
  ['🪖',k?'DMZ 투어':'DMZ day tour',k?'서울에서 출발하는 반나절·하루 투어. 신분증 필수.':'Half- or full-day tours from Seoul. Bring your passport.',KL('DMZ tour')],
- ['🧳',k?'짐 보관':'Luggage storage',k?'체크인 전이나 체크아웃 후 짐을 맡기고 가볍게 다녀요.':'Drop your bags before check-in or after check-out.','https://radicalstorage.tpx.lt/BTKbJioq'],
+ ['🧳',k?'서울 짐 보관':'Luggage storage in Seoul',k?'체크인 전이나 체크아웃 후 짐을 맡기고 가볍게 다녀요.':'Drop your bags before check-in or after check-out.','https://radicalstorage.com/luggage-storage/seoul'],
  ['🚗',k?'제주 렌터카':'Rental car in Jeju',k?'제주는 차가 있으면 훨씬 편해요. 국제운전면허증 필요.':'Jeju is easiest by car. Bring an International Driving Permit.','https://www.localrent.com/en/korea/jeju/'],
  ['🏨',k?'서울 숙소':'Hotels in Seoul',k?'명동·홍대·성수 등 지역별로 찾기.':'Search by area: Myeongdong, Hongdae, Seongsu and more.','https://www.booking.com/searchresults.html?ss='+encodeURIComponent('Seoul, South Korea')]];}
 function openKit(){const k=K();const d=(typeof mkModal==='function')?mkModal('kit',k?'여행 준비물':'Travel essentials',true):null;if(!d)return;
