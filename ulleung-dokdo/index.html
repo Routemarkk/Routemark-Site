@@ -122,7 +122,7 @@ function tpFor(a){const T=M.tp||{};let v=T[a.href]||T[a.getAttribute('href')];if
  if(u.hostname==='www.google.com'&&u.pathname.startsWith('/travel/flights')){const q=u.searchParams.get('q')||'';v=T['flights|'+q]||(/ to ICN$/.test(q)?T['flights|*to ICN']:'');}
  else{const h=u.hostname.replace(/^www\./,'');const base=T['host|'+h];
   /* same TP program link, destination swapped to the exact page the site links to (keeps the search) */
-  if(base&&/^https:\/\/tp\.media\/r\?/.test(base)){const t=new URL(base);t.searchParams.set('u',a.href);t.searchParams.set('sub_id','rm-'+(region()||'all')+'-tours');v=t.href;}else v=base;}}catch(e){}}return okTP(v)?v:'';}
+  if(base&&/^https:\/\/tp\.media\/r\?/.test(base)){const t=new URL(base);t.searchParams.set('u',h==='klook.com'?a.href.replace('klook.com/search/','klook.com/en-US/search/'):a.href);t.searchParams.set('sub_id','rm-'+(region()||'all')+'-tours');v=t.href;}else v=base;}}catch(e){}}return okTP(v)?v:'';}
 const AFF=/(^|\.)(booking\.com|expedia\.com|hotels\.com|airbnb\.com|klook\.com|kkday\.com|trip\.com|aviasales\.com|kiwi\.com|tp\.media|tp\.st)$/;
 function hygiene(root){(root.querySelectorAll?root:document).querySelectorAll('a[href^="http"]').forEach(a=>{let h='';try{h=new URL(a.href).hostname;}catch(e){return;}if(AFF.test(h)||tpFor(a)){a.target='_blank';a.rel='sponsored noopener';}});}
 function addKKday(){const T=M.tp||{},r=region();const ex=[['tiqets','Tiqets 티켓','Tiqets tickets'],['kkday','KKday 투어','KKday tours']].map(x=>[x,T[x[0]+'|'+r]||T[x[0]+'|*']]).filter(x=>okTP(x[1]));if(!ex.length)return;
@@ -142,6 +142,7 @@ function kitItems(){const k=K();return [
  ['💳',k?'티머니 · 와우패스 카드':'T-money / WOWPASS card',k?'지하철·버스·택시·편의점 결제를 카드 한 장으로.':'One card for subway, buses, taxis and convenience stores.',KL('WOWPASS T-money card')],
  ['🚆',k?'공항철도 AREX':'AREX airport train',k?'인천공항에서 서울역까지 직통 약 43분.':'Incheon Airport to Seoul Station nonstop in about 43 minutes.',KL('AREX airport express')],
  ['🚄',k?'코레일 패스 (KR Pass)':'Korea Rail Pass (KR Pass)',k?'외국인 전용 KTX 무제한 패스. 여러 도시를 돈다면 이득이에요.':'Unlimited KTX for foreign visitors. Worth it if you visit several cities.',KL('Korea Rail Pass')],
+ ['✈️',k?'한국행 항공권 (인천)':'Flights to Korea (ICN)',k?'인천공항(ICN)행 항공권을 비교해요.':'Compare flights into Incheon (ICN).','https://www.google.com/travel/flights?q=Flights%20to%20ICN'],
  ['🚐',k?'공항 픽업':'Airport pickup',k?'짐이 많거나 늦게 도착할 때.':'For late arrivals or lots of luggage.',KL('Incheon airport transfer')],
  ['🪖',k?'DMZ 투어':'DMZ day tour',k?'서울에서 출발하는 반나절·하루 투어. 신분증 필수.':'Half- or full-day tours from Seoul. Bring your passport.',KL('DMZ tour')],
  ['🧳',k?'짐 보관':'Luggage storage',k?'체크인 전이나 체크아웃 후 짐을 맡기고 가볍게 다녀요.':'Drop your bags before check-in or after check-out.','https://radicalstorage.tpx.lt/Rkh2xFP2'],
