@@ -8,6 +8,7 @@
 <meta property="og:description" content="Tap a province, then a town: food, sights, stays and big projects across South Korea.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://routemark.kr/">
+<meta property="og:image" content="https://routemark.kr/og.png">
 <link rel="canonical" href="https://routemark.kr/">
 <link rel="alternate" hreflang="en" href="https://routemark.kr/">
 <link rel="alternate" hreflang="x-default" href="https://routemark.kr/">
@@ -1192,9 +1193,9 @@ function render(){
  const OTAS=q=>[["Booking.com",`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(q)}`],["Expedia",`https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(q)}`],["Hotels.com",`https://www.hotels.com/Hotel-Search?destination=${encodeURIComponent(q)}`],["Airbnb",`https://www.airbnb.com/s/${encodeURIComponent(q)}/homes`]];
  const otaQ=sp?sp[0]+', '+(['seoul','busan','daegu','incheon','gwangju','daejeon','ulsan'].includes(state.id)?r.city+', ':'')+'South Korea':r.q+', South Korea';
  const otaHTML=`<p class="sub">${LANG==='ko'?esc((sp?sp[1]:r.ko)+' 숙소 바로 찾기'):'Search hotels in '+esc(sp?sp[0]:r.en)}</p><div class="otas">${OTAS(otaQ).map(o=>`<a href="${o[1]}">${o[0]}</a>`).join('')}</div>`;
- const stayHTML=otaHTML+`<p class="lead">${esc(rg(state.id,4))}</p><ul class="areas">${stays.map(a=>`<li><a href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(a[0]+', '+r.q+', South Korea')}"><b>${esc(LANG==='ko'&&STAYKO[a[0]]?STAYKO[a[0]][0]:a[0])}</b><span>${esc(LANG==='ko'&&STAYKO[a[0]]?STAYKO[a[0]][1]:a[1])}</span><i>${esc(t('book'))}</i></a></li>`).join('')}</ul>`;
+ const stayHTML=otaHTML+`<p class="lead">${esc(rg(state.id,4))}</p><ul class="areas">${stays.map(a=>`<li><a href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(a[0]+', South Korea')}"><b>${esc(LANG==='ko'&&STAYKO[a[0]]?STAYKO[a[0]][0]:a[0])}</b><span>${esc(LANG==='ko'&&STAYKO[a[0]]?STAYKO[a[0]][1]:a[1])}</span><i>${esc(t('book'))}</i></a></li>`).join('')}</ul>`;
  const TOWNGO={'incheon|Ganghwa':['No train: take an intercity bus from Sinchon or Hapjeong in Seoul, about 1.5–2 hours.','기차는 없어요. 서울 신촌·합정에서 시외버스로 약 1시간 30분~2시간.']};
- const AIR={busan:['Gimhae International Airport (PUS)','김해국제공항(PUS)'],jeju:['Jeju International Airport (CJU)','제주국제공항(CJU)'],gwangju:['Gwangju Airport (KWJ, domestic) or Muan International Airport (MWX)','광주공항(KWJ, 국내선) 또는 무안국제공항(MWX)'],'south-jeolla':['Muan International Airport (MWX) or Yeosu Airport (RSU)','무안국제공항(MWX) 또는 여수공항(RSU)'],daegu:['Daegu International Airport (TAE)','대구국제공항(TAE)']};
+ const AIR={busan:['Gimhae International Airport (PUS)','김해국제공항(PUS)'],jeju:['Jeju International Airport (CJU)','제주국제공항(CJU)'],gwangju:['Gwangju Airport (KWJ, domestic) or Muan International Airport (MWX)','광주공항(KWJ, 국내선) 또는 무안국제공항(MWX)'],'south-jeolla':['Muan International Airport (MWX) or Yeosu Airport (RSU)','무안국제공항(MWX) 또는 여수공항(RSU)'],daegu:['Daegu International Airport (TAE)','대구국제공항(TAE)'],ulsan:['Ulsan Airport (USN, domestic)','울산공항(USN, 국내선)'],'north-gyeongsang':['Pohang Gyeongju Airport (KPO, domestic)','포항경주공항(KPO, 국내선)'],'south-gyeongsang':['Sacheon Airport (HIN, domestic) or Gimhae International (PUS)','사천공항(HIN, 국내선) 또는 김해국제공항(PUS)']};
  const tg=sp&&TOWNGO[state.id+'|'+sp[0]],air=AIR[state.id],ko2=LANG==='ko';
  const goHTML=`${tg?'':(window.ktxLine?window.ktxLine(state.id,sp):'')}${tg?`<p class="lead">${esc(tg[ko2?1:0])}</p>`:(sp&&window.ktxTown&&window.ktxTown(state.id,sp)?'':`<p class="lead">${esc(rg(state.id,3))}</p>`)}${air?`<p class="ktxl">✈️ <b>${ko2?'가까운 공항':'Nearest airport'}</b> ${esc(air[ko2?1:0])}</p>`:''}<div class="btns"><a class="b1"${tg?' hidden':''} href="${state.id==='jeju'?'https://www.google.com/travel/flights?q=Flights%20to%20Jeju':state.id==='ulleung-dokdo'?'https://www.ulleungdo.go.kr':(LANG==='ko'?'https://www.letskorail.com/':'https://www.korail.com/global/eng')}">${esc(t(state.id==='jeju'?'flights':state.id==='ulleung-dokdo'?'ferry':'ktx'))}</a><a class="b2" href="https://www.klook.com/search/result/?query=${encodeURIComponent(whereEn)}">${esc(t('tours'))}</a></div><p class="sub">${esc(t('spec'))}</p><ul class="dot">${r.food.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
  const nearHTML=`<input id="stay" type="text" placeholder="${esc(t('stayPh'))}" value="${esc(stayText)}" aria-label="${esc(t('stayPh'))}"><div class="cats" id="cats">${nearLinks(where)}</div><p class="note">${esc(t('nearNote',{x:sp?sn(sp):rg(state.id,0)}))}</p>`;
@@ -1564,7 +1565,7 @@ function openQuest(){const k=KO_(),d=mkModal('quest','Quest demo',true),P=QS.p,d
    ${QS.desk?`<p class="qproof">✓ ${k?'안내소 코드 확인됨':'Desk code confirmed'} · ${qT(QS.desk)}</p>`:`<p>${k?'1) 안내소 화면에 뜬 6자리 코드를 넣어요 (30초마다 바뀜).':'1) Enter the 6-digit code on the desk screen (changes every 30 s).'}</p><div class="qrow"><input type="text" inputmode="numeric" maxlength="6" id="qdin" placeholder="${k?'안내소 코드 6자리':'6-digit desk code'}"><button type="button" data-q="desk">${k?'확인':'Check'}</button></div><p class="note"><a href="#quest-desk-${QID}">${k?'샘플 안내소 화면 열기':'Open sample desk screen'}</a></p>`}
    <p>${k?'2) 직원이 여권을 눈으로 확인하고(1인 1회) PIN을 넣어요. 안내소 운영시간이 끝났다면 다음 운영일에 받을 수 있어요.':'2) Staff check your passport by eye (one gift per person) and enter their PIN. If the center is closed, collect it on its next open day.'}</p><p>${k?'직원이 여권으로 외국인인지 확인하고, 아래 기록을 검토한 뒤 직원 PIN을 넣어요. 선물은 여권 1개당 1번만.':'Staff check your passport, review the record below, then enter their PIN. One gift per passport.'}</p>
    ${flags.length?flags.map(x=>`<p class="qflag">⚠ ${esc(x)}</p>`).join(''):`<p class="qproof">${k?'이상 신호 없음':'No red flags'}</p>`}
-   <div class="qrow"><input type="text" id="qpp" placeholder="${k?'여권 번호 (직원 입력)':'Passport no. (staff)'}" autocomplete="off"><input type="password" id="qpin" placeholder="${k?'직원 PIN (데모: 2027)':'Staff PIN (demo: 2027)'}"></div><button type="button" data-q="redeem">${k?'확인하고 선물 지급':'Verify & give gift'}</button></div>`:'';
+   <div class="qrow"><input type="password" id="qpin" placeholder="${k?'직원 PIN (데모: 2027)':'Staff PIN (demo: 2027)'}"></div><button type="button" data-q="redeem">${k?'확인하고 선물 지급':'Verify & give gift'}</button></div>`:'';
  d.querySelector('.mb').innerHTML=`<div class="pbody qbody"><p class="demo">${k?'샘플 코스예요. 지자체와 협의하기 전 제안용이라 실제 선물은 없어요.':'Sample route for proposals. Not yet agreed with the local government, so there is no real gift.'}</p>
   <div class="qtabs" role="group">${Object.keys(QUESTS).map(id=>`<button type="button" data-q="use" data-id="${id}" aria-pressed="${id===QID}">${esc(k?QUESTS[id].ko:QUESTS[id].en)}</button>`).join('')}</div>
   <h2>🎁 ${esc(k?QUEST.ko:QUEST.en)} · ${done}/${QUEST.steps.length}</h2><p>${k?QUEST.steps.length+'곳을 다 인증하면 관광안내소에서 지자체가 직접 선물을 줘요. 장소마다 증명 방법이 달라서 집에서 가짜로 채우기 어려워요.':'Prove each stop, then the local government hands you a gift at its tourist information center. Each stop uses a different proof, so it can’t be faked from home.'}</p>
@@ -1588,11 +1589,9 @@ function qFile(e){const inp=e.target.closest('[data-qf]');if(!inp||!inp.files[0]
   let used=[];try{used=JSON.parse(localStorage.getItem('rm_quest_rcpt')||'[]');}catch(x){}const key=(extra.store+'|'+extra.no).toLowerCase();
   if(used.includes(key)){toast(k?'이미 사용된 영수증이에요':'This receipt was already used');inp.value='';return;}used.push(key);try{localStorage.setItem('rm_quest_rcpt',JSON.stringify(used));}catch(x){}}
  const img=new Image(),u=URL.createObjectURL(inp.files[0]);img.onload=()=>{const c=document.createElement('canvas'),sc=240/Math.max(img.width,img.height);c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);qStamp(id,Object.assign({img:c.toDataURL('image/jpeg',.6)},extra));};img.src=u;}
-async function qRedeem(){if(!QS.desk){toast(KO_()?'먼저 안내소 코드를 넣어 주세요':'Enter the desk code first');return;}const k=KO_(),pp=(document.getElementById('qpp').value||'').trim().toUpperCase(),pin=document.getElementById('qpin').value;
- if(pin!==QUEST.pin){toast(k?'직원 PIN이 틀려요':'Wrong staff PIN');return;}if(pp.length<6){toast(k?'여권 번호를 확인해 주세요':'Check the passport number');return;}
- let h=pp;try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rm-quest:'+pp));h=[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');}catch(e){}
- let L=[];try{L=JSON.parse(localStorage.getItem(QUEST.key+'_pp')||'[]');}catch(e){}if(L.includes(h)){toast(k?'이 여권은 이미 선물을 받았어요':'This passport already got a gift');return;}
- L.push(h);try{localStorage.setItem(QUEST.key+'_pp',JSON.stringify(L));}catch(e){}QS.r={t:Date.now(),c:Math.random().toString(36).slice(2,8).toUpperCase()};qSave();toast(k?'선물 지급 완료':'Gift given');openQuest();}
+async function qRedeem(){if(!QS.desk){toast(KO_()?'먼저 안내소 코드를 넣어 주세요':'Enter the desk code first');return;}const k=KO_(),pin=document.getElementById('qpin').value;
+ if(pin!==QUEST.pin){toast(k?'직원 PIN이 틀려요':'Wrong staff PIN');return;}if(QS.r){toast(k?'이 기기에서는 이미 선물을 받았어요':'A gift was already given on this device');return;}
+ QS.r={t:Date.now(),c:Math.random().toString(36).slice(2,8).toUpperCase()};qSave();toast(k?'선물 지급 완료':'Gift given');openQuest();}
 async function qDeskCode(id,w){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rm-desk:'+id+':'+w));const v=new DataView(b).getUint32(0);return String(v%1e6).padStart(6,'0');}catch(e){return '000000';}}
 let qDeskT=0;
 function openDesk(id){const k=KO_(),q=QUESTS[id]||QUESTS.gokseong,d=mkModal('qdesk','Desk code',false);
@@ -1606,7 +1605,7 @@ svg.addEventListener('click',e=>{if(window.RM_FUT&&e.target.closest('.mk.fut'))s
 const KL={GB:["Gyeongbu","경부선"],HN:["Honam","호남선"],JL:["Jeolla","전라선"],GJ:["Gyeongjeon","경전선"],GN:["Gangneung","강릉선"],JA:["Jungang","중앙선"],DH:["Donghae","동해선"],JB:["Jungbunaeryuk","중부내륙선"]};
 const KT=[
 ["seoul",null,"GB HN JL GJ GN JA",[["Seoul","서울"],["Yongsan","용산"],["Yeongdeungpo","영등포"],["Cheongnyangni","청량리"],["Sangbong","상봉"]]],
-["busan",null,"GB JA DH",[["Busan","부산"],["Gupo","구포"],["Bujeon","부전"],["Centum","센텀"],["Sinhaeundae","신해운대"],["Gijang","기장"]]],
+["busan",null,"GB JA DH",[["Busan","부산"],["Gupo","구포"],["Bujeon","부전"]]],
 ["daegu",null,"GB GJ",[["Dongdaegu","동대구"],["Seodaegu","서대구"]]],
 ["daejeon",null,"GB HN JL GJ",[["Daejeon","대전"],["Seodaejeon","서대전"]]],
 ["gwangju",null,"HN",[["Gwangju Songjeong","광주송정"]]],
@@ -1664,7 +1663,7 @@ const KT=[
 ["south-jeolla","Yeosu","JL",[["Yeocheon","여천"],["Yeosu EXPO","여수EXPO"]]]
 ];
 const ktxOf=(id,sp)=>KT.filter(k=>k[0]===id&&(sp?k[1]===sp[0]:true));
-const KSOME=new Set(['Yeongdeungpo','Gyeongsan','Gyeryong','Nonsan','Gimje','Centum','Sinhaeundae','Gijang']);
+const KSOME=new Set(['Yeongdeungpo','Gyeongsan','Gyeryong','Nonsan','Gimje','Yeongdeok','Uljin','Samcheok']);
 const stN=(s,k)=>(k?s[1]+'역':s[0]+' Station')+(KSOME.has(s[0])?(k?' (일부 열차)':' (some trains)'):'');
 const KTXT={'south-jeolla|Gokseong':['from Yongsan (Seoul) about 2 h 30 min','서울 용산역에서 약 2시간 30분']};
 window.ktxTown=(id,s)=>KT.some(k=>k[0]===id&&k[1]===s[0]);
@@ -2008,7 +2007,6 @@ window.RM_MONEY={
     A link is used only if it contains marker=825167 or is a tp.media/tp.st link; empty = plain link. */
  tp:{ /* generated by 도디 in the TP dashboard, marker verified 2026-12-19 */
   'host|klook.com':'https://tp.media/r?campaign_id=137&marker=825167&p=4110&sub_id=rm-klook-korea&trs=620133&u=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fcountry%2F25-south-korea-things-to-do%2F',
-  'tiqets|*':'https://tiqets.tpx.lt/bTO4delg',
   'tiqets|seoul':'https://tp.media/r?campaign_id=89&marker=825167&p=2074&sub_id=rm-seoul-tiqets&trs=620133&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fseoul-attractions-c73067%2F',
   'tiqets|busan':'https://tp.media/r?campaign_id=89&marker=825167&p=2074&sub_id=rm-busan-tiqets&trs=620133&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbusan-attractions-c73075%2F',
   'tiqets|jeju':'https://tp.media/r?campaign_id=89&marker=825167&p=2074&sub_id=rm-jeju-tiqets&trs=620133&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fjeju-attractions-c73137%2F',
@@ -2119,7 +2117,7 @@ if(pb&&!pb.querySelector('.svc')){const mail='mailto:info@chaeumllc.com?subject=
 if(pb&&!pb.querySelector('.rmdisc')){const d=document.createElement('div');d.className='rmdisc';d.innerHTML='<p class="note pen">Some booking links on Routemark are affiliate links: we may earn a commission at no extra cost to you.</p><p class="note" lang="ko">루트마크의 일부 예약 링크는 제휴 링크로, 추가 비용 없이 루트마크에 수수료가 지급될 수 있어요.</p>';pb.appendChild(d);}
 /* footer: advertise link + newsletter (only when configured) */
 const f1=document.getElementById('f1');
-if(f1&&!document.getElementById('fadv')){const a=document.createElement('button');a.type='button';a.className='flink';a.id='fadv';a.dataset.partner='1';a.textContent=K()?'광고 · 협업 문의':'Advertise · Services';new MutationObserver(()=>{a.textContent=K()?'광고 · 협업 문의':'Advertise · Services';}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});f1.parentNode.insertBefore(a,f1);f1.parentNode.insertBefore(document.createTextNode(' '),f1);}
+if(f1&&!document.getElementById('fadv')){const a=document.createElement('button');a.type='button';a.className='flink';a.id='fadv';a.dataset.partner='1';a.textContent=K()?'광고 · 협업 문의':'Advertise · Services';new MutationObserver(()=>{a.textContent=K()?'광고 · 협업 문의':'Advertise · Services';}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});f1.parentNode.insertBefore(a,f1);f1.parentNode.insertBefore(document.createTextNode(' '),f1);const pv=document.createElement('a');pv.className='flink';pv.id='fpriv';pv.href='/privacy/';pv.textContent=K()?'개인정보 처리방침':'Privacy';new MutationObserver(()=>{pv.textContent=K()?'개인정보 처리방침':'Privacy';}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});f1.parentNode.insertBefore(pv,f1);f1.parentNode.insertBefore(document.createTextNode(' '),f1);}
 if(M.newsletter.action&&f1&&!document.getElementById('nl')){const f=document.createElement('form');f.id='nl';f.method='post';f.action=M.newsletter.action;f.target='_blank';
  f.innerHTML=`<label for="nle">${K()?'한국 지역 소식 받기 (월 2회)':'Korea regions, twice a month'}</label><input id="nle" name="email" type="email" required placeholder="you@email.com"><button class="b1" type="submit">${K()?'구독':'Subscribe'}</button>`;
  f.addEventListener('submit',()=>track('lead:newsletter'));f1.parentNode.insertBefore(f,f1);}
