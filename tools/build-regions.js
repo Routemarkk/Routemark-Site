@@ -11,6 +11,7 @@ const patched=src.slice(0,end)+hook+src.slice(end);
 const money=(src.match(/<script id="rm-money">[\s\S]*?<\/script>/)||[''])[0];
 const form=(src.match(/https:\/\/docs\.google\.com\/forms\/[^"'\s<]+/)||[''])[0];
 const icon=(src.match(/<link rel="icon"[^>]*>/)||[''])[0];
+const SHORTS={};{const m=src.match(/const SHORTS=window\.RM_SHORTS=\{([\s\S]*?)\};/);if(m)for(const x of m[1].matchAll(/"([a-z-]+)":"(https:\/\/www\.youtube\.com\/shorts\/[A-Za-z0-9_-]+)"/g))SHORTS[x[1]]=x[2];}
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc=encodeURIComponent;
 (async()=>{
@@ -95,7 +96,7 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 <h1>${esc(n)}<span class="ko">${esc(r.ko)}</span></h1>
 <span class="sig">${esc(SIG[id]||'')}</span>
 <p>${esc(r.why)}</p>
-<a class="btn b1" href="/#${id}">Explore ${esc(n)} on the interactive map</a><a class="btn b2" href="${BK(q)}" rel="noopener sponsored" target="_blank">Hotels in ${esc(n)} ↗</a>
+<a class="btn b1" href="/#${id}">Explore ${esc(n)} on the interactive map</a><a class="btn b2" href="${BK(q)}" rel="noopener sponsored" target="_blank">Hotels in ${esc(n)} ↗</a>${SHORTS[id]?`<a class="btn b2" href="${SHORTS[id]}" rel="noopener" target="_blank">▶ Watch the ${esc(n)} Short</a>`:''}
 </div></div>
 <main class="w">
 ${towns?`<section><h2>Towns to know in ${esc(n)}</h2><ul class="l">${towns}</ul></section>`:''}
@@ -110,7 +111,7 @@ ${towns?`<section><h2>Towns to know in ${esc(n)}</h2><ul class="l">${towns}</ul>
 <a href="${KL('Incheon airport transfer')}" rel="noopener sponsored" target="_blank"><b>🚐 Airport pickup</b><small>For late arrivals or lots of luggage.</small><i>See options ↗</i></a>
 </div></section>
 ${proj?`<section><h2>What ${esc(n)} is building</h2><ul class="l">${proj}</ul></section>`:''}
-${g?`<section><h2>Official info</h2><dl class="facts"><div><dt>Government</dt><dd>${esc(g[0])}</dd></div><div><dt>Leader</dt><dd>${esc(g[4])}</dd></div><div><dt>Population</dt><dd>${esc(g[6])}</dd></div><div><dt>Area</dt><dd>${esc(g[7])}</dd></div></dl><p>${esc(g[12]||'')}</p><p>${g[10]?`<a href="${esc(g[10])}" rel="noopener" target="_blank">Official website ↗</a>`:''} ${g[11]?` · <a href="${esc(g[11])}" rel="noopener" target="_blank">Tourism site ↗</a>`:''}</p><p class="ko" style="font-size:13px">Leaders elected June 2026; population rounded (2025). Checked December 2026.</p></section>`:''}
+${g?`<section><h2>Official info</h2><dl class="facts"><div><dt>Government</dt><dd>${esc(g[0])}</dd></div><div><dt>Leader</dt><dd>${esc(g[4])}</dd></div><div><dt>Population</dt><dd>${esc(g[6])}</dd></div><div><dt>Area</dt><dd>${esc(g[7])}</dd></div></dl><p>${esc(g[12]||'')}</p><p>${g[10]?`<a href="${esc(g[10])}" rel="noopener" target="_blank">Official website ↗</a>${/ulleung\.go\.kr/.test(g[10])?' <small>(this site may block visitors outside Korea)</small>':''}`:''} ${g[11]?` · <a href="${esc(g[11])}" rel="noopener" target="_blank">Tourism site ↗</a>`:''}</p><p class="ko" style="font-size:13px">Leaders elected June 2026; population rounded (2025). Checked December 2026.</p></section>`:''}
 <section class="partner"><h2>Represent ${esc(n)}?</h2><p>Feature ${esc(n)}’s flagship projects, local products, companies and investment opportunities in clear English, with Shorts on Routemark’s channels. ${esc(r.ko)}의 역점사업·특산품·기업을 영어로 소개합니다.</p><a class="btn" href="mailto:info@chaeumllc.com?subject=${enc('Routemark partnership: '+n)}">Partner with Routemark</a>${form?` <a class="btn" style="background:var(--card);color:var(--red)" href="${esc(form)}" rel="noopener" target="_blank">English Shorts pack · $490 ↗</a>`:''}</section>
 <section><h2>More of Korea</h2><nav class="others">${others}</nav></section>
 </main>
