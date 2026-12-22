@@ -122,7 +122,7 @@ ${money}
 `;
   fs.mkdirSync(path.join(ROOT,id),{recursive:true});fs.writeFileSync(path.join(ROOT,id,'index.html'),html);pages.push(id);}
  const today=new Date().toISOString().slice(0,10);
- const urls=[SITE+'/'].concat(pages.map(id=>`${SITE}/${id}/`));
+ const urls=[SITE+'/'].concat(pages.map(id=>`${SITE}/${id}/`)).concat([SITE+'/privacy/']);
  fs.writeFileSync(path.join(ROOT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
  console.log('built',pages.length,'region pages');
 })().catch(e=>{console.error(e);process.exit(1);});
