@@ -1,0 +1,25 @@
+# Routemark Quest web app (pilot)
+
+- Visitor app: `https://routemark.kr/quest/` (installable PWA, works offline on the route)
+- Desk screen for the tourist information center: `https://routemark.kr/quest/desk.html#gokseong`
+  (rotating 6-digit code + QR every 30 s; visitors scan it with the phone camera)
+
+## Flow
+1. Visitor picks a route and checks in at each stop: GPS within 300 m, or a live camera photo.
+2. At the tourist information center the visitor scans the desk QR (or types the code).
+3. The phone shows a pass with a live clock. Staff check the passport by eye, tick the box, enter the staff PIN, and the app shows a verification number.
+
+Demo mode (footer checkbox) lets people try the whole flow away from the site; those stamps are labeled "demo".
+
+## Files
+- `courses.js`: routes and shared helpers. Add a region by adding one entry to `COURSES`.
+- `index.html`: visitor app. `Store` at the top is the only place that saves data.
+- `desk.html`: desk screen. `qrcode.min.js` is qrcode-generator 1.4.4 (MIT, Kazuhiko Arase).
+- `sw.js`: offline cache. Bump `VERSION` after changing cached files.
+
+## Limits of the pilot (before a real launch)
+- Stamps live on the visitor's phone only, so there are no visitor counts for the local government yet.
+- The desk code seed and staff PIN are in the browser code, so a determined person could copy them.
+- Both are fixed by a small server (for example Supabase): store stamps and redemptions, issue desk codes
+  and check staff PINs server-side, and give each local government a dashboard. That needs an account owned by CHAE UM LLC.
+- Store apps (App Store / Google Play) can wrap this later; they need the owner's developer accounts.

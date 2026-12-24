@@ -1,0 +1,14 @@
+{
+  "name": "Routemark Quest",
+  "short_name": "RM Quest",
+  "description": "Collect stamps on a local Korean route and take home a numbered regional badge.",
+  "start_url": "/quest/",
+  "scope": "/quest/",
+  "display": "standalone",
+  "background_color": "#f4f6fc",
+  "theme_color": "#1F3FD1",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
