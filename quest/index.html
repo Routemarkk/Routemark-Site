@@ -88,7 +88,13 @@ const demo = () => localStorage.getItem('rq_demo') === '1';
 
 function toast(m){ const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 3200); }
 function when(t){ return new Date(t).toLocaleString(L === 'ko' ? 'ko-KR' : 'en-US', {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}); }
-function mapUrl(s){ return s.lat != null ? `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}` : `https://map.kakao.com/link/search/${encodeURIComponent(s.q || P(s.name))}`; }
+// Korean screen: Kakao Map. Other languages: Google Maps for the place, Naver Map for walking and driving.
+const placeQ = s => s.q || s.name[1].replace(/\s*\(.*\)/, '');
+function mapUrl(s){
+  if (L === 'ko') return s.lat != null ? `https://map.kakao.com/link/map/${encodeURIComponent(placeQ(s))},${s.lat},${s.lng}` : `https://map.kakao.com/link/search/${encodeURIComponent(placeQ(s))}`;
+  return `https://www.google.com/maps/search/?api=1&query=${s.lat != null ? s.lat + ',' + s.lng : encodeURIComponent(placeQ(s))}`;
+}
+const naverUrl = s => 'https://map.naver.com/p/search/' + encodeURIComponent(placeQ(s));
 
 function home(){
   document.title = 'Routemark Quest';
@@ -123,7 +129,8 @@ function course(id){
     if (p) body = `<p class="proof${p.sim ? ' demo' : ''}">${p.sim ? '🧪 ' + T('Demo stamp (not checked)','데모 도장 (확인 안 함)') : '✓ ' + T('Stamped','도장 완료')} · ${when(p.t)}${p.acc ? ` · ±${p.acc}m` : ''}${p.img ? `<img src="${p.img}" alt="">` : ''}</p>`;
     else body = `<div class="row" style="flex-wrap:wrap">
       <button class="btn small" type="button" data-act="${x.type}" data-s="${x.id}">${x.type === 'gps' ? '📍 ' + T('I’m here','여기 왔어요') : '📷 ' + T('Take photo','사진 찍기')}</button>
-      <a class="btn small ghost" href="${mapUrl(x)}" target="_blank" rel="noopener">🗺 ${T('Map','지도')}</a>
+      <a class="btn small ghost" href="${mapUrl(x)}" target="_blank" rel="noopener">🗺 ${T('Google Maps','지도')}</a>
+      ${L === 'ko' ? '' : `<a class="btn small ghost" href="${naverUrl(x)}" target="_blank" rel="noopener">🚶 Naver Map (walk or drive)</a>`}
       ${demo() ? `<button class="btn small ghost demo" type="button" data-act="sim" data-s="${x.id}">🧪 ${T('Demo stamp','데모 도장')}</button>` : ''}</div>`;
     return `<li class="card step${p && !p.sim ? ' ok' : ''}"><h3>${esc(P(x.name))}</h3><p class="how">${how}</p>${body}</li>`;
   };
@@ -140,7 +147,7 @@ function course(id){
     <span class="tag">${T('Sample route','예시 코스')}</span><h1>${esc(P(c.title))}</h1><p class="mute">${esc(P(c.region))}</p>
     <div class="bar"><i style="width:${done / c.steps.length * 100}%"></i></div><p class="mute">${done}/${c.steps.length} ${T('stamps','도장')}</p>
     ${fin}<ol class="steps">${c.steps.map(step).join('')}</ol>
-    <div class="card"><h3>🏅 ${T('The badge','배지')}</h3><p class="mute">${T('One mother-of-pearl (najeon) series: same size and frame, a local symbol for each region, made by local workshops and individually numbered. Never sold, one per passport per region.','같은 크기·같은 틀에 지역 상징만 다른 나전(자개) 배지 시리즈예요. 지역 공방에서 만들고 번호를 새겨요. 판매하지 않고, 여권 1개당 지역별 1개만 드려요.')}</p></div>
+    <div class="card"><h3>🏅 ${T('The badge','배지')}</h3><p class="mute">${T('One mother-of-pearl (najeon) series: same size and frame, a local symbol for each region. The plan is for local workshops to make them, each individually numbered. Proposed: never sold, one per passport per region.','같은 크기·같은 틀에 지역 상징만 다른 나전(자개) 배지 시리즈예요. 지역 공방에서 제작하고 번호를 새길 예정이에요. 판매하지 않고, 여권 1개당 지역별 1개만 드리는 방식을 제안해요.')}</p></div>
     ${Object.keys(s.p).length ? `<p><button class="btn small ghost" type="button" data-act="reset">${T('Reset this route on this phone','이 휴대폰에서 코스 초기화')}</button></p>` : ''}`;
   app.dataset.id = id;
   clearInterval(course.tick);
