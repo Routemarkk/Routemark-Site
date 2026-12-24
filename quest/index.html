@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Routemark Quest</title>
+<meta name="description" content="Collect stamps on a local Korean route, get checked at the tourist information center, and take home a numbered regional badge.">
+<meta name="theme-color" content="#1F3FD1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RM Quest">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fc,#0d1420);--card:light-dark(#fff,#151c33);--ink:light-dark(#111827,#eef1f6);--mute:light-dark(#5b6472,#9aa4b4);--line:light-dark(#dde3ee,#2a3850);--blue:#1F3FD1;--blue2:light-dark(#1F3FD1,#9db0ff);--red:#D63E28;--ok:#118a4e;--warn:#b26a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--blue);color:#fff}
+header img{width:30px;height:30px;border-radius:8px}
+header b{flex:1;font-size:17px}
+header button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:26px;line-height:1.15;margin:8px 0}
+h2{font-size:20px;margin:0 0 6px}
+h3{font-size:16px;margin:0}
+p{margin:6px 0}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:light-dark(#fff4e0,#3a2a10);color:var(--warn)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;margin-top:10px}
+.btn.ghost{background:transparent;color:var(--blue2);border:1px solid var(--line)}
+.btn.small{min-height:38px;font-size:14px;width:auto;padding:0 14px;display:inline-flex}
+.btn[disabled]{opacity:.5}
+a{color:var(--blue2)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.step{counter-increment:s;position:relative;padding-left:46px}
+.step::before{content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.step.ok::before{content:"✓";background:var(--ok);color:#fff}
+.step .how{font-size:13px;color:var(--mute)}
+.proof{color:var(--ok);font-size:14px;margin-top:8px}
+.proof img{display:block;width:96px;height:96px;object-fit:cover;border-radius:10px;margin-top:6px}
+.demo{color:var(--warn)}
+.row{display:flex;gap:8px;align-items:stretch}
+.row input{flex:1}
+input{font:inherit;font-size:18px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.pass{border:0;color:#fff;background:linear-gradient(135deg,#1F3FD1,#0b1a6b);overflow:hidden;position:relative}
+.pass::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);animation:sh 2.4s linear infinite;pointer-events:none}
+@keyframes sh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.pass .clock{font-size:40px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.pass .mute{color:#c9d3ff}
+.gift{background:light-dark(#eafaf1,#10301f);border-color:var(--ok)}
+.serial{font-size:28px;font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;max-width:90vw;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.how3{display:grid;gap:10px;padding:0;list-style:none;margin:8px 0}
+.how3 li{display:flex;gap:10px;align-items:flex-start}
+.how3 b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px}
+footer{max-width:560px;margin:0 auto;padding:8px 16px 32px;font-size:13px;color:var(--mute)}
+label.sw{display:flex;gap:8px;align-items:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt=""><b>Routemark Quest</b><button id="lang" type="button">한국어</button></header>
+<main id="app" aria-live="polite"></main>
+<footer id="foot"></footer>
+<div class="toast" id="toast" hidden></div>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<script src="courses.js"></script>
+<script>
+(function(){
+const C = RQ.COURSES;
+let L = RQ.lang();
+const T = (en, ko) => L === 'ko' ? ko : en;
+const P = a => a[L === 'ko' ? 1 : 0];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app = $('#app');
+
+/* Storage: this device only for now. Swap these two functions for server calls later. */
+const Store = {
+  load(id){ try { return JSON.parse(localStorage.getItem('rq_' + id)) || {p:{}}; } catch(e){ return {p:{}}; } },
+  save(id, s){ try { localStorage.setItem('rq_' + id, JSON.stringify(s)); } catch(e){ toast(T('Storage is full on this phone','휴대폰 저장 공간이 부족해요')); } }
+};
+const demo = () => localStorage.getItem('rq_demo') === '1';
+
+function toast(m){ const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 3200); }
+function when(t){ return new Date(t).toLocaleString(L === 'ko' ? 'ko-KR' : 'en-US', {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'}); }
+function mapUrl(s){ return s.lat != null ? `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}` : `https://map.kakao.com/link/search/${encodeURIComponent(s.q || P(s.name))}`; }
+
+function home(){
+  document.title = 'Routemark Quest';
+  app.innerHTML = `
+    <h1>${T('Finish the town. Take home a piece of Korea you can’t buy.','동네를 완주하면, 돈으로 살 수 없는 한국이 손에 남아요.')}</h1>
+    <p class="mute">${T('Pilot version. Local governments have not joined yet, so routes are samples and no real badge is given.','시범 버전이에요. 아직 참여 지자체가 없어서 코스는 예시이고, 실제 배지는 지급되지 않아요.')}</p>
+    <div class="card"><h2>${T('How it works','이렇게 해요')}</h2><ul class="how3">
+      <li><b>1</b><span>${T('Pick a route and visit each stop. Check in with your location or a live photo.','코스를 골라 장소마다 방문해요. 위치 확인이나 현장 사진으로 도장을 받아요.')}</span></li>
+      <li><b>2</b><span>${T('At the tourist information center, scan the QR on the desk screen.','관광안내소에서 안내 화면의 QR을 찍어요.')}</span></li>
+      <li><b>3</b><span>${T('Staff check your passport once, and the local government gives you its numbered badge.','직원이 여권을 한 번 확인하면, 지자체가 번호가 새겨진 지역 배지를 드려요.')}</span></li>
+    </ul></div>
+    ${Object.entries(C).map(([id, c]) => { const s = Store.load(id), n = c.steps.filter(x => s.p[x.id]).length; return `
+      <div class="card"><span class="tag">${T('Sample route','예시 코스')}</span>
+        <h2 style="margin-top:8px">${esc(P(c.title))}</h2><p class="mute">${esc(P(c.region))}</p><p>${esc(P(c.blurb))}</p>
+        <div class="bar"><i style="width:${n / c.steps.length * 100}%"></i></div>
+        <p class="mute">${n}/${c.steps.length} ${T('stamps','도장')} · 🎁 ${esc(P(c.gift))}</p>
+        <a class="btn" href="#c/${id}">${s.r ? T('View my badge','내 배지 보기') : n ? T('Continue','이어서 하기') : T('Start this quest','퀘스트 시작')}</a></div>`; }).join('')}
+    <div class="card" id="install" hidden><h3>${T('Add to your home screen','홈 화면에 추가')}</h3><p class="mute" id="installTxt"></p><button class="btn ghost" id="installBtn" type="button" hidden>${T('Install app','앱 설치')}</button></div>`;
+  showInstall();
+}
+
+function course(id){
+  const c = C[id]; if (!c) { location.hash = ''; return; }
+  const s = Store.load(id), done = c.steps.filter(x => s.p[x.id]).length, all = done === c.steps.length;
+  document.title = P(c.title) + ' · Routemark Quest';
+  const step = x => {
+    const p = s.p[x.id];
+    const how = x.type === 'gps'
+      ? T(`Location check-in: be within ${RQ.GPS_RADIUS_M} m.`, `위치 체크인: ${RQ.GPS_RADIUS_M}m 안에 있어야 해요.`)
+      : T('Live photo: take it with the camera now.', '현장 사진: 지금 카메라로 찍어요.');
+    let body;
+    if (p) body = `<p class="proof${p.sim ? ' demo' : ''}">${p.sim ? '🧪 ' + T('Demo stamp (not checked)','데모 도장 (확인 안 함)') : '✓ ' + T('Stamped','도장 완료')} · ${when(p.t)}${p.acc ? ` · ±${p.acc}m` : ''}${p.img ? `<img src="${p.img}" alt="">` : ''}</p>`;
+    else body = `<div class="row" style="flex-wrap:wrap">
+      <button class="btn small" type="button" data-act="${x.type}" data-s="${x.id}">${x.type === 'gps' ? '📍 ' + T('I’m here','여기 왔어요') : '📷 ' + T('Take photo','사진 찍기')}</button>
+      <a class="btn small ghost" href="${mapUrl(x)}" target="_blank" rel="noopener">🗺 ${T('Map','지도')}</a>
+      ${demo() ? `<button class="btn small ghost demo" type="button" data-act="sim" data-s="${x.id}">🧪 ${T('Demo stamp','데모 도장')}</button>` : ''}</div>`;
+    return `<li class="card step${p && !p.sim ? ' ok' : ''}"><h3>${esc(P(x.name))}</h3><p class="how">${how}</p>${body}</li>`;
+  };
+  let fin = '';
+  if (s.r) fin = `<div class="card gift"><h2>🎁 ${s.r.sim ? T('Demo complete','데모 완주') : T('Quest complete','퀘스트 완주')}</h2>
+      <p>${esc(P(c.gift))}</p><p class="mute">${T('Verification no.','인증 번호')}</p><p class="serial">${esc(s.r.serial)}</p>
+      <p class="mute">${when(s.r.t)} · ${esc(P(c.desk))}</p>${s.r.sim ? `<p class="demo">${T('Demo only: no real badge.','데모예요: 실제 배지는 없어요.')}</p>` : ''}</div>`;
+  else if (all && !s.desk) fin = `<div class="card"><h2>🏁 ${T('Last stop','마지막 단계')}: ${esc(P(c.desk))}</h2>
+      <p>${T('Scan the QR on the desk screen with your phone camera. Or type the 6-digit code under it.','안내 화면의 QR을 휴대폰 카메라로 찍으세요. 또는 그 아래 6자리 코드를 입력하세요.')}</p>
+      <div class="row"><input id="code" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="${T('Desk code','안내소 코드')}"><button class="btn small" type="button" data-act="code">${T('Check','확인')}</button></div>
+      <p class="mute">${T('The code changes every 30 seconds, so it only works in person.','코드는 30초마다 바뀌어서 현장에서만 쓸 수 있어요.')}${demo() ? ` <a href="desk.html#${id}" target="_blank">${T('Open the sample desk screen','샘플 안내 화면 열기')}</a>` : ''}</p></div>`;
+  else if (all) fin = passCard(id, c, s);
+  app.innerHTML = `<p><a href="#">← ${T('All routes','전체 코스')}</a></p>
+    <span class="tag">${T('Sample route','예시 코스')}</span><h1>${esc(P(c.title))}</h1><p class="mute">${esc(P(c.region))}</p>
+    <div class="bar"><i style="width:${done / c.steps.length * 100}%"></i></div><p class="mute">${done}/${c.steps.length} ${T('stamps','도장')}</p>
+    ${fin}<ol class="steps">${c.steps.map(step).join('')}</ol>
+    <div class="card"><h3>🏅 ${T('The badge','배지')}</h3><p class="mute">${T('One mother-of-pearl (najeon) series: same size and frame, a local symbol for each region, made by local workshops and individually numbered. Never sold, one per passport per region.','같은 크기·같은 틀에 지역 상징만 다른 나전(자개) 배지 시리즈예요. 지역 공방에서 만들고 번호를 새겨요. 판매하지 않고, 여권 1개당 지역별 1개만 드려요.')}</p></div>
+    ${Object.keys(s.p).length ? `<p><button class="btn small ghost" type="button" data-act="reset">${T('Reset this route on this phone','이 휴대폰에서 코스 초기화')}</button></p>` : ''}`;
+  app.dataset.id = id;
+  clearInterval(course.tick);
+  if (all && s.desk && !s.r) { const el = $('#clock'); const f = () => el && (el.textContent = new Date().toLocaleTimeString(L === 'ko' ? 'ko-KR' : 'en-US', {hour:'2-digit', minute:'2-digit', second:'2-digit'})); f(); course.tick = setInterval(f, 1000); }
+}
+
+function passCard(id, c, s){
+  const sim = Object.values(s.p).some(p => p.sim);
+  return `<div class="card pass"><p class="mute">${T('Show this screen to staff','이 화면을 직원에게 보여 주세요')}</p><h2>${esc(P(c.title))}</h2>
+    <p class="clock" id="clock"></p><p class="mute">${T('Live clock: a screenshot won’t tick.','실시간 시계예요. 캡처한 화면은 움직이지 않아요.')}</p>
+    <p>✓ ${c.steps.length}/${c.steps.length} ${T('stamps','도장')} · ✓ ${T('desk code','안내소 코드')} ${when(s.desk)}${sim ? ' · 🧪 ' + T('demo','데모') : ''}</p></div>
+    <div class="card"><h3>${T('For staff','직원용')}</h3>
+    <p class="mute">${T('1) Check the passport by eye. Do not record the number. 2) One badge per person per region. 3) Enter your staff PIN.','1) 여권을 눈으로 확인해요 (번호는 적지 않아요). 2) 1인당 지역별 1개만 드려요. 3) 직원 PIN을 넣어요.')}</p>
+    <label class="sw"><input type="checkbox" id="pp"> ${T('Passport checked','여권 확인함')}</label>
+    <div class="row" style="margin-top:8px"><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="${T('Staff PIN','직원 PIN')}${demo() ? ' (demo ' + RQ.STAFF_PIN + ')' : ''}"><button class="btn small" type="button" data-act="redeem">${T('Give badge','배지 지급')}</button></div></div>`;
+}
+
+function stamp(id, sid, extra){
+  const s = Store.load(id); s.p[sid] = Object.assign({t: Date.now()}, extra); Store.save(id, s);
+  toast(T('Stamped!','도장 쾅!')); if (navigator.vibrate) navigator.vibrate(60); course(id);
+}
+let photoFor = null;
+app.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const id = app.dataset.id, c = C[id], act = b.dataset.act, x = c && c.steps.find(v => v.id === b.dataset.s);
+  if (act === 'sim') return stamp(id, x.id, {sim: 1});
+  if (act === 'photo') { photoFor = x.id; $('#cam').value = ''; $('#cam').click(); return; }
+  if (act === 'gps') {
+    if (!navigator.geolocation) return toast(T('Location isn’t available on this phone','이 휴대폰에서는 위치를 쓸 수 없어요'));
+    b.disabled = true; b.textContent = T('Checking…','확인 중…');
+    navigator.geolocation.getCurrentPosition(p => {
+      const m = RQ.dist(p.coords.latitude, p.coords.longitude, x.lat, x.lng);
+      if (m > RQ.GPS_RADIUS_M) { course(id); return toast(T(`You’re ${(m / 1000).toFixed(1)} km away`, `아직 ${(m / 1000).toFixed(1)}km 떨어져 있어요`)); }
+      stamp(id, x.id, {acc: Math.round(p.coords.accuracy)});
+    }, () => { course(id); toast(T('Please allow location for this site','이 사이트의 위치 권한을 허용해 주세요')); }, {enableHighAccuracy: true, timeout: 15000, maximumAge: 0});
+    return;
+  }
+  if (act === 'code') {
+    const v = ($('#code').value || '').trim();
+    const lock = JSON.parse(localStorage.getItem('rq_lock') || '{"n":0,"t":0}');
+    if (lock.t > Date.now()) return toast(T('Too many tries. Wait a few minutes.','시도가 너무 많아요. 몇 분 뒤에 다시 해 주세요.'));
+    if (await RQ.checkDeskCode(id, v)) { localStorage.removeItem('rq_lock'); deskOk(id); }
+    else { lock.n++; if (lock.n >= 5) { lock.n = 0; lock.t = Date.now() + 5 * 60e3; } localStorage.setItem('rq_lock', JSON.stringify(lock)); toast(T('Wrong or expired code','코드가 틀렸거나 시간이 지났어요')); }
+    return;
+  }
+  if (act === 'redeem') {
+    if (!$('#pp').checked) return toast(T('Staff: tick “Passport checked” first','직원: 먼저 "여권 확인함"을 체크해 주세요'));
+    if ($('#pin').value !== RQ.STAFF_PIN) return toast(T('Wrong staff PIN','직원 PIN이 틀려요'));
+    const s = Store.load(id), sim = Object.values(s.p).some(p => p.sim);
+    const serial = id.slice(0, 2).toUpperCase() + '-' + new Date().getFullYear() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+    s.r = {t: Date.now(), serial, sim}; Store.save(id, s); toast(T('Badge given','배지 지급 완료')); course(id); scrollTo(0, 0); return;
+  }
+  if (act === 'reset') { if (confirm(T('Clear all stamps for this route on this phone?','이 휴대폰에서 이 코스의 도장을 모두 지울까요?'))) { localStorage.removeItem('rq_' + id); course(id); } }
+});
+
+$('#cam').addEventListener('change', e => {
+  const f = e.target.files[0], id = app.dataset.id; if (!f || !photoFor) return;
+  // A camera shot is brand new; a gallery pick is usually older. Soft check only.
+  const fresh = !f.lastModified || Date.now() - f.lastModified < 10 * 60e3;
+  if (!fresh && !demo()) return toast(T('Please take a new photo here, not one from your gallery','갤러리 사진 말고 지금 여기서 새로 찍어 주세요'));
+  const img = new Image(), u = URL.createObjectURL(f);
+  img.onload = () => { const cv = document.createElement('canvas'), k = 320 / Math.max(img.width, img.height); cv.width = img.width * k; cv.height = img.height * k; cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(u); stamp(id, photoFor, {img: cv.toDataURL('image/jpeg', .65), sim: fresh ? undefined : 1}); };
+  img.onerror = () => toast(T('Could not read that photo','사진을 읽지 못했어요'));
+  img.src = u;
+});
+
+function deskOk(id){
+  const c = C[id], s = Store.load(id);
+  if (!c.steps.every(x => s.p[x.id])) { toast(T('Finish all stops first, then scan again','모든 장소를 먼저 돌고 다시 찍어 주세요')); return; }
+  s.desk = Date.now(); Store.save(id, s); toast(T('Desk code confirmed','안내소 코드 확인')); course(id);
+}
+
+async function route(){
+  const h = location.hash.slice(1), m = h.match(/^d\/([a-z]+)\/(\d{6})$/);
+  if (m) { // arrived by scanning the desk QR
+    history.replaceState(null, '', '#c/' + m[1]);
+    if (!C[m[1]]) return home();
+    if (await RQ.checkDeskCode(m[1], m[2])) deskOk(m[1]); else { course(m[1]); toast(T('That QR has expired. Scan the screen again.','QR 시간이 지났어요. 화면을 다시 찍어 주세요.')); }
+    return;
+  }
+  const c = h.match(/^c\/([a-z]+)$/); clearInterval(course.tick);
+  if (c) course(c[1]); else home();
+  scrollTo(0, 0);
+}
+
+function foot(){
+  $('#foot').innerHTML = `<label class="sw"><input type="checkbox" id="demo" ${demo() ? 'checked' : ''}> ${T('Demo mode: try it away from the site (stamps are marked “demo”)','데모 모드: 현장 밖에서 체험하기 (도장에 "데모" 표시)')}</label>
+    <p>${T('Stamps and photos stay on this phone only. We never ask for your passport number.','도장과 사진은 이 휴대폰에만 저장돼요. 여권 번호는 받지 않아요.')} · <a href="/privacy/">${T('Privacy','개인정보')}</a> · <a href="/">routemark.kr</a></p>
+    <p>© CHAE UM LLC</p>`;
+  $('#demo').onchange = e => { localStorage.setItem('rq_demo', e.target.checked ? '1' : '0'); route(); };
+}
+function setLang(){ document.documentElement.lang = L; $('#lang').textContent = L === 'ko' ? 'English' : '한국어'; foot(); }
+$('#lang').onclick = () => { L = L === 'ko' ? 'en' : 'ko'; localStorage.setItem('rq_lang', L); setLang(); route(); };
+
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; showInstall(); });
+function showInstall(){
+  const box = $('#install'); if (!box || matchMedia('(display-mode: standalone)').matches || navigator.standalone) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (deferred) { box.hidden = false; $('#installTxt').textContent = T('Works offline on the route.','코스에서 인터넷이 약해도 열려요.'); const b = $('#installBtn'); b.hidden = false; b.onclick = () => { deferred.prompt(); deferred = null; box.hidden = true; }; }
+  else if (ios) { box.hidden = false; $('#installTxt').textContent = T('In Safari, tap Share, then “Add to Home Screen”.','Safari에서 공유 버튼 → "홈 화면에 추가"를 누르세요.'); }
+}
+
+addEventListener('hashchange', route);
+setLang(); route();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>

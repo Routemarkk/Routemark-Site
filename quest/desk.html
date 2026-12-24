@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Routemark Quest · Desk screen</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#f4f6fc;color:#111827;font:18px/1.4 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center;padding:20px;box-sizing:border-box}
+h1{font-size:clamp(22px,4vw,38px);margin:0}
+.sub{color:#5b6472;margin:0}
+#qr{background:#fff;padding:16px;border-radius:20px;box-shadow:0 8px 30px rgba(31,63,209,.15)}
+#qr svg{display:block;width:min(48vmin,420px);height:auto}
+#code{font-size:clamp(40px,8vmin,88px);font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums;color:#1F3FD1}
+#bar{width:min(48vmin,420px);height:8px;background:#dde3ee;border-radius:9px;overflow:hidden}
+#bar i{display:block;height:100%;background:#1F3FD1}
+.demo{background:#fff4e0;color:#b26a00;border-radius:999px;padding:4px 12px;font-size:14px}
+button{font:inherit;font-size:15px;border:1px solid #dde3ee;background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<span class="demo">시범 화면 · Pilot screen</span>
+<h1 id="title"></h1>
+<p class="sub">휴대폰 카메라로 QR을 찍거나 아래 코드를 앱에 입력하세요.<br>Scan with your phone camera, or type the code in the app.</p>
+<div id="qr" role="img" aria-label="QR code"></div>
+<div id="code">------</div>
+<div id="bar"><i></i></div>
+<p class="sub" id="left"></p>
+<button type="button" id="fs">전체 화면 · Full screen</button>
+<script src="courses.js"></script>
+<script src="qrcode.min.js"></script>
+<script>
+const id = (location.hash.slice(1) || 'gokseong'), c = RQ.COURSES[id] || RQ.COURSES.gokseong, cid = RQ.COURSES[id] ? id : 'gokseong';
+document.getElementById('title').textContent = c.desk[1] + ' · ' + c.title[1];
+const base = location.href.replace(/desk\.html.*$/, '');
+let last = '';
+async function tick(){
+  const now = Date.now(), w = Math.floor(now / RQ.WINDOW_MS), code = await RQ.deskCode(cid, w);
+  if (code !== last) {
+    last = code;
+    document.getElementById('code').textContent = code;
+    const q = qrcode(0, 'M'); q.addData(base + '#d/' + cid + '/' + code); q.make();
+    document.getElementById('qr').innerHTML = q.createSvgTag({cellSize: 8, margin: 2, scalable: true});
+  }
+  const left = RQ.WINDOW_MS - now % RQ.WINDOW_MS;
+  document.querySelector('#bar i').style.width = (left / RQ.WINDOW_MS * 100) + '%';
+  document.getElementById('left').textContent = Math.ceil(left / 1000) + '초 뒤 바뀜 · changes in ' + Math.ceil(left / 1000) + ' s';
+}
+tick(); setInterval(tick, 500);
+document.getElementById('fs').onclick = () => document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+// Keep the desk screen awake where the browser allows it.
+async function wake(){ try { await navigator.wakeLock.request('screen'); } catch(e){} }
+wake(); document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && wake());
+</script>
+</body>
+</html>
