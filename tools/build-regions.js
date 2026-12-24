@@ -26,6 +26,7 @@ const enc=encodeURIComponent;
  const KL=q=>'https://www.klook.com/search/result/?query='+enc(q);
  const BK=q=>'https://www.booking.com/searchresults.html?ss='+enc(q);
  const NV=q=>'https://map.naver.com/p/search/'+enc(q);
+ const GM=q=>'https://www.google.com/maps/search/?api=1&query='+enc(q);
  const ck=id=>R[id].ko;
  const pages=[];
  for(const id of order){const r=R[id],n=name(id),g=GOVD[(GOVID&&GOVID[id])||id];
@@ -35,7 +36,7 @@ const enc=encodeURIComponent;
   const ktx=id==='jeju'?['Flights to Jeju','https://www.google.com/travel/flights?q=Flights%20to%20Jeju']:id==='ulleung-dokdo'?['Ferry info','https://www.ulleungdo.go.kr']:['Book KTX (Korail)','https://www.letskorail.com/ebizbf/EbizbfForeign_pr16100.do?gubun=1'];
   const sights=(r.see||[]).map(s=>`<li><b>${esc(s)}</b>${SK[s]?` <span class="ko">${esc(SK[s])}</span>`:''}${SD[s]?`<p>${esc(SD[s])}</p>`:''}</li>`).join('');
   const towns=(SPOTS[id]||[]).map(s=>`<li><b>${esc(s[0])}</b> <span class="ko">${esc(s[1])}</span><p>${esc(s[2])}</p></li>`).join('');
-  const eat=(r.eat||[]).map(e=>{const m=META[e[1]]||[];return `<li><a href="${NV(e[1]+' '+ck(id))}" rel="noopener" target="_blank"><b>${esc(e[0])}</b></a> <span class="ko">${esc(e[1])}</span><small>${esc(e[2])}${m[0]&&T[m[0]]?' · '+esc(T[m[0]]):''}</small><p>${esc(m[1]||e[3]||'')}</p></li>`;}).join('');
+  const eat=(r.eat||[]).map(e=>{const m=META[e[1]]||[];return `<li><a href="${GM(e[1]+' '+ck(id))}" rel="noopener" target="_blank"><b>${esc(e[0])}</b></a> <span class="ko">${esc(e[1])}</span><small>${esc(e[2])}${m[0]&&T[m[0]]?' · '+esc(T[m[0]]):''}</small><p>${esc(m[1]||e[3]||'')}</p><a href="${NV(e[1]+' '+ck(id))}" rel="noopener" target="_blank" style="font-size:13px">Naver Map</a></li>`;}).join('');
   const stays=(STAY[id]||[]).map(a=>`<li><a href="${BK(a[0]+', '+q)}" rel="noopener sponsored" target="_blank"><b>${esc(a[0])}</b><span>${esc(a[1])}</span><i>Find hotels ↗</i></a></li>`).join('');
   const proj=(PROJ[id]||[]).map(x=>`<li><b>${esc(x[0])}</b><small>${esc(x[1])} · ${esc(x[3])}</small><p>${esc(x[2])}</p></li>`).join('');
   const others=order.filter(o=>o!==id).map(o=>`<a href="/${o}/">${esc(name(o))}</a>`).join('');
@@ -104,7 +105,7 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 <main class="w">
 ${towns?`<section><h2>Towns to know in ${esc(n)}</h2><ul class="l">${towns}</ul></section>`:''}
 <section><h2>Top things to see</h2><ul class="l">${sights}</ul>${(r.do||[]).length?`<h3>Don’t miss</h3><ul>${r.do.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}<p><a class="btn" style="background:var(--card)" href="${KL(r.q)}" rel="noopener sponsored" target="_blank">Tours &amp; tickets in ${esc(n)} ↗</a></p></section>
-<section><h2>What to eat in ${esc(n)}</h2>${(r.food||[]).length?`<p><b>Local specialties:</b> ${r.food.map(esc).join(' · ')}</p>`:''}${eat?`<ul class="l">${eat}</ul><p class="ko" style="font-size:14px">Restaurant links open Naver Map, which works best in Korea.</p>`:''}</section>
+<section><h2>What to eat in ${esc(n)}</h2>${(r.food||[]).length?`<p><b>Local specialties:</b> ${r.food.map(esc).join(' · ')}</p>`:''}${eat?`<ul class="l">${eat}</ul><p class="ko" style="font-size:14px">Names open Google Maps. Use Naver Map for walking and driving directions in Korea.</p>`:''}</section>
 <section><h2>Where to stay in ${esc(n)}</h2><p>${esc(r.stay||'')}</p>${stays?`<div class="grid stay">${stays}</div>`:''}<p class="otas"><a href="${BK(q)}" rel="noopener sponsored" target="_blank">Booking.com</a><a href="https://www.expedia.com/Hotel-Search?destination=${enc(q)}" rel="noopener sponsored" target="_blank">Expedia</a><a href="https://www.hotels.com/Hotel-Search?destination=${enc(q)}" rel="noopener sponsored" target="_blank">Hotels.com</a></p></section>
 <section><h2>Getting to ${esc(n)}</h2><p>${esc(r.go||'')}</p><p><a class="btn" style="background:var(--blue);color:#fff" href="${ktx[1]}" rel="noopener" target="_blank">${ktx[0]} ↗</a></p></section>
 <section><h2>Before you go</h2><div class="grid kit">
