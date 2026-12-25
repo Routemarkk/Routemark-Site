@@ -9,7 +9,7 @@ window.RQ = (function () {
         'From the KTX station to a train village around the old station: steam train, then a rail bike along the Seomjin River.',
         'KTX 곡성역에서 출발해 옛 곡성역 기차마을의 증기기관차, 섬진강 레일바이크까지 돌아요.'
       ],
-      gift: ['Numbered Gokseong mother-of-pearl (najeon) badge (sample design)', '번호가 새겨진 곡성 나전 배지 (예시 디자인)'],
+      gift: ['Numbered Gokseong city card in lacquer and mother-of-pearl (sample design)', '번호가 새겨진 곡성 옻칠·자개 도시 카드 (예시 디자인)'],
       desk: ['Gokseong tourist information center', '곡성 관광안내소'],
       sample: true,
       steps: [
