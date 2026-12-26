@@ -1,4 +1,4 @@
--- Routemark accounts. Applied to the live Supabase project on 2026-12-26 (migration quest_accounts).
+-- Routemark accounts. Applied to the live Supabase project (Seoul) on 2026-12-26 (migration quest_accounts).
 -- Each person can read and add only their own rows (Row Level Security).
 
 create table if not exists public.quest_visits (
@@ -28,6 +28,9 @@ alter table public.quest_finishes enable row level security;
 -- New Supabase projects don't grant table access to signed-in users automatically.
 grant select, insert on public.quest_visits   to authenticated;
 grant select, insert on public.quest_finishes to authenticated;
+-- Some projects grant everything to anon/authenticated by default; keep only what's needed.
+revoke all on public.quest_visits, public.quest_finishes from anon;
+revoke update, delete, truncate, references, trigger on public.quest_visits, public.quest_finishes from authenticated;
 
 create policy "own visits: read"   on public.quest_visits   for select to authenticated using ((select auth.uid()) = user_id);
 create policy "own visits: add"    on public.quest_visits   for insert to authenticated with check ((select auth.uid()) = user_id);
