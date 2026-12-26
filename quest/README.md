@@ -23,3 +23,9 @@ Demo mode (footer checkbox) lets people try the whole flow away from the site; t
 - Both are fixed by a small server (for example Supabase): store stamps and redemptions, issue desk codes
   and check staff PINs server-side, and give each local government a dashboard. That needs an account owned by CHAE UM LLC.
 - Store apps (App Store / Google Play) can wrap this later; they need the owner's developer accounts.
+
+## Accounts (prepared, off)
+- `account.js` + `me.html` ("My Korea": regions visited). Off until `SUPABASE_URL` and the publishable key are set in `account.js`.
+- `setup/schema.sql`: tables + Row Level Security (each person sees only their own rows) + `delete_my_account()`.
+- Finishes are written by the visitor's own browser, so they are self-reported until the desk step moves to the server.
+- Before turning it on, update `/privacy/` (accounts are currently described as not offered).

@@ -3,6 +3,7 @@
 window.RQ = (function () {
   const COURSES = {
     gokseong: {
+      area: 'south-jeolla', // same slug as the site's region page (routemark.kr/south-jeolla/); used to link visits, malls and partners later
       region: ['Gokseong, South Jeolla', '전라남도 곡성군'],
       title: ['Gokseong Train Village Quest', '곡성 기차마을 퀘스트'],
       blurb: [

@@ -106,7 +106,7 @@ function home(){
       <li><b>1</b><span>${T('Pick a route and visit each stop. Check in with your location or a live photo.','코스를 골라 장소마다 방문해요. 위치 확인이나 현장 사진으로 도장을 받아요.')}</span></li>
       <li><b>2</b><span>${T('At the tourist information center, scan the QR on the desk screen.','관광안내소에서 안내 화면의 QR을 찍어요.')}</span></li>
       <li><b>3</b><span>${T('Show your finished pass to staff in person, and the local government gives you its numbered city card. Visitors from Korea and abroad are all welcome.','완주 화면을 직원에게 직접 보여 주면, 지자체가 번호가 새겨진 도시 카드를 드려요. 한국인도 외국인도 누구나 참여할 수 있어요.')}</span></li>
-    </ul><p><a href="card.html">🎴 ${T('The Modern Mapae: what the city card is for','현대판 마패: 도시 카드로 무엇을 하나요')} →</a></p></div>
+    </ul><p><a href="card.html">🎴 ${T('The Modern Mapae: what the city card is for','현대판 마패: 도시 카드로 무엇을 하나요')} →</a></p><p><a href="me.html">🗺 ${T('My Korea: regions I’ve visited','나의 한국 여행: 내가 다녀온 지역')} →</a></p></div>
     ${Object.entries(C).map(([id, c]) => { const s = Store.load(id), n = c.steps.filter(x => s.p[x.id]).length; return `
       <div class="card"><span class="tag">${T('Sample route','예시 코스')}</span>
         <h2 style="margin-top:8px">${esc(P(c.title))}</h2><p class="mute">${esc(P(c.region))}</p><p>${esc(P(c.blurb))}</p>
@@ -241,7 +241,7 @@ async function route(){
 
 function foot(){
   $('#foot').innerHTML = `<label class="sw"><input type="checkbox" id="demo" ${demo() ? 'checked' : ''}> ${T('Demo mode: try it away from the site (stamps are marked “demo”)','데모 모드: 현장 밖에서 체험하기 (도장에 "데모" 표시)')}</label>
-    <p>${T('Stamps and photos stay on this phone only. We never ask for your name or ID number.','도장과 사진은 이 휴대폰에만 저장돼요. 이름이나 신분증 번호는 받지 않아요.')} · <a href="/privacy/">${T('Privacy','개인정보')}</a> · <a href="/">routemark.kr</a></p>
+    <p>${T('Stamps and photos stay on this phone only. We never ask for your name or ID number.','도장과 사진은 이 휴대폰에만 저장돼요. 이름이나 신분증 번호는 받지 않아요.')} · <a href="me.html">${T('My Korea','나의 한국 여행')}</a> · <a href="/privacy/">${T('Privacy','개인정보')}</a> · <a href="/">routemark.kr</a></p>
     <p>© CHAE UM LLC</p>`;
   $('#demo').onchange = e => { localStorage.setItem('rq_demo', e.target.checked ? '1' : '0'); route(); };
 }
