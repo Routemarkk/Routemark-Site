@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Korea · Routemark Quest</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F3FD1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fc,#0d1420);--card:light-dark(#fff,#151c33);--ink:light-dark(#111827,#eef1f6);--mute:light-dark(#5b6472,#9aa4b4);--line:light-dark(#dde3ee,#2a3850);--blue:#1F3FD1;--blue2:light-dark(#1F3FD1,#9db0ff);--ok:#118a4e;--warn:#b26a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--blue);color:#fff}
+header img{width:30px;height:30px;border-radius:8px}header a{flex:1;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+header button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0}h2{font-size:19px;margin:0 0 6px}p{margin:6px 0}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.big{font-size:40px;font-weight:800;color:var(--blue2);line-height:1}
+.reg{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.reg:first-of-type{border-top:0}
+.st{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st.ok{background:light-dark(#eafaf1,#10301f);color:var(--ok)}.st.go{background:light-dark(#fff4e0,#3a2a10);color:var(--warn)}.st.no{background:var(--line);color:var(--mute)}
+input{font:inherit;font-size:17px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-weight:600;margin-top:10px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--blue2);border:1px solid var(--line)}
+a{color:var(--blue2)}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt=""><a href="./">Routemark Quest</a><button id="lang" type="button">한국어</button></header>
+<main id="app" aria-live="polite"></main>
+<script src="courses.js"></script>
+<script src="account.js"></script>
+<script>
+(function(){
+const C = RQ.COURSES;
+let L = RQ.lang(), acct = null, user = null, msg = '';
+const T = (en, ko) => L === 'ko' ? ko : en;
+const P = a => a[L === 'ko' ? 1 : 0];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const local = id => { try { return JSON.parse(localStorage.getItem('rq_' + id)) || {p:{}}; } catch(e){ return {p:{}}; } };
+const day = t => new Date(t).toLocaleDateString(L === 'ko' ? 'ko-KR' : 'en-US', {year:'numeric', month:'short', day:'numeric'});
+
+// One row per region: merge this phone's real (non-demo) stamps with the account's.
+function regions(){
+  return Object.entries(C).map(([id, c]) => {
+    const s = local(id), steps = new Set(), dates = [];
+    for (const [k, p] of Object.entries(s.p || {})) if (!p.sim) { steps.add(k); dates.push(p.t); }
+    let fin = s.r && !s.r.sim ? s.r.t : null;
+    if (acct) {
+      acct.visits.filter(v => v.course_id === id).forEach(v => { steps.add(v.step_id); dates.push(Date.parse(v.stamped_at)); });
+      const f = acct.finishes.find(x => x.course_id === id); if (f) fin = fin || Date.parse(f.finished_at);
+    }
+    return {id, c, n: steps.size, total: c.steps.length, fin, last: dates.length ? Math.max(...dates) : null};
+  });
+}
+
+function render(){
+  document.documentElement.lang = L;
+  document.getElementById('lang').textContent = L === 'ko' ? 'English' : '한국어';
+  const R = regions(), visited = R.filter(r => r.n), finished = R.filter(r => r.fin);
+  let acc;
+  if (!RA.enabled()) acc = `<div class="card"><h2>${T('Sign-up is coming soon','회원 가입은 곧 열려요')}</h2><p class="mute">${T('For now your visits are saved on this phone only. When sign-up opens, you can keep them in your account and see them on any device.','지금은 방문 기록이 이 휴대폰에만 저장돼요. 가입이 열리면 계정에 보관해서 어느 기기에서든 볼 수 있어요.')}</p></div>`;
+  else if (user) acc = `<div class="card"><p class="mute">${T('Signed in as','로그인:')} ${esc(user.email)}</p><p class="mute">${T('Visits from this phone are saved to your account.','이 휴대폰의 방문 기록이 계정에 저장돼요.')}</p>
+    <button class="btn ghost" type="button" data-a="out">${T('Sign out','로그아웃')}</button>
+    <p style="margin-top:10px"><button class="btn ghost" type="button" data-a="del" style="color:#c0392b">${T('Delete my account and records','계정과 기록 삭제')}</button></p></div>`;
+  else acc = `<div class="card"><h2>${T('Keep your visits in an account','방문 기록을 계정에 보관하세요')}</h2>
+    <p class="mute">${T('Enter your email and we’ll send a sign-in link. No password. We store only your email, your quest records and the country you chose.','이메일을 넣으면 로그인 링크를 보내 드려요. 비밀번호는 없어요. 이메일, 퀘스트 기록, 고른 거주 국가만 저장해요.')}</p>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email">
+    <label class="mute" style="display:flex;gap:8px;margin-top:8px"><input id="agree" type="checkbox" style="width:auto"> <span>${T('I agree that Routemark stores my email, quest records and chosen country to show my visits. I can delete them anytime.','방문 기록을 보여 주기 위해 루트마크가 내 이메일, 퀘스트 기록, 거주 국가를 저장하는 데 동의해요. 언제든 삭제할 수 있어요.')} <a href="/privacy/">${T('Privacy','개인정보 안내')}</a></span></label>
+    <button class="btn" type="button" data-a="in">${T('Email me a sign-in link','로그인 링크 받기')}</button></div>`;
+  document.getElementById('app').innerHTML = `<p><a href="./">← ${T('All routes','전체 코스')}</a></p>
+    <h1>${T('My Korea','나의 한국 여행')}</h1>
+    ${msg ? `<p class="card">${esc(msg)}</p>` : ''}
+    <div class="card"><div style="display:flex;gap:24px"><div><div class="big">${visited.length}</div><p class="mute">${T('regions visited','방문한 지역')}</p></div><div><div class="big">${finished.length}</div><p class="mute">${T('quests finished','완주한 퀘스트')}</p></div></div></div>
+    <div class="card"><h2>${T('By region','지역별')}</h2>
+      ${R.map(r => `<div class="reg"><div><b>${esc(P(r.c.region))}</b><p class="mute">${esc(P(r.c.title))}${r.last ? ' · ' + day(r.fin || r.last) : ''}</p></div>
+        ${r.fin ? `<span class="st ok">✓ ${T('Finished','완주')}</span>` : r.n ? `<span class="st go">${r.n}/${r.total}</span>` : `<a class="st no" href="./#c/${r.id}">${T('Not yet','아직')}</a>`}</div>`).join('')}
+      <p class="mute">${T('Only real stamps count here. Demo stamps are left out.','실제 도장만 집계해요. 데모 도장은 빠져요.')}</p></div>
+    ${acc}`;
+}
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  try {
+    if (b.dataset.a === 'in') {
+      const em = document.getElementById('email').value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(em)) { msg = T('Please enter a valid email.','이메일 주소를 확인해 주세요.'); return render(); }
+      if (!document.getElementById('agree').checked) { msg = T('Please tick the consent box first.','동의 칸을 먼저 체크해 주세요.'); return render(); }
+      b.disabled = true; await RA.signIn(em, location.origin + location.pathname);
+      msg = T('Check your email for the sign-in link.','메일함에서 로그인 링크를 눌러 주세요.');
+    }
+    if (b.dataset.a === 'out') { await RA.signOut(); user = null; acct = null; msg = ''; }
+    if (b.dataset.a === 'del') {
+      if (!confirm(T('Delete your account and all saved visits? This can’t be undone.','계정과 저장된 방문 기록을 모두 지울까요? 되돌릴 수 없어요.'))) return;
+      await RA.deleteMe(); user = null; acct = null; msg = T('Your account was deleted.','계정을 삭제했어요.');
+    }
+  } catch (err) { msg = T('Something went wrong. Please try again.','문제가 생겼어요. 다시 시도해 주세요.'); }
+  render();
+});
+
+async function refresh(){
+  try { user = await RA.user(); if (user) { await RA.sync(C, local); acct = await RA.mine(); } }
+  catch (e) { msg = T('Could not reach your account right now. Showing this phone’s visits.','지금은 계정에 연결할 수 없어 이 휴대폰 기록만 보여 드려요.'); }
+  render();
+}
+document.getElementById('lang').onclick = () => { L = L === 'ko' ? 'en' : 'ko'; localStorage.setItem('rq_lang', L); render(); };
+render(); refresh(); RA.onChange(refresh);
+})();
+</script>
+</body>
+</html>
