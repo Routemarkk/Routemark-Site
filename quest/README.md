@@ -7,7 +7,7 @@
 ## Flow
 1. Visitor picks a route and checks in at each stop: GPS within 300 m, or a live camera photo.
 2. At the tourist information center the visitor scans the desk QR (or types the code).
-3. The phone shows a pass with a live clock. Staff check the passport by eye, tick the box, enter the staff PIN, and the app shows a verification number.
+3. The phone shows a pass with a live clock. The visitor picks their country of residence (statistics only); staff confirm the visitor in person (no passport or ID), tick the box, enter the staff PIN, and the app shows a verification number.
 
 Demo mode (footer checkbox) lets people try the whole flow away from the site; those stamps are labeled "demo".
 
