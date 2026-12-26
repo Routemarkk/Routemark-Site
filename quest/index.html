@@ -78,6 +78,7 @@ const P = a => a[L === 'ko' ? 1 : 0];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app = $('#app');
+const COUNTRIES = [['KR','South Korea','대한민국'],['US','United States','미국'],['CN','China','중국'],['JP','Japan','일본'],['TW','Taiwan','대만'],['HK','Hong Kong','홍콩'],['VN','Vietnam','베트남'],['TH','Thailand','태국'],['PH','Philippines','필리핀'],['SG','Singapore','싱가포르'],['MY','Malaysia','말레이시아'],['ID','Indonesia','인도네시아'],['CA','Canada','캐나다'],['AU','Australia','호주'],['GB','United Kingdom','영국'],['DE','Germany','독일'],['FR','France','프랑스'],['XX','Other','기타']];
 
 /* Storage: this device only for now. Swap these two functions for server calls later. */
 const Store = {
@@ -104,7 +105,7 @@ function home(){
     <div class="card"><h2>${T('How it works','이렇게 해요')}</h2><ul class="how3">
       <li><b>1</b><span>${T('Pick a route and visit each stop. Check in with your location or a live photo.','코스를 골라 장소마다 방문해요. 위치 확인이나 현장 사진으로 도장을 받아요.')}</span></li>
       <li><b>2</b><span>${T('At the tourist information center, scan the QR on the desk screen.','관광안내소에서 안내 화면의 QR을 찍어요.')}</span></li>
-      <li><b>3</b><span>${T('Staff check your passport once, and the local government gives you its numbered city card.','직원이 여권을 한 번 확인하면, 지자체가 번호가 새겨진 도시 카드를 드려요.')}</span></li>
+      <li><b>3</b><span>${T('Show your finished pass to staff in person, and the local government gives you its numbered city card. Visitors from Korea and abroad are all welcome.','완주 화면을 직원에게 직접 보여 주면, 지자체가 번호가 새겨진 도시 카드를 드려요. 한국인도 외국인도 누구나 참여할 수 있어요.')}</span></li>
     </ul><p><a href="card.html">🎴 ${T('The Modern Mapae: what the city card is for','현대판 마패: 도시 카드로 무엇을 하나요')} →</a></p></div>
     ${Object.entries(C).map(([id, c]) => { const s = Store.load(id), n = c.steps.filter(x => s.p[x.id]).length; return `
       <div class="card"><span class="tag">${T('Sample route','예시 코스')}</span>
@@ -147,7 +148,7 @@ function course(id){
     <span class="tag">${T('Sample route','예시 코스')}</span><h1>${esc(P(c.title))}</h1><p class="mute">${esc(P(c.region))}</p>
     <div class="bar"><i style="width:${done / c.steps.length * 100}%"></i></div><p class="mute">${done}/${c.steps.length} ${T('stamps','도장')}</p>
     ${fin}<ol class="steps">${c.steps.map(step).join('')}</ol>
-    <div class="card"><h3>🎴 ${T('The city card','도시 카드')}</h3><p class="mute">${T('One series of city cards in hanji, lacquer and mother-of-pearl, with a design for each city. Each card is individually numbered. Not sold: one per passport per city, earned by finishing the quest.','한지·옻칠·자개로 만드는 도시 카드 시리즈예요. 도시마다 디자인이 다르고, 장마다 번호를 새겨요. 판매하지 않고, 퀘스트를 완주한 사람에게 여권 1개당 도시별 1장만 드려요.')} <a href="card.html">${T('The Modern Mapae →','현대판 마패 →')}</a></p></div>
+    <div class="card"><h3>🎴 ${T('The city card','도시 카드')}</h3><p class="mute">${T('One series of city cards in hanji, lacquer and mother-of-pearl, with a design for each city. Each card is individually numbered. Not sold: one per person per city, earned by finishing the quest.','한지·옻칠·자개로 만드는 도시 카드 시리즈예요. 도시마다 디자인이 다르고, 장마다 번호를 새겨요. 판매하지 않고, 퀘스트를 완주한 사람에게 1인당 도시별 1장만 드려요.')} <a href="card.html">${T('The Modern Mapae →','현대판 마패 →')}</a></p></div>
     ${Object.keys(s.p).length ? `<p><button class="btn small ghost" type="button" data-act="reset">${T('Reset this route on this phone','이 휴대폰에서 코스 초기화')}</button></p>` : ''}`;
   app.dataset.id = id;
   clearInterval(course.tick);
@@ -159,9 +160,12 @@ function passCard(id, c, s){
   return `<div class="card pass"><p class="mute">${T('Show this screen to staff','이 화면을 직원에게 보여 주세요')}</p><h2>${esc(P(c.title))}</h2>
     <p class="clock" id="clock"></p><p class="mute">${T('Live clock: a screenshot won’t tick.','실시간 시계예요. 캡처한 화면은 움직이지 않아요.')}</p>
     <p>✓ ${c.steps.length}/${c.steps.length} ${T('stamps','도장')} · ✓ ${T('desk code','안내소 코드')} ${when(s.desk)}${sim ? ' · 🧪 ' + T('demo','데모') : ''}</p></div>
+    <div class="card"><h3>${T('Where do you live?','어디에 사세요?')}</h3><p class="mute">${T('Only the country is counted, for visitor statistics. No name or ID number.','방문객 통계에 나라만 집계해요. 이름이나 신분증 번호는 받지 않아요.')}</p>
+    <select id="home" style="font:inherit;font-size:17px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%">
+      <option value="">${T('Choose a country','나라를 고르세요')}</option>${COUNTRIES.map(k => `<option value="${k[0]}"${s.home === k[0] ? ' selected' : ''}>${T(k[1], k[2])}</option>`).join('')}</select></div>
     <div class="card"><h3>${T('For staff','직원용')}</h3>
-    <p class="mute">${T('1) Check the passport by eye. Do not record the number. 2) One card per person per city. 3) Enter your staff PIN.','1) 여권을 눈으로 확인해요 (번호는 적지 않아요). 2) 1인당 도시별 1장만 드려요. 3) 직원 PIN을 넣어요.')}</p>
-    <label class="sw"><input type="checkbox" id="pp"> ${T('Passport checked','여권 확인함')}</label>
+    <p class="mute">${T('1) Check that the visitor is here in person and the clock on the pass is ticking. No ID is needed. 2) One card per person per city: this phone can receive it only once. 3) Enter your staff PIN.','1) 방문객이 직접 왔는지, 완주 화면의 시계가 움직이는지 확인해요. 신분증은 필요 없어요. 2) 1인당 도시별 1장이고, 이 휴대폰으로는 한 번만 받을 수 있어요. 3) 직원 PIN을 넣어요.')}</p>
+    <label class="sw"><input type="checkbox" id="pp"> ${T('Checked in person','직접 확인함')}</label>
     <div class="row" style="margin-top:8px"><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="${T('Staff PIN','직원 PIN')}${demo() ? ' (demo ' + RQ.STAFF_PIN + ')' : ''}"><button class="btn small" type="button" data-act="redeem">${T('Give card','카드 지급')}</button></div></div>`;
 }
 
@@ -170,6 +174,7 @@ function stamp(id, sid, extra){
   toast(T('Stamped!','도장 쾅!')); if (navigator.vibrate) navigator.vibrate(60); course(id);
 }
 let photoFor = null;
+app.addEventListener('change', e => { if (e.target.id === 'home') { const id = app.dataset.id, st = Store.load(id); st.home = e.target.value; Store.save(id, st); } });
 app.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const id = app.dataset.id, c = C[id], act = b.dataset.act, x = c && c.steps.find(v => v.id === b.dataset.s);
@@ -194,11 +199,12 @@ app.addEventListener('click', async e => {
     return;
   }
   if (act === 'redeem') {
-    if (!$('#pp').checked) return toast(T('Staff: tick “Passport checked” first','직원: 먼저 "여권 확인함"을 체크해 주세요'));
+    if (!$('#home').value) return toast(T('Visitor: choose where you live first','방문객: 먼저 사는 나라를 골라 주세요'));
+    if (!$('#pp').checked) return toast(T('Staff: tick “Checked in person” first','직원: 먼저 "직접 확인함"을 체크해 주세요'));
     if ($('#pin').value !== RQ.STAFF_PIN) return toast(T('Wrong staff PIN','직원 PIN이 틀려요'));
     const s = Store.load(id), sim = Object.values(s.p).some(p => p.sim);
     const serial = id.slice(0, 2).toUpperCase() + '-' + new Date().getFullYear() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
-    s.r = {t: Date.now(), serial, sim}; Store.save(id, s); toast(T('Card given','카드 지급 완료')); course(id); scrollTo(0, 0); return;
+    s.r = {t: Date.now(), serial, sim, home: $('#home').value}; Store.save(id, s); toast(T('Card given','카드 지급 완료')); course(id); scrollTo(0, 0); return;
   }
   if (act === 'reset') { if (confirm(T('Clear all stamps for this route on this phone?','이 휴대폰에서 이 코스의 도장을 모두 지울까요?'))) { localStorage.removeItem('rq_' + id); course(id); } }
 });
@@ -235,7 +241,7 @@ async function route(){
 
 function foot(){
   $('#foot').innerHTML = `<label class="sw"><input type="checkbox" id="demo" ${demo() ? 'checked' : ''}> ${T('Demo mode: try it away from the site (stamps are marked “demo”)','데모 모드: 현장 밖에서 체험하기 (도장에 "데모" 표시)')}</label>
-    <p>${T('Stamps and photos stay on this phone only. We never ask for your passport number.','도장과 사진은 이 휴대폰에만 저장돼요. 여권 번호는 받지 않아요.')} · <a href="/privacy/">${T('Privacy','개인정보')}</a> · <a href="/">routemark.kr</a></p>
+    <p>${T('Stamps and photos stay on this phone only. We never ask for your name or ID number.','도장과 사진은 이 휴대폰에만 저장돼요. 이름이나 신분증 번호는 받지 않아요.')} · <a href="/privacy/">${T('Privacy','개인정보')}</a> · <a href="/">routemark.kr</a></p>
     <p>© CHAE UM LLC</p>`;
   $('#demo').onchange = e => { localStorage.setItem('rq_demo', e.target.checked ? '1' : '0'); route(); };
 }
