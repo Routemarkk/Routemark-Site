@@ -39,8 +39,8 @@ window.RA = (function () {
     const visits = [], done = [];
     for (const id of Object.keys(courses)) {
       const s = readLocal(id);
-      for (const [step, p] of Object.entries(s.p || {})) if (!p.sim) visits.push({ user_id: u.id, course_id: id, step_id: step, stamped_at: new Date(p.t).toISOString() });
-      if (s.r && !s.r.sim) done.push({ user_id: u.id, course_id: id, serial: s.r.serial, home_country: s.r.home || null, finished_at: new Date(s.r.t).toISOString() });
+      for (const [step, p] of Object.entries(s.p || {})) if (!p.sim) visits.push({ user_id: u.id, area: courses[id].area, course_id: id, step_id: step, stamped_at: new Date(p.t).toISOString() });
+      if (s.r && !s.r.sim) done.push({ user_id: u.id, area: courses[id].area, course_id: id, serial: s.r.serial, home_country: s.r.home || null, finished_at: new Date(s.r.t).toISOString() });
     }
     if (visits.length) { const { error } = await c.from('quest_visits').upsert(visits, { onConflict: 'user_id,course_id,step_id', ignoreDuplicates: true }); if (error) throw error; }
     if (done.length) { const { error } = await c.from('quest_finishes').upsert(done, { onConflict: 'user_id,course_id', ignoreDuplicates: true }); if (error) throw error; }

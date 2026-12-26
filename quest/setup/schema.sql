@@ -3,6 +3,7 @@
 
 create table if not exists public.quest_visits (
   user_id    uuid not null references auth.users(id) on delete cascade,
+  area       text not null,  -- site region slug, e.g. 'south-jeolla'
   course_id  text not null,
   step_id    text not null,
   stamped_at timestamptz not null,
@@ -12,6 +13,7 @@ create table if not exists public.quest_visits (
 
 create table if not exists public.quest_finishes (
   user_id      uuid not null references auth.users(id) on delete cascade,
+  area         text not null,
   course_id    text not null,
   serial       text not null,
   home_country text,          -- chosen by the visitor, e.g. 'KR', 'US'; for statistics only
@@ -35,3 +37,11 @@ language sql security definer set search_path = public as $$
 $$;
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- Planned later (not created yet), so nothing above has to change:
+--   regional_malls(id, area, name, url, commission_rate, active)       -- each local-government shop that joins
+--   outbound_clicks(id uuid, user_id null, area, mall_id, target_url, clicked_at)
+--        the id is passed to the mall as a tracking parameter; works for signed-out visitors too
+--   mall_orders(id, mall_id, click_id, order_ref, amount_krw, commission_krw, status, reported_at)
+--        filled from the mall's report or webhook, matched by click_id
+-- Everything joins on auth.users.id (people) and area (the same region slugs as routemark.kr/<area>/).
