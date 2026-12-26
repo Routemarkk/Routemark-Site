@@ -1,9 +1,9 @@
-/* Routemark accounts (optional). Off until SUPABASE_URL and SUPABASE_ANON_KEY are filled in.
+/* Routemark accounts (optional). On when SUPABASE_URL and SUPABASE_ANON_KEY are filled in.
    The publishable key is meant to be public; Row Level Security (quest/setup/schema.sql) keeps each
    person's rows private. Uses Supabase email magic links: no passwords are stored. */
 window.RA = (function () {
-  const SUPABASE_URL = '';      // e.g. https://xxxx.supabase.co  (from Supabase > Project Settings > API)
-  const SUPABASE_ANON_KEY = ''; // the "Publishable key" (sb_publishable_...) or legacy "anon public" key
+  const SUPABASE_URL = 'https://lhhcizwyskfyzlzwcgqy.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_br4MxNHet4_80MUa3sww4A_cXEnmVKQ'; // publishable key (public by design)
   const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js';
 
   let client = null, loading = null;

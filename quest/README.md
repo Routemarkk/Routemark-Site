@@ -25,7 +25,7 @@ Demo mode (footer checkbox) lets people try the whole flow away from the site; t
 - Store apps (App Store / Google Play) can wrap this later; they need the owner's developer accounts.
 
 ## Accounts (prepared, off)
-- `account.js` + `me.html` ("My Korea": regions visited). Off until `SUPABASE_URL` and the publishable key are set in `account.js`.
+- `account.js` + `me.html` ("My Korea": regions visited). On: Supabase project URL and publishable key are set in `account.js` (Auth redirect: https://routemark.kr/quest/me.html).
 - `setup/schema.sql`: tables + Row Level Security (each person sees only their own rows) + `delete_my_account()`.
 - Finishes are written by the visitor's own browser, so they are self-reported until the desk step moves to the server.
 - Before turning it on, update `/privacy/` (accounts are currently described as not offered).
