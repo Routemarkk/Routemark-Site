@@ -119,7 +119,7 @@ ${g?`<section><h2>Official info</h2><dl class="facts"><div><dt>Government</dt><d
 <section class="partner"><h2>Represent ${esc(n)}?</h2><p>Feature ${esc(n)}’s flagship projects, local products, companies and investment opportunities in clear English, with Shorts on Routemark’s channels. ${esc(r.ko)}의 역점사업·특산품·기업을 영어로 소개합니다.</p><a class="btn" href="mailto:info@chaeumllc.com?subject=${enc('Routemark partnership: '+n)}">Partner with Routemark</a>${form?` <a class="btn" style="background:var(--card);color:var(--red)" href="${esc(form)}" rel="noopener" target="_blank">English Shorts pack · $490 ↗</a>`:''}</section>
 <section><h2>More of Korea</h2><nav class="others">${others}</nav></section>
 </main>
-<footer><div class="w">© 2026 CHAE UM LLC · Routemark Korea · <a href="mailto:info@chaeumllc.com">info@chaeumllc.com</a><br>Some booking links are affiliate links: we may earn a commission at no extra cost to you. Bookings are made on the partner’s site. Info checked December 2026; confirm details before you travel.</div></footer>
+<footer><div class="w">© 2026 Routemark Korea · <a href="mailto:info@chaeumllc.com">info@chaeumllc.com</a><br>Some booking links are affiliate links: we may earn a commission at no extra cost to you. Bookings are made on the partner’s site. Info checked December 2026; confirm details before you travel.</div></footer>
 ${money}
 </body>
 </html>

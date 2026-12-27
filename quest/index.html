@@ -242,7 +242,7 @@ async function route(){
 function foot(){
   $('#foot').innerHTML = `<label class="sw"><input type="checkbox" id="demo" ${demo() ? 'checked' : ''}> ${T('Demo mode: try it away from the site (stamps are marked “demo”)','데모 모드: 현장 밖에서 체험하기 (도장에 "데모" 표시)')}</label>
     <p>${T('Stamps and photos stay on this phone only. We never ask for your name or ID number.','도장과 사진은 이 휴대폰에만 저장돼요. 이름이나 신분증 번호는 받지 않아요.')} · <a href="me.html">${T('My Korea','나의 한국 여행')}</a> · <a href="/privacy/">${T('Privacy','개인정보')}</a> · <a href="/">routemark.kr</a></p>
-    <p>© CHAE UM LLC</p>`;
+    <p>© Routemark</p>`;
   $('#demo').onchange = e => { localStorage.setItem('rq_demo', e.target.checked ? '1' : '0'); route(); };
 }
 function setLang(){ document.documentElement.lang = L; $('#lang').textContent = L === 'ko' ? 'English' : '한국어'; foot(); }

@@ -21,7 +21,7 @@ Demo mode (footer checkbox) lets people try the whole flow away from the site; t
 - Stamps live on the visitor's phone only, so there are no visitor counts for the local government yet.
 - The desk code seed and staff PIN are in the browser code, so a determined person could copy them.
 - Both are fixed by a small server (for example Supabase): store stamps and redemptions, issue desk codes
-  and check staff PINs server-side, and give each local government a dashboard. That needs an account owned by CHAE UM LLC.
+  and check staff PINs server-side, and give each local government a dashboard. That needs an account owned by the operator.
 - Store apps (App Store / Google Play) can wrap this later; they need the owner's developer accounts.
 
 ## Accounts (prepared, off)
