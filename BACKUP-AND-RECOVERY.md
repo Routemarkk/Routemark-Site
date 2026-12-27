@@ -19,7 +19,7 @@ The site (routemark.kr) is static files in this repository, served by GitHub Pag
 
 ## Account safety (owner)
 
-- Two-factor authentication on GitHub, Gabia, Google (GA4/GTM), Stripe and the info@chaeumllc.com mailbox. Store recovery codes offline.
+- Two-factor authentication on GitHub, Gabia, Google (GA4/GTM), Stripe and the info@routemark.kr mailbox. Store recovery codes offline.
 - Gabia: domain auto-renew + registrar lock on.
 - GitHub: Settings → Pages → custom domain verified (prevents domain takeover).
 - Never put passwords, API keys or Stripe secret keys in this repository. Only public IDs (GA4 `G-…`, GTM `GTM-…`, affiliate IDs, Stripe payment links) belong here.
