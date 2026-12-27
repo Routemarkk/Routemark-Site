@@ -1294,7 +1294,7 @@ sOut.addEventListener('click',e=>{const b=e.target.closest('[data-hit]');if(b)pi
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))sOut.hidden=true;});
 
 /* ---- My trip ---- */
-let TRIP={from:'San Francisco (SFO)',area:'',hotel:'',stops:[]};
+let TRIP={from:'',area:'',hotel:'',stops:[]};
 try{const s=JSON.parse(localStorage.getItem('rm-trip')||'null');if(s&&Array.isArray(s.stops))TRIP=Object.assign(TRIP,s);}catch(e){}
 const saveTrip=()=>{try{localStorage.setItem('rm-trip',JSON.stringify(TRIP));}catch(e){}updTripBtn();};
 const won=n=>'₩'+(Math.round(n/100)*100).toLocaleString('en-US');
@@ -1375,8 +1375,8 @@ function renderTrip(){
   legs=stops.map((s,i)=>{const p=geoOf(s),rr=ridOf(s);const lg=prevN?legHTML(prevN,s.q,prevP,p,prevR,rr):'';prevN=s.q;prevP=p;prevR=rr;
    return `${lg}<div class="stop"><span class="n">${i+1}</span><div><b>${esc(LANG==='ko'?s.ko:s.name)}</b><small>${esc(s.sub||'')}</small></div><span class="act"><button data-up="${i}" aria-label="Move up">↑</button><button data-down="${i}" aria-label="Move down">↓</button><button data-rm="${i}" aria-label="Remove">✕</button></span></div>`;}).join('');}
  box.innerHTML=`<h2>${L2('My trip','내 여행 동선')}</h2>
- <section><h3>1. ${L2('Getting to Korea','한국 가기')}</h3><label>${L2('Flying from','출발지')}<input id="tfrom" value="${esc(TRIP.from)}"></label>
- <p class="lk"><a href="https://www.google.com/travel/flights?q=${encodeURIComponent('Flights from '+TRIP.from+' to ICN')}">${L2('Find flights to Incheon (ICN)','인천(ICN)행 항공권 찾기')}</a></p></section>
+ <section><h3>1. ${L2('Getting to Korea','한국 가기')}</h3><label>${L2('Flying from','출발지')}<input id="tfrom" value="${esc(TRIP.from)}" placeholder="${L2('City or airport','도시나 공항')}"></label>
+ <p class="lk"><a href="https://www.google.com/travel/flights?q=${encodeURIComponent('Flights '+(TRIP.from.trim()?'from '+TRIP.from.trim()+' ':'')+'to ICN')}">${L2('Find flights to Incheon (ICN)','인천(ICN)행 항공권 찾기')}</a></p></section>
  <section><h3>2. ${L2('Airport → your hotel','공항 → 숙소')}</h3>
  <div class="row"><label>${L2('Hotel area','숙소 지역')}<select id="tarea"><option value="">${L2('Choose…','선택…')}</option><optgroup label="${L2('Seoul','서울')}">${AREAS.map(x=>`<option value="${x[0]}"${x[0]===TRIP.area?' selected':''}>${esc(L2(x[1],x[2]))}</option>`).join('')}</optgroup>${order.filter(id=>id!=='seoul').map(id=>`<optgroup label="${esc(rg(id,0))}">${TOWNS.filter(x=>x[6]===id&&!['Hallasan','Dokdo'].includes(x[1])).map(x=>`<option value="${x[0]}"${x[0]===TRIP.area?' selected':''}>${x[0][0]==='h'?'🛏 ':''}${esc(L2(x[1],x[2]))}</option>`).join('')}</optgroup>`).join('')}</select></label>
  <label>${L2('Hotel name or address','숙소 이름이나 주소')}<input id="thotel" value="${esc(TRIP.hotel)}" placeholder="${L2('e.g. Lotte Hotel Seoul','예: 롯데호텔 서울')}"></label></div>
@@ -1421,8 +1421,8 @@ const KO_=()=>LANG==='ko';
 const USL={seoul:["Korea's New York — with 600-year-old palaces","궁궐이 있는 한국의 뉴욕"],
 busan:["Korea's San Diego: beaches, a navy port and great seafood","해변·군항·해산물, 한국의 샌디에이고"],
 jeju:["Korea's Hawaii: a volcanic island about an hour's flight from Seoul","서울에서 비행기로 1시간, 한국의 하와이"],
-incheon:["Where you land: think of the SFO area, with islands and a historic Chinatown next door","공항 도시, 섬과 차이나타운이 가까운 곳"],
-gyeonggi:["Seoul's Bay Area: everything within 90 minutes of the city","서울을 둘러싼 한국판 베이 에어리어"],
+incheon:["Where you land: an airport city with islands and a historic Chinatown next door","공항 도시, 섬과 차이나타운이 가까운 곳"],
+gyeonggi:["Seoul's backyard: everything within 90 minutes of the city","서울을 둘러싼 근교, 어디든 90분 안팎"],
 gangwon:["Korea's Colorado, with an ocean: ski slopes, peaks and East Sea beaches","바다까지 있는 한국의 콜로라도"],
 "north-gyeongsang":["Korea's Williamsburg, if Williamsburg were 1,000 years older","천 년 더 오래된 한국의 윌리엄스버그"],
 "south-gyeongsang":["Korea's Maine coast: fishing harbors, islands and oysters","항구·섬·굴, 한국의 메인 해안"],
@@ -1436,12 +1436,12 @@ sejong:["Korea's Washington, D.C.: a city built for the government","정부를 �
 "north-chungcheong":["Korea's Lake Tahoe country: lakes, cliffs and no coastline","호수와 절벽, 한국의 레이크 타호"],
 "south-chungcheong":["Korea's Virginia: ancient capitals inland, beaches on the coast","옛 수도와 해변, 한국의 버지니아"],
 "ulleung-dokdo":["Korea's Channel Islands: a ferry ride to wild volcanic cliffs","배 타고 가는 화산섬, 한국의 채널 제도"]};
-const USDIST=[["SF → San Jose",48],["SF → Sacramento",88],["LA → San Diego",120],["SF → Fresno",185],["LA → Las Vegas",270],["SF → LA",380],["NYC → Pittsburgh",370]];
+const USDIST=[["DC → Baltimore",40],["Austin → San Antonio",80],["LA → San Diego",120],["Chicago → Indianapolis",185],["LA → Las Vegas",270],["NYC → Pittsburgh",370]];
 const SEOUL_=[37.566,126.978];
 function usLine(id){if(!USL[id])return '';const k=KO_();let d='';
  if(id!=='seoul'){const p=SPOTS[id][0];const mi=Math.round(hav(SEOUL_,[p[3],p[4]])*0.621*1.2/10)*10;
   if(id==='jeju'||id==='ulleung-dokdo')d=k?` · 서울에서 약 ${Math.round(mi*1.609/10)*10}km`:` · about ${mi} mi from Seoul`;
-  else{const c=USDIST.slice(0,6).reduce((a,b)=>Math.abs(b[1]-mi)<Math.abs(a[1]-mi)?b:a);d=k?` · 서울에서 약 ${Math.round(mi*1.609/10)*10}km`:` · about ${mi} mi from Seoul, like ${c[0]}`;}}
+  else{const c=USDIST.reduce((a,b)=>Math.abs(b[1]-mi)<Math.abs(a[1]-mi)?b:a);d=k?` · 서울에서 약 ${Math.round(mi*1.609/10)*10}km`:` · about ${mi} mi from Seoul, like ${c[0]}`;}}
  return `<p class="us"><span class="usb">US</span> ${esc(k?USL[id][1]:USL[id][0])}${esc(d)}</p>`;}
 const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
 function sayKo(txt){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ko-KR';u.rate=.8;speechSynthesis.speak(u);}catch(e){}}
@@ -1493,7 +1493,7 @@ function mkModal(id,label,wide){let d=document.getElementById(id);if(d)return d;
  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x'))d.hidden=true;});return d;}
 function openM(d){d.hidden=false;d.querySelector('.x').focus();}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')['story','pass','k101','quest','qdesk','ktx','aiplan'].forEach(i=>{const d=document.getElementById(i);if(d)d.hidden=true;});});
-const SHORTS=window.RM_SHORTS={ // region id -> YouTube Short (verified by 도디, Dec 2026)
+const SHORTS=window.RM_SHORTS={ // region id -> YouTube Short (checked Dec 2026)
  "busan":"https://www.youtube.com/shorts/AS68JlhnCGU",
  "south-gyeongsang":"https://www.youtube.com/shorts/UAGgddYpUDo",
  "daejeon":"https://www.youtube.com/shorts/ZmUZKhMxS4U",
@@ -2029,7 +2029,7 @@ window.RM_MONEY={
            'flights|<Google Flights query>' (e.g. 'flights|Flights to Jeju')  -> generated Aviasales/Kiwi link
            'kkday|<region id>' (e.g. 'kkday|busan')                           -> generated KKday link (adds a KKday button)
     A link is used only if it contains marker=825167 or is a tp.media/tp.st link; empty = plain link. */
- tp:{ /* generated by 도디 in the TP dashboard, marker verified 2026-12-19 */
+ tp:{ /* from the TP dashboard, marker verified 2026-12-19 */
   'host|klook.com':'https://tp.media/r?campaign_id=137&marker=825167&p=4110&sub_id=rm-klook-korea&trs=622835&u=https%3A%2F%2Fwww.klook.com%2Fen-US%2Fcountry%2F25-south-korea-things-to-do%2F',
   'tiqets|seoul':'https://tp.media/r?campaign_id=89&marker=825167&p=2074&sub_id=rm-seoul-tiqets&trs=622835&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fseoul-attractions-c73067%2F',
   'tiqets|busan':'https://tp.media/r?campaign_id=89&marker=825167&p=2074&sub_id=rm-busan-tiqets&trs=622835&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbusan-attractions-c73075%2F',
@@ -2049,7 +2049,7 @@ window.RM_MONEY={
   'tiqets|daegu':'https://tp.media/r?campaign_id=89&marker=825167&p=2074&sub_id=rm-daegu-tiqets&trs=622835&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbusan-attractions-c73075%2F',
   'tiqets|ulsan':'https://tp.media/r?campaign_id=89&marker=825167&p=2074&sub_id=rm-ulsan-tiqets&trs=622835&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbusan-attractions-c73075%2F',
   'tiqets|ulleung-dokdo':'https://tp.media/r?campaign_id=89&marker=825167&p=2074&sub_id=rm-ulleungdo-dokdo-tiqets&trs=622835&u=https%3A%2F%2Fwww.tiqets.com%2Fen%2Fbusan-attractions-c73075%2F',
-  'kkday|*':'https://kkday.tpx.lt/Ww5XG1vQ', /* KKday Korea main, verified by 도디 12/19 23:28Z */
+  'kkday|*':'https://kkday.tpx.lt/Ww5XG1vQ', /* KKday Korea main, verified 2026-12-19 */
   'flights|*to ICN':'https://tp.media/r?campaign_id=100&marker=825167&p=4114&sub_id=rm-aviasales-icn&trs=622835&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FICN',
   'https://www.klook.com/search/result/?query=Korea%20eSIM':'https://tp.media/r?campaign_id=224&marker=825167&p=5998&sub_id=rm-yesim-korea&trs=622835&u=https%3A%2F%2Fyesim.tech%2Fcountry%2Fsouth-korea%2F',
   'https://www.klook.com/search/result/?query=Incheon%20airport%20transfer':'https://tp.media/r?campaign_id=1&marker=825167&p=647&sub_id=rm-kiwitaxi-icn&trs=622835&u=https%3A%2F%2Fkiwitaxi.com%2Fen%2Fsouth-korea%2Fincheon-airport'
