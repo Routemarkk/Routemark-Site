@@ -4,7 +4,7 @@
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'),SITE='https://routemark.kr';
 const src=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-const hook='\nwindow.__D={R,SPOTS,STAY,SD,SK,META,T,PROJ,SIG,GOVD,GOVID,order};\n';
+const hook='\nwindow.__D={R,SPOTS,STAY,SD,SK,META,T,PROJ,SIG,GOVD,GOVID,GOVTOUR,order};\n';
 const at=src.indexOf('\nconst order=');const end=src.indexOf('\n',at+1);
 if(at<0)throw new Error('order not found');
 const patched=src.slice(0,end)+hook+src.slice(end);
@@ -21,7 +21,7 @@ const enc=encodeURIComponent;
  await p.goto('file://'+tmp);await p.waitForFunction(()=>window.__D);
  const D=await p.evaluate(()=>JSON.parse(JSON.stringify(window.__D)));
  await b.close();fs.unlinkSync(tmp);
- const {R,SPOTS,STAY,SD,SK,META,T,PROJ,SIG,GOVD,GOVID,order}=D;
+ const {R,SPOTS,STAY,SD,SK,META,T,PROJ,SIG,GOVD,GOVID,GOVTOUR,order}=D;
  const name=id=>id==='north-jeolla'?'Jeonbuk':R[id].en;
  const KL=q=>'https://www.klook.com/search/result/?query='+enc(q);
  const BK=q=>'https://www.booking.com/searchresults.html?ss='+enc(q);
@@ -115,7 +115,7 @@ ${towns?`<section><h2>Towns to know in ${esc(n)}</h2><ul class="l">${towns}</ul>
 <a href="${KL('Incheon airport transfer')}" rel="noopener sponsored" target="_blank"><b>🚐 Airport pickup</b><small>For late arrivals or lots of luggage.</small><i>See options ↗</i></a>
 </div></section>
 ${proj?`<section><h2>What ${esc(n)} is building</h2><ul class="l">${proj}</ul></section>`:''}
-${g?`<section><h2>Official info</h2><dl class="facts"><div><dt>Government</dt><dd>${esc(g[0])}</dd></div><div><dt>Leader</dt><dd>${esc(g[4])}</dd></div><div><dt>Population</dt><dd>${esc(g[6])}</dd></div><div><dt>Area</dt><dd>${esc(g[7])}</dd></div></dl><p>${esc(g[12]||'')}</p><p>${g[10]?`<a href="${esc(g[10])}" rel="noopener" target="_blank">Official website ↗</a>${/ulleung\.go\.kr/.test(g[10])?' <small>(this site may block visitors outside Korea)</small>':''}`:''} ${g[11]?` · <a href="${esc(g[11])}" rel="noopener" target="_blank">Tourism site ↗</a>`:''}</p><p class="ko" style="font-size:13px">Leaders elected June 2026; population rounded (2025). Checked December 2026.</p></section>`:''}
+${g?`<section><h2>Official info</h2><dl class="facts"><div><dt>Government</dt><dd>${esc(g[0])}</dd></div><div><dt>Leader</dt><dd>${esc(g[4])}</dd></div><div><dt>Population</dt><dd>${esc(g[6])}</dd></div><div><dt>Area</dt><dd>${esc(g[7])}</dd></div></dl><p>${esc(g[12]||'')}</p><p>${g[10]?`<a href="${esc(g[10])}" rel="noopener" target="_blank">Official website ↗</a>${/ulleung\.go\.kr/.test(g[10])?' <small>(this site may block visitors outside Korea)</small>':''}`:''} ${GOVTOUR[id]||g[11]?` · <a href="${esc(GOVTOUR[id]||g[11])}" rel="noopener" target="_blank">Tourism site ↗</a>`:''}</p><p class="ko" style="font-size:13px">Leaders elected June 2026; population rounded (2025). Checked December 2026.</p></section>`:''}
 <section class="partner"><h2>Represent ${esc(n)}?</h2><p>Feature ${esc(n)}’s flagship projects, local products, companies and investment opportunities in clear English, with Shorts on Routemark’s channels. ${esc(r.ko)}의 역점사업·특산품·기업을 영어로 소개합니다.</p><a class="btn" href="mailto:info@routemark.kr?subject=${enc('Routemark partnership: '+n)}">Partner with Routemark</a>${form?` <a class="btn" style="background:var(--card);color:var(--red)" href="${esc(form)}" rel="noopener" target="_blank">English Shorts pack · $490 ↗</a>`:''}</section>
 <section><h2>More of Korea</h2><nav class="others">${others}</nav></section>
 </main>
