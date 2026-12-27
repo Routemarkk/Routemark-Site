@@ -4,7 +4,7 @@
 window.RA = (function () {
   const SUPABASE_URL = 'https://lhhcizwyskfyzlzwcgqy.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_br4MxNHet4_80MUa3sww4A_cXEnmVKQ'; // publishable key (public by design)
-  const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js';
+  const SDK = '/quest/vendor/supabase-js-2.121.0.js'; // self-hosted copy of @supabase/supabase-js (MIT), no third-party CDN
 
   let client = null, loading = null;
   const enabled = () => !!(SUPABASE_URL && SUPABASE_ANON_KEY);

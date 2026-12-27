@@ -52,3 +52,16 @@ grant execute on function public.delete_my_account() to authenticated;
 --   mall_orders(id, mall_id, click_id, order_ref, amount_krw, commission_krw, status, reported_at)
 --        filled from the mall's report or webhook, matched by click_id
 -- Everything joins on auth.users.id (people) and area (the same region slugs as routemark.kr/<area>/).
+
+-- Input limits (applied live 2026-12-27 as migration quest_input_limits): only short, well-formed values are accepted.
+alter table public.quest_visits
+  add constraint quest_visits_area_fmt   check (area ~ '^[a-z0-9-]{1,40}$'),
+  add constraint quest_visits_course_fmt check (course_id ~ '^[a-z0-9_-]{1,40}$'),
+  add constraint quest_visits_step_fmt   check (step_id ~ '^[a-z0-9_-]{1,40}$'),
+  add constraint quest_visits_time_ok    check (stamped_at >= '2026-01-01' and stamped_at <= created_at + interval '1 day');
+alter table public.quest_finishes
+  add constraint quest_finishes_area_fmt    check (area ~ '^[a-z0-9-]{1,40}$'),
+  add constraint quest_finishes_course_fmt  check (course_id ~ '^[a-z0-9_-]{1,40}$'),
+  add constraint quest_finishes_serial_fmt  check (serial ~ '^[A-Z0-9-]{1,40}$'),
+  add constraint quest_finishes_country_fmt check (home_country is null or length(home_country) <= 40),
+  add constraint quest_finishes_time_ok     check (finished_at >= '2026-01-01' and finished_at <= created_at + interval '1 day');
