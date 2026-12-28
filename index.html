@@ -2071,7 +2071,9 @@ window.RM_MONEY={
 (function(){
 const M=window.RM_MONEY,K=()=>document.documentElement.lang==='ko'||(typeof LANG!=='undefined'&&LANG==='ko');
 const esc_=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const live=/(^|\.)routemark\.kr$/.test(location.hostname);
+/* our own checks are not counted: open routemark.kr/?rm_internal=1 once on a device to stop counting it (?rm_internal=0 undoes it); automated browsers (navigator.webdriver) are never counted */
+const internal=(()=>{const bot=navigator.webdriver===true;try{const q=new URLSearchParams(location.search).get('rm_internal');if(q==='1')localStorage.setItem('rm-internal','1');if(q==='0')localStorage.removeItem('rm-internal');return bot||localStorage.getItem('rm-internal')==='1';}catch(e){return bot;}})();
+const live=/(^|\.)routemark\.kr$/.test(location.hostname)&&!internal;
 /* analytics */
 /* privacy: Google Consent Mode v2. Ads signals always off. Analytics on by default, off by default in EU/UK/CH until the visitor accepts.
    Visitor choice is kept in localStorage 'rm-consent' (y/n) and can be changed on /privacy/. */
