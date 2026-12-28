@@ -17,6 +17,9 @@ Demo mode (footer checkbox) lets people try the whole flow away from the site; t
 - `desk.html`: desk screen. `qrcode.min.js` is qrcode-generator 1.4.4 (MIT, Kazuhiko Arase).
 - `sw.js`: offline cache. Bump `VERSION` after changing cached files.
 
+## Local spending step
+Before the card, staff look at same-day receipts from local places (rule per course in `courses.js` `spend`, pilot example 2 receipts / ₩20,000) and stamp or mark them. Nothing from the receipt is saved; only `spend: true` and `stay` (overnight receipt seen) are kept with the result. Reuse at another center or on another phone can't be caught without a server.
+
 ## Limits of the pilot (before a real launch)
 - Stamps live on the visitor's phone only, so there are no visitor counts for the local government yet.
 - The desk code seed and staff PIN are in the browser code, so a determined person could copy them.
