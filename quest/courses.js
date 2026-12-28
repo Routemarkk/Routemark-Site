@@ -13,6 +13,7 @@ window.RQ = (function () {
       gift: ['Numbered Gokseong city card in lacquer and mother-of-pearl (sample design)', '번호가 새겨진 곡성 옻칠·자개 도시 카드 (예시 디자인)'],
       desk: ['Gokseong tourist information center', '곡성 관광안내소'],
       sample: true,
+      spend: { receipts: 2, minKrw: 20000 }, // pilot example; each local government sets its own rule
       steps: [
         { id: 'g1', type: 'gps', name: ['Gokseong Station (KTX)', '곡성역 (KTX)'], lat: 35.2837, lng: 127.3038 },
         { id: 'g2', type: 'photo', name: ['Steam locomotive, Seomjin River Train Village', '섬진강기차마을 증기기관차 앞'], q: '섬진강기차마을' },
