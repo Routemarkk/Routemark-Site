@@ -123,7 +123,7 @@ ${fest?`<section id="festivals"><h2>Festivals in ${esc(n)} (2027)</h2><ul class=
 </div></section>
 ${proj?`<section><h2>What ${esc(n)} is building</h2><ul class="l">${proj}</ul></section>`:''}
 ${g?`<section><h2>Official info</h2><dl class="facts"><div><dt>Government</dt><dd>${esc(g[0])}</dd></div><div><dt>Leader</dt><dd>${esc(g[4])}</dd></div><div><dt>Population</dt><dd>${esc(g[6])}</dd></div><div><dt>Area</dt><dd>${esc(g[7])}</dd></div></dl><p>${esc(g[12]||'')}</p><p>${g[10]?`<a href="${esc(g[10])}" rel="noopener" target="_blank">Official website ↗</a>${/ulleung\.go\.kr/.test(g[10])?' <small>(this site may block visitors outside Korea)</small>':''}`:''} ${GOVTOUR[id]||g[11]?` · <a href="${esc(GOVTOUR[id]||g[11])}" rel="noopener" target="_blank">Tourism site ↗</a>`:''}</p><p class="ko" style="font-size:13px">Leaders elected June 2026; population rounded (2025). Checked December 2026.</p></section>`:''}
-<section class="partner"><h2>Represent ${esc(n)}?</h2><p>Feature ${esc(n)}’s flagship projects, local products, companies and investment opportunities in clear English, with Shorts on Routemark’s channels. ${esc(r.ko)}의 역점사업·특산품·기업을 영어로 소개합니다.</p><a class="btn" href="mailto:info@routemark.kr?subject=${enc('Routemark partnership: '+n)}">Partner with Routemark</a>${form?` <a class="btn" style="background:var(--card);color:var(--red)" href="${esc(form)}" rel="noopener" target="_blank">English Shorts pack · $490 ↗</a>`:''}</section>
+<section class="partner"><h2>Represent ${esc(n)}?</h2><p>Feature ${esc(n)}’s flagship projects, local products, companies and investment opportunities in clear English, with Shorts on Routemark’s channels. ${esc(r.ko)}의 역점사업·특산품·기업을 영어로 소개합니다.</p><a class="btn" href="/advertise/?region=${id}">Advertise or partner · 광고 안내</a>${form?` <a class="btn" style="background:var(--card);color:var(--red)" href="${esc(form)}" rel="noopener" target="_blank">English Shorts pack · $490 ↗</a>`:''}</section>
 <section><h2>More of Korea</h2><nav class="others">${others}</nav></section>
 </main>
 <footer><div class="w">© 2026 Routemark Korea · <a href="mailto:info@routemark.kr">info@routemark.kr</a><br>Some booking links are affiliate links: we may earn a commission at no extra cost to you. Bookings are made on the partner’s site. Info checked December 2026; confirm details before you travel.</div></footer>
@@ -200,7 +200,7 @@ ${money}
 `;
   fs.mkdirSync(path.join(ROOT,'festivals'),{recursive:true});fs.writeFileSync(path.join(ROOT,'festivals','index.html'),page);}
  const today=new Date().toISOString().slice(0,10);
- const urls=[SITE+'/'].concat(pages.map(id=>`${SITE}/${id}/`)).concat([SITE+'/festivals/',SITE+'/privacy/']);
+ const urls=[SITE+'/'].concat(pages.map(id=>`${SITE}/${id}/`)).concat([SITE+'/festivals/',SITE+'/advertise/',SITE+'/privacy/']);
  fs.writeFileSync(path.join(ROOT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
  console.log('built',pages.length,'region pages');
 })().catch(e=>{console.error(e);process.exit(1);});
