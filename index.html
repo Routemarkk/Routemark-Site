@@ -81,6 +81,7 @@ header p{margin:0;font-size:14px;opacity:.9}
 #kmap .mk text{font-family:'Gothic A1',sans-serif;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-linejoin:round}
 #kmap .mk text .s{font-weight:600;fill:var(--red)}
 #kmap .mk.red text{fill:var(--red)}
+#kmap text.prov{font-family:'Gothic A1',sans-serif;font-weight:800;font-size:16px;letter-spacing:.03em;fill:#2a3a9e;paint-order:stroke;stroke:#eef2ff;stroke-width:4px;stroke-linejoin:round;cursor:pointer}
 #kmap .isle{fill:var(--red)}
 #kmap .hit{fill:transparent;cursor:pointer}
 .back{position:absolute;left:16px;top:16px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px;display:none}
@@ -1115,6 +1116,7 @@ const cn=(n,id)=>{if(LANG!=='ko')return n;const m=n.match(/[가-힣]+/);return m
 const rest=e=>LANG==='ko'?e[1]:e[0];
 const order=["seoul","busan","jeju","incheon","gyeonggi","gangwon","north-gyeongsang","south-gyeongsang","north-jeolla","south-jeolla","daegu","gwangju","daejeon","ulsan","sejong","north-chungcheong","south-chungcheong","ulleung-dokdo"];
 const C=[["Seoul",37.566,126.978,"seoul",1,"r"],["Incheon",37.456,126.705,"incheon",1,"l"],["Busan",35.180,129.075,"busan",1,"r"],["Daegu",35.871,128.601,"daegu",1,"l"],["Daejeon",36.350,127.385,"daejeon",1,"r"],["Gwangju",35.160,126.852,"gwangju",1,"l"],["Ulsan",35.538,129.311,"ulsan",0,"r"],["Jeju",33.499,126.531,"jeju",1,"t"],["Gyeongju",35.856,129.225,"north-gyeongsang",0,"r"],["Jeonju",35.824,127.148,"north-jeolla",0,"r"],["Gangneung",37.752,128.876,"gangwon",0,"r"],["Sokcho",38.207,128.592,"gangwon",0,"r"],["Chuncheon",37.881,127.730,"gangwon",0,"r"],["Andong",36.568,128.729,"north-gyeongsang",0,"r"],["Yeosu",34.760,127.662,"south-jeolla",0,"b"],["Gokseong",35.282,127.292,"south-jeolla",0,"r"],["Tongyeong",34.854,128.433,"south-gyeongsang",0,"b"],["Sejong",36.480,127.289,"sejong",0,"l"],["Suwon",37.263,127.029,"gyeonggi",0,"r"],["Ulleungdo",37.50,130.86,"ulleung-dokdo",0,"t"],["Dokdo 독도",37.24,131.87,"ulleung-dokdo",2,"b"]];
+const PROV=[["gyeonggi","Gyeonggi","경기",37.93,127.13],["gangwon","Gangwon","강원",37.50,128.38],["north-chungcheong","Chungbuk","충북",36.88,127.78],["south-chungcheong","Chungnam","충남",36.66,126.78],["north-jeolla","Jeonbuk","전북",35.62,126.92],["south-jeolla","Jeonnam","전남",34.82,126.80],["north-gyeongsang","Gyeongbuk","경북",36.28,128.6],["south-gyeongsang","Gyeongnam","경남",35.38,128.25]];
 const X=lon=>73.7+(lon-126.15)*94.3,Y=lat=>630.3-(lat-33.19)*116.2;
 const NEAR=[["Olive Young","올리브영"],["Pharmacy","약국"],["Hospital","병원"],["Convenience store","편의점"],["Supermarket","마트"],["Traditional market","전통시장"],["Post office","우체국"],["Currency exchange","환전소"],["ATM","ATM"],["Subway station","지하철역"]];
 const svg=document.getElementById('kmap'),tip=document.getElementById('tip'),panel=document.getElementById('panel'),mapbox=document.getElementById('mapbox');
@@ -1168,7 +1170,7 @@ function declutter(items){const placed=[];const out=b=>{const m=vb[2]*.01;return
  for(const it of items){let best=it.pref,bestO=1e9;for(const p of [it.pref,'r','l','t','b']){const o=score(it,p);if(o<bestO){bestO=o;best=p;}if(o===0)break;}
   if(bestO>0&&it.t.firstElementChild){it.t.firstElementChild.remove();for(const p of [it.pref,'r','l','t','b']){const o=score(it,p);if(o<bestO){bestO=o;best=p;}if(o===0)break;}}
   if(bestO>0&&it.minor===false&&items.some(x=>x.minor)){const sc2=p=>{place(it.t,it.x,it.y,p,it.scale);const bb=pad(it.t.getBBox());return placed.reduce((s,q)=>s+ov(bb,q),0)+out(bb)*bb.height*4;};for(const p of [it.pref,'r','l','t','b']){const o=sc2(p);if(o===0){bestO=0;best=p;break;}}}place(it.t,it.x,it.y,best,it.scale);if(bestO>0&&!it.keep){it.t.style.display='none';continue;}placed.push(pad(it.t.getBBox()));}}
-function drawCities(){layer.innerHTML='';if(window.RM_FUT&&window.drawFuture){window.drawFuture();return;}for(const [n,lat,lon,id,m,pos] of C)marker(X(lon),Y(lat),id,cn(n,id),'',m===2?'red':m?'major':'',1,pos);}
+function drawCities(){layer.innerHTML='';if(window.RM_FUT&&window.drawFuture){window.drawFuture();return;}for(const [id,en,ko,lat,lon] of PROV){const t=mk('text',{x:X(lon),y:Y(lat),class:'prov','text-anchor':'middle'});t.dataset.id=id;t.textContent=LANG==='ko'?ko:en;layer.appendChild(t);}for(const [n,lat,lon,id,m,pos] of C)marker(X(lon),Y(lat),id,cn(n,id),'',m===2?'red':m?'major':'',1,pos);}
 function drawSpots(id,sel){layer.innerHTML='';const k=vb[2]/650;const sp=SPOTS[id];
  const items=sp.map((s,i)=>{const x=X(s[4]),y=Y(s[3]);const left=x>vb[0]+vb[2]*.62;const m=marker(x,y,id,sn(s),i===sel?ss(id,i):"",(i===sel?'sel major':'major'),k*(narrow.matches?1.45:1.15),s[5]||(left?'l':'r'),i);m.pref=s[5]||(left?'l':'r');m.keep=i===sel;m.minor=id==='gyeonggi'&&i>=12;return m;});items.sort((a,b)=>(b.keep-a.keep)||(a.minor-b.minor));declutter(items);}
 let state={id:null,spot:null,tab:'overview',filter:'All'},stayText='';
