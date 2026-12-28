@@ -15,6 +15,7 @@ const SHORTS={};{const m=src.match(/const SHORTS=window\.RM_SHORTS=\{([\s\S]*?)\
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc=encodeURIComponent;
 const FEST=require('./festivals-data.js');
+const FD=require('./festival-details.js');
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const festSearch=f=>'https://www.google.com/search?q='+enc(f.ko+' 2027');
 const KOS={gyeonggi:'경기',gangwon:'강원','north-chungcheong':'충북','south-chungcheong':'충남','north-jeolla':'전북','south-jeolla':'전남','north-gyeongsang':'경북','south-gyeongsang':'경남',jeju:'제주',seoul:'서울',busan:'부산',daegu:'대구',incheon:'인천',gwangju:'광주',daejeon:'대전',ulsan:'울산',sejong:'세종','ulleung-dokdo':'울릉·독도'};
@@ -29,7 +30,7 @@ const langJS=koTitle=>`<script>(function(){var T={en:document.title,ko:${JSON.st
 // Korean for restaurant locations that are not a listed town (region pages, Korean mode)
 const LOCKO={"Andong Old Market": "안동구시장", "Beopseongpo, Yeonggwang": "영광 법성포", "Byeongcheon, Cheonan": "천안 병천", "Cheongdam": "청담", "Chinatown, Choryang": "초량 차이나타운", "Choryang": "초량", "Daecheon Port, Boryeong": "보령 대천항", "Daeheung-dong": "대흥동", "Dalmaji-gil": "달맞이길", "Dodong": "도동", "Dong-gu": "동구", "Dongdaemun": "동대문", "Dongmun-gil": "동문길", "Dongseong-ro": "동성로", "Dunsan-dong": "둔산동", "Euljiro": "을지로", "Eurwangni, Yeongjong": "영종도 을왕리", "Gaegun-myeon, Yangpyeong": "양평 개군면", "Gaeksa-gil": "객사길", "Ganggu Port, Yeongdeok": "영덕 강구항", "Gangneung Chodang": "강릉 초당", "Gwangalli (Millak)": "광안리(민락)", "Gwangju": "경기 광주", "Gyochon, Gyeongju": "경주 교촌", "Hanok Village": "한옥마을", "Jeju City noodle street": "제주시 국수거리", "Jeon-dong": "전동", "Jinju Central Market": "진주중앙시장", "Jonggak": "종각", "Jung-gu": "중구", "Jungang-dong": "중앙동", "Jungheung-dong": "중흥동", "Masan, Changwon": "창원 마산", "Munsan, Paju": "파주 문산", "Myeongdong": "명동", "Nam-gu": "남구", "Nambu Market": "남부시장", "Namdaemun Market": "남대문시장", "Nampo-dong": "남포동", "Near Daejeon Station": "대전역 근처", "Nohyeong-dong": "노형동", "Pohang Jukdo Market": "포항 죽도시장", "Punggi, Yeongju": "영주 풍기", "Samdo-dong": "삼도동", "Samnam": "삼남", "Samseong-dong": "삼성동", "Seochon": "서촌", "Seoho Market, Tongyeong": "통영 서호시장", "Seonhwa-dong": "선화동", "Seonsu Port, Ganghwa": "강화 선수포구", "Sinpo Market": "신포시장", "Sinpo-dong": "신포동", "Sinsa": "신사", "Sokcho Abai Village": "속초 아바이마을", "Songjeong-dong": "송정동", "Sunheung, Yeongju": "영주 순흥", "Suseong": "수성", "Suwon chicken street": "수원 통닭거리", "Yeon-dong": "연동", "Yeongdo": "영도", "Yeonnam-dong, Hongdae": "홍대 연남동", "Yeonseo": "연서", "Yongdu-dong": "용두동", "Yu-dong duck street": "유동 오리거리"};
 const popKo=v=>{const m=/^([\d.]+) million$/.exec(v||'');return m?Math.round(+m[1]*100).toLocaleString('en-US')+'만 명':v;};
-const festLi=(f,withRegion)=>`<li><b>${BI(esc(f.en)+` <span class="ko">${esc(f.ko)}</span>`,esc(f.ko))}</b><small>${f.status==='confirmed'?BI('<span class="ok">2027 dates confirmed</span>','<span class="ok">2027 날짜 확정</span>'):BI('<span class="tba">Expected</span>','<span class="tba">예상</span>')} ${BI(esc(f.when),esc(f.whenKo||f.when))} · ${BI(esc(f.town),esc(TOWNKO[f.town]||f.town))}${withRegion?` · <a href="/${f.r}/">${BI(esc(withRegion),esc(KOS[f.r]||withRegion))}</a>`:''}</small><p>${BI(esc(f.d),esc(f.dKo||f.d))}</p><p class="fl">${f.src?`<a href="${esc(f.src)}" rel="noopener" target="_blank">${f.status==='confirmed'?BI('Date source','날짜 출처'):BI('Source','출처')} ↗</a> · `:''}<a href="${festSearch(f)}" rel="noopener" target="_blank">${BI('Check latest dates','최신 날짜 확인')} ↗</a></p></li>`;
+const festLi=(f,withRegion)=>`<li><b>${BI(esc(f.en)+` <span class="ko">${esc(f.ko)}</span>`,esc(f.ko))}</b><small>${f.status==='confirmed'?BI('<span class="ok">2027 dates confirmed</span>','<span class="ok">2027 날짜 확정</span>'):BI('<span class="tba">Expected</span>','<span class="tba">예상</span>')} ${BI(esc(f.when),esc(f.whenKo||f.when))} · ${BI(esc(f.town),esc(TOWNKO[f.town]||f.town))}${withRegion?` · <a href="/${f.r}/">${BI(esc(withRegion),esc(KOS[f.r]||withRegion))}</a>`:''}</small><p>${BI(esc(f.d),esc(f.dKo||f.d))}</p><p class="fl">${FD[f.ko]?`<a href="/festivals/${FD[f.ko].slug}/"><b>${BI('Full guide: what to do, getting there, tips','상세 안내: 즐길 거리, 가는 법, 팁')} →</b></a> · `:''}${f.src?`<a href="${esc(f.src)}" rel="noopener" target="_blank">${f.status==='confirmed'?BI('Date source','날짜 출처'):BI('Source','출처')} ↗</a> · `:''}<a href="${festSearch(f)}" rel="noopener" target="_blank">${BI('Check latest dates','최신 날짜 확인')} ↗</a></p></li>`;
 (async()=>{
  const tmp=path.join(require('os').tmpdir(),'rm-build-'+process.pid+'.html');fs.writeFileSync(tmp,patched);
  const b=await chromium.launch();const p=await b.newPage();
@@ -217,8 +218,72 @@ ${money}
 </html>
 `;
   fs.mkdirSync(path.join(ROOT,'festivals'),{recursive:true});fs.writeFileSync(path.join(ROOT,'festivals','index.html'),page);}
+
+ // One page per festival with confirmed 2027 dates (/festivals/<slug>/), Event markup for Google
+ const festPages=[];
+ {const any=fs.readFileSync(path.join(ROOT,order[0],'index.html'),'utf8');
+  const css=(any.match(/<style>[\s\S]*?<\/style>/)||[''])[0];
+  const fmt=(d,ko)=>{const x=new Date(d+'T00:00:00Z');return ko?`${x.getUTCFullYear()}년 ${x.getUTCMonth()+1}월 ${x.getUTCDate()}일`:x.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});};
+  for(const f of FEST.list.filter(f=>f.status==='confirmed'&&f.s&&FD[f.ko])){const x=FD[f.ko],url=`${SITE}/festivals/${x.slug}/`,rn=name(f.r),rk=KOS[f.r]||rn;
+   const title=`${f.en} 2027: dates, what to do & how to get there | Routemark Korea`;
+   const koTitle=`2027 ${f.ko}: 일정, 즐길 거리, 가는 법 | 루트마크 코리아`;
+   const desc=`${f.en} runs ${f.when}. ${f.d}`.slice(0,158).replace(/\s+\S*$/,'')+'…';
+   const ev={"@context":"https://schema.org","@type":"Event","name":`${f.en} 2027`,"alternateName":f.ko,"description":x.intro,"startDate":f.s,"endDate":f.e,"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","image":[SITE+'/og.png'],"url":url,
+    "location":{"@type":"Place","name":x.venue,"address":{"@type":"PostalAddress","streetAddress":x.venue,"addressLocality":x.locality,"addressRegion":x.region,"addressCountry":"KR"}}};
+   if(x.free)ev.isAccessibleForFree=true;
+   const bc={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Korea","item":SITE+'/'},{"@type":"ListItem","position":2,"name":"Festivals 2027","item":SITE+'/festivals/'},{"@type":"ListItem","position":3,"name":f.en,"item":url}]};
+   const li=a=>a.map(([e,k])=>`<li>${BI(esc(e),esc(k))}</li>`).join('');
+   const sib=FEST.list.filter(o=>o!==f&&o.r===f.r).slice(0,6).map(o=>`<li><b>${BI(esc(o.en),esc(o.ko))}</b><small>${BI(esc(o.when),esc(o.whenKo||o.when))}</small></li>`).join('');
+   const html=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${esc(f.en)} 2027 · Routemark Korea">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}/og.png">
+<meta name="theme-color" content="#081243">
+${icon}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">${JSON.stringify([ev,bc]).replace(/</g,'\\u003c')}</script>
+${css}
+</head>
+<body>
+<header><div class="w"><a class="logo" href="/">Routemark<span>Korea</span></a><div class="hdr-r">${LT}<a class="btn b2" href="/#${f.r}">${BI('Open the map','지도 열기')}</a></div></div></header>
+<div class="hero"><div class="w">
+<div class="crumb"><a href="/">${BI('Korea','한국')}</a> › <a href="/festivals/">${BI('Festivals 2027','2027 축제')}</a> › ${BI(esc(f.en),esc(f.ko))}</div>
+<h1>${BI(`${esc(f.en)} 2027<span class="ko">${esc(f.ko)}</span>`,`2027 ${esc(f.ko)}`)}</h1>
+<span class="sig">${BI('<span class="ok">2027 dates confirmed</span> '+esc(f.when),'<span class="ok">2027 날짜 확정</span> '+esc(f.whenKo||f.when))}</span>
+<p>${BI(esc(x.intro),esc(x.introKo))}</p>
+<a class="btn b1" href="/${f.r}/">${BI(`${esc(rn)} travel guide`,`${esc(rk)} 여행 가이드`)}</a><a class="btn b2" href="${BK(x.locality+', South Korea')}" rel="noopener sponsored" target="_blank">${BI('Hotels nearby','근처 숙소')} ↗</a>
+</div></div>
+<main class="w">
+<section><h2>${BI('Dates and place','일정과 장소')}</h2><dl class="facts"><div><dt>${BI('Starts','시작')}</dt><dd>${BI(fmt(f.s),fmt(f.s,1))}</dd></div><div><dt>${BI('Ends','끝')}</dt><dd>${BI(fmt(f.e),fmt(f.e,1))}</dd></div><div><dt>${BI('Where','장소')}</dt><dd>${BI(esc(x.venue),esc(x.venueKo))}</dd></div>${x.free?`<div><dt>${BI('Admission','입장료')}</dt><dd>${BI('Free','무료')}</dd></div>`:''}</dl><p><a href="${GM(x.venueKo)}" rel="noopener" target="_blank">Google Maps ↗</a> · <a href="${NV(x.venueKo)}" rel="noopener" target="_blank">${BI('Naver Map (best for directions in Korea)','네이버 지도')} ↗</a></p></section>
+<section><h2>${BI('What to do','즐길 거리')}</h2><ul>${li(x.hi)}</ul></section>
+<section><h2>${BI('Getting there','가는 법')}</h2><p>${BI(esc(x.go),esc(x.goKo))}</p>${x.rail===false?'':`<p><a class="btn" style="background:var(--blue);color:#fff" href="https://www.letskorail.com/ebizbf/EbizbfForeign_pr16100.do?gubun=1" rel="noopener" target="_blank">${BI('Book KTX / trains (Korail)','기차 예매 (코레일)')} ↗</a></p>`}</section>
+<section><h2>${BI('Tips','알아 두면 좋은 점')}</h2><ul>${li(x.tips)}</ul></section>
+${sib?`<section><h2>${BI(`More festivals in ${esc(rn)}`,`${esc(rk)}의 다른 축제`)}</h2><ul class="l">${sib}</ul><p><a href="/festivals/">${BI('See the full 2027 festival calendar','2027 축제 달력 전체 보기')} →</a></p></section>`:`<section><p><a href="/festivals/">${BI('See the full 2027 festival calendar','2027 축제 달력 전체 보기')} →</a></p></section>`}
+<section class="partner"><h2>${BI('Run this festival?','이 축제 담당자이신가요?')}</h2><p>${BI('Send us updates or your official page and we will keep this guide current.','변경 사항이나 공식 안내 페이지를 보내 주시면 반영할게요.')}</p><a class="btn" href="mailto:info@routemark.kr?subject=${enc(f.en+' 2027')}">${BI('Send an update','정보 보내기')}</a></section>
+</main>
+<footer><div class="w">© 2026 Routemark Korea · <a href="mailto:info@routemark.kr">info@routemark.kr</a><br>${BI('Sources','출처')}: ${x.srcs.map(([t,u])=>`<a href="${esc(u)}" rel="noopener" target="_blank">${esc(t)}</a>`).join(' · ')}<br>${BI('Checked December 28, 2026. Programs and dates can change; confirm with the organizer before you travel. Some booking links are affiliate links.','2026년 12월 28일 확인. 프로그램과 날짜는 바뀔 수 있으니 출발 전 주최 측 안내를 확인하세요. 일부 예약 링크는 제휴 링크예요.')}</div></footer>
+${langJS(koTitle)}
+${money}
+</body>
+</html>
+`;
+   fs.mkdirSync(path.join(ROOT,'festivals',x.slug),{recursive:true});fs.writeFileSync(path.join(ROOT,'festivals',x.slug,'index.html'),html);festPages.push(url);}}
  const today=new Date().toISOString().slice(0,10);
- const urls=[SITE+'/'].concat(pages.map(id=>`${SITE}/${id}/`)).concat([SITE+'/festivals/',SITE+'/advertise/',SITE+'/privacy/']);
+ const urls=[SITE+'/'].concat(pages.map(id=>`${SITE}/${id}/`)).concat([SITE+'/festivals/']).concat(festPages).concat([SITE+'/quest/',SITE+'/advertise/',SITE+'/privacy/']);
  fs.writeFileSync(path.join(ROOT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
  console.log('built',pages.length,'region pages');
 })().catch(e=>{console.error(e);process.exit(1);});
