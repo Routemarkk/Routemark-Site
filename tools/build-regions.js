@@ -140,7 +140,15 @@ ${money}
   const ev=FEST.list.filter(f=>f.s).map(f=>({"@context":"https://schema.org","@type":"Event","name":f.en,"alternateName":f.ko,"startDate":f.s,"endDate":f.e,"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":f.town+', South Korea',"address":{"@type":"PostalAddress","addressLocality":f.town,"addressCountry":"KR"}},"description":f.d}));
   const title='Korea festivals 2027: month-by-month calendar | Routemark Korea';
   const desc='Korean festivals in 2027 by month, from ice fishing in January to lantern festivals in autumn. Confirmed dates are marked; the rest show when they are usually held.';
-  const regionOpts=order.filter(id=>FEST.list.some(f=>f.r===id)).map(id=>`<option value="${id}">${esc(name(id))}</option>`).join('');
+  // provinces first, then the big cities (Sam 2026-12-28: "큰 도가 먼저")
+  const PROVS=['gyeonggi','gangwon','north-chungcheong','south-chungcheong','north-jeolla','south-jeolla','north-gyeongsang','south-gyeongsang','jeju'];
+  const KOS={gyeonggi:'경기',gangwon:'강원','north-chungcheong':'충북','south-chungcheong':'충남','north-jeolla':'전북','south-jeolla':'전남','north-gyeongsang':'경북','south-gyeongsang':'경남',jeju:'제주',seoul:'서울',busan:'부산',daegu:'대구',incheon:'인천',gwangju:'광주',daejeon:'대전',ulsan:'울산',sejong:'세종','ulleung-dokdo':'울릉·독도'};
+  const has=id=>FEST.list.some(f=>f.r===id);
+  const pList=PROVS.filter(has),cList=order.filter(id=>!PROVS.includes(id)&&has(id));
+  const opt=id=>`<option value="${id}">${esc(name(id))} · ${KOS[id]||''}</option>`;
+  const regionOpts=`<optgroup label="Provinces · 도">${pList.map(opt).join('')}</optgroup><optgroup label="Cities · 시">${cList.map(opt).join('')}</optgroup>`;
+  const chip=id=>`<button type="button" class="rc" data-r="${id}">${esc(name(id))} <span class="ko">${KOS[id]||''}</span></button>`;
+  const regionChips=`<div class="rchips"><button type="button" class="rc on" data-r="">All · 전체</button></div><div class="rchips"><b>Provinces · 도</b>${pList.map(chip).join('')}</div><div class="rchips"><b>Cities · 시</b>${cList.map(chip).join('')}</div>`;
   const page=`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -165,7 +173,8 @@ ${icon}
 ${ev.length?`<script type="application/ld+json">${JSON.stringify(ev).replace(/</g,'\\u003c')}</script>`:''}
 ${css}
 <style>.months{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}.months a{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.4)}.months a.off{opacity:.45}
-.flt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}.flt select{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--line)}.flt label{display:flex;gap:6px;align-items:center}</style>
+.flt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}.flt select{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--line)}.flt label{display:flex;gap:6px;align-items:center}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}.rchips b{font-size:13px;color:var(--mute);margin-right:4px;min-width:96px}.rc{font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.rc .ko{font-size:12px}.rc.on{background:var(--blue);border-color:var(--blue);color:#fff}.rc.on .ko{color:#dfe5ff}</style>
 </head>
 <body>
 <header><div class="w"><a class="logo" href="/">Routemark<span>Korea</span></a><a class="btn b2" href="/">Open the map</a></div></header>
@@ -177,14 +186,14 @@ ${css}
 </div></div>
 <main class="w">
 <section><p style="margin:0 0 10px"><span class="ok">2027 dates confirmed</span> ${nConf} festivals have announced their 2027 dates. <span class="tba">Expected</span> means the 2027 dates are not announced yet, so we show when the festival is usually held, based on past years. We update this page when dates are announced. Always check the latest dates before you book.</p>
-<div class="flt"><label>Region <select id="fr"><option value="">All of Korea</option>${regionOpts}</select></label><label><input type="checkbox" id="fc"> Confirmed dates only</label></div></section>
+<h2 style="font-size:20px;margin:6px 0 8px">Browse by region · 지역별 축제</h2>${regionChips}<div class="flt"><label>Region · 지역 <select id="fr"><option value="">All of Korea · 전체</option>${regionOpts}</select></label><label><input type="checkbox" id="fc"> Confirmed dates only · 날짜 확정만</label></div></section>
 ${byM.filter(([,l])=>l.length).map(([mn,l])=>`<section id="m${MON.indexOf(mn)+1}" class="mon"><h2>${mn}</h2><ul class="l">${l.map(f=>festLi(f,name(f.r)).replace('<li>',`<li data-r="${f.r}" data-c="${f.status==='confirmed'?1:0}">`)).join('')}</ul></section>`).join('\n')}
 <p id="none" hidden>No festivals match this filter.</p>
 <section><h2>Plan the rest of your trip</h2><nav class="others">${order.map(o=>`<a href="/${o}/">${esc(name(o))}</a>`).join('')}</nav></section>
 <section class="partner"><h2>Run a festival in Korea?</h2><p>Send us your 2027 dates and official page and we will update the listing. 축제 날짜와 공식 안내 페이지를 보내 주시면 반영합니다.</p><a class="btn" href="mailto:info@routemark.kr?subject=${enc('2027 festival dates')}">Send festival dates</a></section>
 </main>
 <footer><div class="w">© 2026 Routemark Korea · <a href="mailto:info@routemark.kr">info@routemark.kr</a><br>Festival information checked ${new Date(FEST.checked+'T00:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})}. Dates can change; confirm with the organizer before you travel.</div></footer>
-<script>(function(){var r=document.getElementById('fr'),c=document.getElementById('fc');function go(){var any=0;document.querySelectorAll('.mon').forEach(function(s){var n=0;s.querySelectorAll('li[data-r]').forEach(function(li){var ok=(!r.value||li.dataset.r===r.value)&&(!c.checked||li.dataset.c==='1');li.hidden=!ok;if(ok)n++;});s.hidden=!n;any+=n;});document.getElementById('none').hidden=!!any;}r.onchange=go;c.onchange=go;function fromHash(){var h=(location.hash.match(/^#r=([a-z-]+)/)||[])[1];if(h&&r.querySelector('option[value="'+h+'"]')){r.value=h;go();}}fromHash();window.addEventListener('hashchange',fromHash);})();</script>
+<script>(function(){var r=document.getElementById('fr'),c=document.getElementById('fc');function go(){var any=0;document.querySelectorAll('.mon').forEach(function(s){var n=0;s.querySelectorAll('li[data-r]').forEach(function(li){var ok=(!r.value||li.dataset.r===r.value)&&(!c.checked||li.dataset.c==='1');li.hidden=!ok;if(ok)n++;});s.hidden=!n;any+=n;});document.getElementById('none').hidden=!!any;}var cs=document.querySelectorAll('.rc');function mark(){cs.forEach(function(b){b.classList.toggle('on',b.dataset.r===r.value);});}cs.forEach(function(b){b.onclick=function(){r.value=b.dataset.r;go();mark();var m=document.querySelector('.mon:not([hidden])');if(m&&b.dataset.r)m.scrollIntoView({behavior:'smooth',block:'start'});};});r.onchange=function(){go();mark();};c.onchange=go;function fromHash(){var h=(location.hash.match(/^#r=([a-z-]+)/)||[])[1];if(h&&r.querySelector('option[value="'+h+'"]')){r.value=h;go();mark();}}fromHash();window.addEventListener('hashchange',fromHash);})();</script>
 ${money}
 </body>
 </html>
