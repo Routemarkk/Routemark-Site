@@ -1,5 +1,5 @@
 -- Routemark reviews (trip reviews for a region, and reviews of the site itself).
--- NOT applied yet. Run once in the live Supabase project (Seoul) after review.
+-- Applied to the live Supabase project (Seoul) on 2026-12-29 (migration reviews). my_reviews() is SECURITY DEFINER on purpose (returns only auth.uid() rows; advisor WARN accepted).
 -- Rules: only signed-in people can write; a review is public only after it is approved;
 -- people never see who wrote a review, only the nickname they chose.
 
@@ -54,6 +54,7 @@ begin
   if new.status <> 'approved' then new.approved_at := null; end if;
   return new;
 end $$;
+revoke all on function public.reviews_before_update() from public, anon, authenticated;
 drop trigger if exists reviews_before_update on public.reviews;
 create trigger reviews_before_update before update on public.reviews for each row execute function public.reviews_before_update();
 
