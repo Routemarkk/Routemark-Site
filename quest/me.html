@@ -75,7 +75,7 @@ function render(){
     <input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email">
     <label class="mute" style="display:flex;gap:8px;margin-top:8px"><input id="agree" type="checkbox" style="width:auto"> <span>${T('I agree that Routemark stores my email, quest records and chosen country to show my visits. I can delete them anytime.','방문 기록을 보여 주기 위해 루트마크가 내 이메일, 퀘스트 기록, 거주 국가를 저장하는 데 동의해요. 언제든 삭제할 수 있어요.')} <a href="/privacy/">${T('Privacy','개인정보 안내')}</a></span></label>
     <button class="btn" type="button" data-a="in">${T('Email me a sign-in link','로그인 링크 받기')}</button></div>`;
-  document.getElementById('app').innerHTML = `<p><a href="./">← ${T('All routes','전체 코스')}</a></p>
+  document.getElementById('app').innerHTML = `<p><a href="./">← ${T('All routes','전체 코스')}</a> · <a href="collection.html">${T('My card collection','내 카드 컬렉션')}</a></p>
     <h1>${T('My Korea','나의 한국 여행')}</h1>
     ${msg ? `<p class="card">${esc(msg)}</p>` : ''}
     <div class="card"><div style="display:flex;gap:24px"><div><div class="big">${visited.length}</div><p class="mute">${T('regions visited','방문한 지역')}</p></div><div><div class="big">${finished.length}</div><p class="mute">${T('quests finished','완주한 퀘스트')}</p></div></div></div>

@@ -283,6 +283,7 @@ ${money}
 </html>
 `;
    fs.mkdirSync(path.join(ROOT,'festivals',x.slug),{recursive:true});fs.writeFileSync(path.join(ROOT,'festivals',x.slug,'index.html'),html);festPages.push(url);}}
+ festPages.push(SITE+'/deals/'); // hand-written page (deals/index.html), listed in the sitemap here
 
  // Town guide pages (/<region>/<town>/) for towns with written content in tools/town-details-*.js
  const townPages=[];
@@ -302,6 +303,10 @@ ${money}
    const see=x.see.map(([a,ak,d,dk])=>`<li><b>${BI(esc(a)+` <span class="ko">${esc(ak)}</span>`,esc(ak))}</b><p>${BI(esc(d),esc(dk))}</p><a href="${GM(ak+' '+tk)}" rel="noopener" target="_blank" style="font-size:13px">Google Maps</a> · <a href="${NV(ak)}" rel="noopener" target="_blank" style="font-size:13px">${BI('Naver Map','네이버 지도')}</a></li>`).join('');
    const dish=x.dish.map(([a,ak,d,dk])=>`<li><b>${BI(esc(a)+` <span class="ko">${esc(ak)}</span>`,esc(ak))}</b><p>${BI(esc(d),esc(dk))}</p></li>`).join('');
    const tips=x.tips.map(([e,k])=>`<li>${BI(esc(e),esc(k))}</li>`).join('');
+   // "Near this town": the 4 closest other town guides by straight-line distance, any region
+   const km=(a,b,c,d)=>{const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(h));};
+   const near=Object.entries(TD).filter(([n])=>n!==tn).map(([n,y])=>{const z=(SPOTS[y.r]||[]).find(s=>s[0]===n);return z&&z[3]?{n,y,z,d:km(sp[3],sp[4],z[3],z[4])}:null;}).filter(Boolean).sort((a,b)=>a.d-b.d).slice(0,4)
+    .map(o=>{const d=o.d<10?o.d.toFixed(1):Math.round(o.d),rn2=name(o.y.r),rk2=((REG[o.y.r]&&REG[o.y.r].ko)||[])[0]||KOS[o.y.r]||rn2;return `<li><a href="/${o.y.r}/${o.y.slug}/"><b>${BI(esc(o.n)+` <span class="ko">${esc(o.z[1])}</span>`,esc(o.z[1]))}</b></a><small>${BI(`about ${d} km away`,`약 ${d}km`)}${o.y.r!==id?' · '+BI(esc(rn2),esc(rk2)):''}</small><p>${BI(esc(o.z[2]),esc(((SPOTSIG.ko&&SPOTSIG.ko[o.y.r])||[])[(SPOTS[o.y.r]||[]).indexOf(o.z)]||o.z[2]))}</p></li>`;}).join('');
    const sib=Object.entries(TD).filter(([n,y])=>y.r===id&&n!==tn).map(([n,y])=>{const z=(SPOTS[id]||[]).find(s=>s[0]===n);return `<a href="/${id}/${y.slug}/">${BI(esc(n),esc(z?z[1]:n))}</a>`;}).join('');
    const ld=[{"@context":"https://schema.org","@type":"TouristDestination","name":`${tn}, South Korea`,"alternateName":tk,"description":x.intro,"url":url,"geo":{"@type":"GeoCoordinates","latitude":sp[3],"longitude":sp[4]},"containedInPlace":{"@type":"AdministrativeArea","name":rn+', South Korea',"url":`${SITE}/${id}/`},"includesAttraction":x.see.map(a=>({"@type":"TouristAttraction","name":a[0],"alternateName":a[1]}))},
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Korea","item":SITE+'/'},{"@type":"ListItem","position":2,"name":rn,"item":`${SITE}/${id}/`},{"@type":"ListItem","position":3,"name":tn,"item":url}]}];
@@ -344,6 +349,7 @@ ${css}
 ${fests?`<section><h2>${BI(`Festivals in ${esc(tn)}`,`${esc(tk)} 축제`)}</h2><ul class="l">${fests}</ul><p><a href="/festivals/">${BI('See the full 2027 festival calendar','2027 축제 달력 전체 보기')} →</a></p></section>`:''}
 <section><h2>${BI(`Getting to ${esc(tn)}`,`${esc(tk)} 가는 법`)}</h2><p>${BI(esc(x.go),esc(x.goKo))}</p>${ktx?`<p><a class="btn" style="background:var(--blue);color:#fff" href="https://www.letskorail.com/ebizbf/EbizbfForeign_pr16100.do?gubun=1" rel="noopener" target="_blank">${BI('Book KTX / trains (Korail)','기차 예매 (코레일)')} ↗</a></p>`:''}</section>
 <section><h2>${BI('Tips','알아 두면 좋은 점')}</h2><ul>${tips}</ul></section>
+${near?`<section><h2>${BI(`Near ${esc(tn)}`,`${esc(tk)} 근처`)}</h2><p class="ko" style="font-size:13px">${BI('Other town guides close by, straight-line distance. Combine them into one trip.','가까운 다른 동네 가이드예요. 직선거리 기준이니 한 번의 여행으로 묶어 보세요.')}</p><ul class="l">${near}</ul></section>`:''}
 <section><h2>${BI(`More of ${esc(rn)}`,`${esc(nk)} 더 보기`)}</h2><nav class="others"><a href="/${id}/">${BI(`${esc(rn)} guide`,`${esc(nk)} 가이드`)}</a>${sib}<a href="/festivals/">${BI('Festivals 2027','2027 축제')}</a></nav></section>
 <section class="partner"><h2>${BI(`Represent ${esc(tn)}?`,`${esc(tk)} 담당자이신가요?`)}</h2><p>${BI(`Feature ${esc(tn)}’s sights, local products and projects in clear English, with Shorts on Routemark’s channels.`,`${esc(tk)}의 명소, 특산품, 사업을 쉬운 영어와 루트마크 쇼츠로 해외에 소개해요.`)}</p><a class="btn" href="/advertise/">${BI('See partnership options','제휴 안내 보기')}</a></section>
 </main>

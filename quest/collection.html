@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lhhcizwyskfyzlzwcgqy.supabase.co wss://lhhcizwyskfyzlzwcgqy.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My card collection · Routemark Quest</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1F3FD1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fc,#0d1420);--card:light-dark(#fff,#151c33);--ink:light-dark(#111827,#eef1f6);--mute:light-dark(#5b6472,#9aa4b4);--line:light-dark(#dde3ee,#2a3850);--blue:#1F3FD1;--blue2:light-dark(#1F3FD1,#9db0ff);--ok:#118a4e;--warn:#b26a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--blue);color:#fff}
+header img{width:30px;height:30px;border-radius:8px}header a{flex:1;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+header button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:8px 0}h2{font-size:19px;margin:0 0 6px}p{margin:6px 0}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.big{font-size:40px;font-weight:800;color:var(--blue2);line-height:1}
+.reg{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.reg:first-of-type{border-top:0}
+.st{font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st.ok{background:light-dark(#eafaf1,#10301f);color:var(--ok)}.st.go{background:light-dark(#fff4e0,#3a2a10);color:var(--warn)}.st.no{background:var(--line);color:var(--mute)}
+input{font:inherit;font-size:17px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-weight:600;margin-top:10px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--blue2);border:1px solid var(--line)}
+a{color:var(--blue2)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.slot{border-radius:16px;border:1.5px dashed var(--line);background:var(--card);padding:12px;display:flex;flex-direction:column;gap:6px}
+.slot.got{border:1.5px solid #b8962e}
+.face{aspect-ratio:5/7;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:13px;color:var(--mute);background:repeating-linear-gradient(135deg,transparent 0 10px,light-dark(#eef1f8,#1b2440) 10px 20px);border:1px solid var(--line)}
+.slot.got .face{background:linear-gradient(150deg,#1b1a24,#2c2a3a);color:#e9dcb4;border-color:#b8962e}
+.slot b{font-size:15px}.slot small{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:14px;border-radius:999px;padding:4px 12px;border:1px solid var(--line);color:var(--mute);text-decoration:none}
+.chip.on{background:light-dark(#eafaf1,#10301f);color:var(--ok);border-color:transparent;font-weight:600}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt=""><a href="./">Routemark Quest</a><button id="lang" type="button">한국어</button></header>
+<main id="app" aria-live="polite"></main>
+<script src="courses.js"></script>
+<script src="account.js"></script>
+<script>
+(function(){
+const C = RQ.COURSES;
+// Same region ids as the site's region pages (routemark.kr/<id>/).
+const REGIONS = [['seoul','Seoul','서울'],['busan','Busan','부산'],['jeju','Jeju','제주'],['incheon','Incheon','인천'],['gyeonggi','Gyeonggi','경기'],['gangwon','Gangwon','강원'],['north-gyeongsang','North Gyeongsang','경북'],['south-gyeongsang','South Gyeongsang','경남'],['north-jeolla','Jeonbuk','전북'],['south-jeolla','South Jeolla','전남'],['daegu','Daegu','대구'],['gwangju','Gwangju','광주'],['daejeon','Daejeon','대전'],['ulsan','Ulsan','울산'],['sejong','Sejong','세종'],['north-chungcheong','North Chungcheong','충북'],['south-chungcheong','South Chungcheong','충남'],['ulleung-dokdo','Ulleungdo & Dokdo','울릉·독도']];
+let L = RQ.lang(), acct = null;
+const T = (en, ko) => L === 'ko' ? ko : en;
+const P = a => a[L === 'ko' ? 1 : 0];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const local = id => { try { return JSON.parse(localStorage.getItem('rq_' + id)) || {p:{}}; } catch(e){ return {p:{}}; } };
+const day = t => new Date(t).toLocaleDateString(L === 'ko' ? 'ko-KR' : 'en-US', {year:'numeric', month:'short', day:'numeric'});
+
+// One slot per quest route. Real (non-demo) stamps on this phone, plus the account's when signed in.
+function slots(){
+  return Object.entries(C).map(([id, c]) => {
+    const s = local(id), steps = new Set();
+    for (const [k, p] of Object.entries(s.p || {})) if (!p.sim) steps.add(k);
+    let fin = s.r && !s.r.sim ? {t: s.r.t, serial: s.r.serial} : null;
+    if (acct) {
+      acct.visits.filter(v => v.course_id === id).forEach(v => steps.add(v.step_id));
+      const f = acct.finishes.find(x => x.course_id === id);
+      if (f && !fin) fin = {t: Date.parse(f.finished_at), serial: f.serial};
+    }
+    return {id, c, n: steps.size, total: c.steps.length, fin};
+  });
+}
+
+function render(){
+  document.documentElement.lang = L;
+  document.title = T('My card collection · Routemark Quest','내 카드 컬렉션 · 루트마크 퀘스트');
+  document.getElementById('lang').textContent = L === 'ko' ? 'English' : '한국어';
+  const S = slots(), got = S.filter(s => s.fin), areas = new Set(S.filter(s => s.n || s.fin).map(s => s.c.area));
+  document.getElementById('app').innerHTML = `<p><a href="./">← ${T('All routes','전체 코스')}</a> · <a href="me.html">${T('My Korea','나의 한국 여행')}</a></p>
+    <h1>${T('My card collection','내 카드 컬렉션')}</h1>
+    <p class="mute">${T('Each city card is earned only by visiting in person and finishing that town’s route. Card designs are still being made, so each slot shows a placeholder for now.','도시 카드는 직접 그 도시에 가서 코스를 마쳐야만 받을 수 있어요. 카드 디자인은 아직 만드는 중이라 지금은 자리만 보여 드려요.')}</p>
+    <div class="card"><div style="display:flex;gap:24px"><div><div class="big">${got.length}</div><p class="mute">${T('cards earned','받은 카드')}</p></div><div><div class="big">${S.length}</div><p class="mute">${T('cards available now','지금 받을 수 있는 카드')}</p></div></div></div>
+    <div class="card"><h2>${T('City cards','도시 카드')}</h2><div class="grid">
+      ${S.map(s => `<div class="slot${s.fin ? ' got' : ''}">
+        <div class="face">${s.fin ? `${esc(P(s.c.region).split(',')[0])}<br>No. ${esc(s.fin.serial || '-')}` : T('Card design coming soon','카드 디자인 준비 중')}</div>
+        <b>${esc(P(s.c.region))}</b>
+        <small>${s.fin ? '✓ ' + T('Earned','받음') + ' · ' + day(s.fin.t) : s.n ? `${s.n}/${s.total} ${T('stops done','곳 완료')}` : `<a href="./#c/${s.id}">${T('Start this route','코스 시작하기')} →</a>`}</small></div>`).join('')}
+      <div class="slot"><div class="face">${T('More cities coming','더 많은 도시가 준비 중이에요')}</div><b>${T('Next city','다음 도시')}</b><small>${T('New routes are added as towns join.','지역이 참여하면 코스가 늘어나요.')}</small></div>
+    </div><p class="mute">${T('Only real visits count. Demo stamps are left out.','실제 방문만 집계해요. 데모 도장은 빠져요.')}</p></div>
+    <div class="card"><h2>${T('Regions of Korea','한국의 지역')}</h2><p class="mute">${T('Green means you have stamps there.','초록색은 도장을 받은 지역이에요.')}</p>
+      <div class="chips">${REGIONS.map(r => `<a class="chip${areas.has(r[0]) ? ' on' : ''}" href="/${r[0]}/">${esc(L === 'ko' ? r[2] : r[1])}</a>`).join('')}</div></div>
+    <p><a href="card.html">${T('What the city card is for','도시 카드로 무엇을 하나요')} →</a> · <a href="/deals/">${T('Deals for visitors','외국인 할인 정보')} →</a></p>
+    ${RA.enabled() ? `<p class="mute">${acct ? T('Including visits saved in your account.','계정에 저장된 방문도 함께 보여 드려요.') : T('Sign in on My Korea to keep your collection on any phone.','“나의 한국 여행”에서 로그인하면 어느 휴대폰에서든 컬렉션을 볼 수 있어요.')}</p>` : ''}`;
+}
+
+async function refresh(){
+  try { const u = await RA.user(); if (u) { await RA.sync(C, local); acct = await RA.mine(); } } catch (e) {}
+  render();
+}
+document.getElementById('lang').onclick = () => { L = L === 'ko' ? 'en' : 'ko'; localStorage.setItem('rq_lang', L); render(); };
+render(); refresh(); RA.onChange(refresh);
+})();
+</script>
+</body>
+</html>

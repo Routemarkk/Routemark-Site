@@ -329,7 +329,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-bet
 
 <footer><div class="wrap">
 <span>© 2026 Routemark Korea · <button class="flink" type="button" data-partner="1">About &amp; partners</button> · <a href="mailto:info@routemark.kr">info@routemark.kr</a> · <a href="https://www.youtube.com/@Routemarkk" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/routemarkk" target="_blank" rel="noopener">Instagram</a></span>
-<span id="f2">Official tourism info: <a href="https://english.visitkorea.or.kr">VisitKorea</a> · Travel hotline 1330 (from Korea)</span>
+<span id="f2">Official tourism info: <a href="https://english.visitkorea.or.kr">VisitKorea</a> · Travel hotline 1330 (from Korea) · <a href="/deals/">Deals for visitors</a> · <a href="/quest/collection.html">My card collection</a></span>
 <span id="f1">Some booking links may be affiliate links: we may earn a commission at no extra cost to you. Bookings are made on the partner’s site.</span>
 </div></footer>
 
@@ -1261,7 +1261,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 function fromHash(){const h=location.hash.slice(1);const [id,sp]=h.split('--');if(R[id]){const s=sp!=null&&SPOTS[id][+sp]?+sp:null;if(id!==state.id||s!==state.spot)select(id,s,{scroll:false});}else if(state.id)select(null,null,{scroll:false});}
 window.addEventListener('hashchange',fromHash);
 function applyLang(){document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;document.getElementById('q').placeholder=t('search');document.getElementById('back').textContent=t('back');
- document.getElementById('f1').textContent=t('foot1');if(LANG!=='en')document.getElementById('f2').textContent=t('foot2');else document.getElementById('f2').innerHTML='Official tourism info: <a href="https://english.visitkorea.or.kr">VisitKorea</a> · Travel hotline 1330 (from Korea)';
+ document.getElementById('f1').textContent=t('foot1');if(LANG!=='en'){document.getElementById('f2').textContent=t('foot2');if(LANG==='ko')document.getElementById('f2').insertAdjacentHTML('beforeend',' · <a href="/deals/">외국인 할인 정보</a> · <a href="/quest/collection.html">내 카드 컬렉션</a>');}else document.getElementById('f2').innerHTML='Official tourism info: <a href="https://english.visitkorea.or.kr">VisitKorea</a> · Travel hotline 1330 (from Korea) · <a href="/deals/">Deals for visitors</a> · <a href="/quest/collection.html">My card collection</a>';
  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));
  if(state.id)drawSpots(state.id,state.spot);else drawCities();render();{const td=document.getElementById('trip');if(td&&!td.hidden)renderTrip();}const tb=document.getElementById('tripbtn');if(tb)tb.firstChild.textContent=LANG==='ko'?'내 동선 ':'My trip ';
  {const K=LANG==='ko';const ft=document.querySelectorAll('.futtog button');if(ft[0]){ft[0].textContent=K?'현재':'Now';ft[1].textContent=K?'2030 한국':'Korea 2030';}

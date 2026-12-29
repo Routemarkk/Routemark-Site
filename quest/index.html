@@ -108,7 +108,7 @@ function home(){
       <li><b>1</b><span>${T('Pick a route and visit each stop. Check in with your location or a live photo.','코스를 골라 장소마다 방문해요. 위치 확인이나 현장 사진으로 도장을 받아요.')}</span></li>
       <li><b>2</b><span>${T('Eat, shop or stay in town and keep the same-day receipts from local places (pilot example: 2 receipts, ₩20,000 in total).','동네 식당·카페·시장·숙소에서 쓰고 당일 영수증을 챙겨요 (시범 예시: 2장, 합계 2만 원).')}</span></li>
       <li><b>3</b><span>${T('At the tourist information center, scan the desk QR and show your pass and receipts to staff. The local government gives you its numbered city card. Visitors from Korea and abroad are all welcome.','관광안내소에서 안내 화면 QR을 찍고, 완주 화면과 영수증을 직원에게 보여 주면 지자체가 번호가 새겨진 도시 카드를 드려요. 한국인도 외국인도 누구나 참여할 수 있어요.')}</span></li>
-    </ul><p><a href="card.html">🎴 ${T('The Modern Mapae: what the city card is for','현대판 마패: 도시 카드로 무엇을 하나요')} →</a></p><p><a href="me.html">🗺 ${T('My Korea: regions I’ve visited','나의 한국 여행: 내가 다녀온 지역')} →</a></p></div>
+    </ul><p><a href="card.html">🎴 ${T('The Modern Mapae: what the city card is for','현대판 마패: 도시 카드로 무엇을 하나요')} →</a></p><p><a href="me.html">🗺 ${T('My Korea: regions I’ve visited','나의 한국 여행: 내가 다녀온 지역')} →</a></p><p><a href="collection.html">🃏 ${T('My card collection','내 카드 컬렉션')} →</a></p></div>
     ${Object.entries(C).map(([id, c]) => { const s = Store.load(id), n = c.steps.filter(x => s.p[x.id]).length; return `
       <div class="card"><span class="tag">${T('Sample route','예시 코스')}</span>
         <h2 style="margin-top:8px">${esc(P(c.title))}</h2><p class="mute">${esc(P(c.region))}</p><p>${esc(P(c.blurb))}</p>
