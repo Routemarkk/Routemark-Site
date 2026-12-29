@@ -4,7 +4,7 @@
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright');
 const ROOT=path.resolve(__dirname,'..'),SITE='https://routemark.kr';
 const src=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
-const hook='\nwindow.__DF=()=>({R,SPOTS,STAY,SD,SK,META,T,PROJ,SIG,GOVD,GOVID,GOVTOUR,order,REG,SPOTSIG,I18N,SDKO,MKO,STAYKO,PROJKO,PROJKO2,XKO,GL,ST});\n';
+const hook='\nwindow.__DF=()=>({R,SPOTS,STAY,SD,SK,META,T,PROJ,SIG,GOVD,GOVID,GOVTOUR,order,REG,SPOTSIG,I18N,SDKO,MKO,STAYKO,PROJKO,PROJKO2,XKO,GL,ST,KT});\n';
 const at=src.indexOf('\nconst order=');const end=src.indexOf('\n',at+1);
 if(at<0)throw new Error('order not found');
 const patched=src.slice(0,end)+hook+src.slice(end);
@@ -16,6 +16,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const enc=encodeURIComponent;
 const FEST=require('./festivals-data.js');
 const FD=require('./festival-details.js');
+const TD=Object.assign({},require('./town-details-1.js'),require('./town-details-2.js'));
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const festSearch=f=>'https://www.google.com/search?q='+enc(f.ko+' 2027');
 const KOS={gyeonggi:'경기',gangwon:'강원','north-chungcheong':'충북','south-chungcheong':'충남','north-jeolla':'전북','south-jeolla':'전남','north-gyeongsang':'경북','south-gyeongsang':'경남',jeju:'제주',seoul:'서울',busan:'부산',daegu:'대구',incheon:'인천',gwangju:'광주',daejeon:'대전',ulsan:'울산',sejong:'세종','ulleung-dokdo':'울릉·독도'};
@@ -56,7 +57,7 @@ const festLi=(f,withRegion)=>`<li><b>${BI(esc(f.en)+` <span class="ko">${esc(f.k
   const RK=(REG[id]&&REG[id].ko)||[],nk=RK[0]||r.ko,TK=(I18N.ko&&I18N.ko.T)||{},SG=(SPOTSIG.ko&&SPOTSIG.ko[id])||[];
   const townKo=x=>{const t=(SPOTS[id]||[]).find(s=>s[0]===x);return t?t[1]:(x==='Gwangju'&&id==='gwangju'?'광주':LOCKO[x]||x);};
   const sights=(r.see||[]).map(s=>`<li><b>${BI(esc(s)+(SK[s]?` <span class="ko">${esc(SK[s])}</span>`:''),esc(SK[s]||s))}</b>${SD[s]?`<p>${BI(esc(SD[s]),esc(SDKO[s]||SD[s]))}</p>`:''}</li>`).join('');
-  const towns=(SPOTS[id]||[]).map((s,i)=>`<li><b>${BI(esc(s[0])+` <span class="ko">${esc(s[1])}</span>`,esc(s[1]))}</b><p>${BI(esc(s[2]),esc(SG[i]||s[2]))}</p></li>`).join('');
+  const towns=(SPOTS[id]||[]).map((s,i)=>`<li><b>${(t=>t?`<a href="/${id}/${t.slug}/">`:'')(TD[s[0]]&&TD[s[0]].r===id&&TD[s[0]])}${BI(esc(s[0])+` <span class="ko">${esc(s[1])}</span>`,esc(s[1]))}${TD[s[0]]&&TD[s[0]].r===id?` →</a>`:''}</b><p>${BI(esc(s[2]),esc(SG[i]||s[2]))}</p></li>`).join('');
   const eat=(r.eat||[]).map(e=>{const m=META[e[1]]||[];return `<li><a href="${GM(e[1]+' '+ck(id))}" rel="noopener" target="_blank"><b>${BI(esc(e[0]),esc(e[1]))}</b></a>${BI(` <span class="ko">${esc(e[1])}</span>`,'')}<small>${BI(esc(e[2])+(m[0]&&T[m[0]]?' · '+esc(T[m[0]]):''),esc(townKo(e[2]))+(m[0]&&(TK[m[0]]||T[m[0]])?' · '+esc(TK[m[0]]||T[m[0]]):''))}</small><p>${BI(esc(m[1]||e[3]||''),esc(MKO[e[1]]||m[1]||e[3]||''))}</p><a href="${NV(e[1]+' '+ck(id))}" rel="noopener" target="_blank" style="font-size:13px">${BI('Naver Map','네이버 지도')}</a></li>`;}).join('');
   const stays=(STAY[id]||[]).map(a=>{const k=STAYKO[a[0]]||[a[0],a[1]];return `<li><a href="${BK(a[0]+', '+q)}" rel="noopener sponsored" target="_blank"><b>${BI(esc(a[0]),esc(k[0]))}</b><span>${BI(esc(a[1]),esc(k[1]))}</span><i>${BI('Find hotels','숙소 찾기')} ↗</i></a></li>`;}).join('');
   const proj=(PROJ[id]||[]).map(x=>{const k=PROJKO[x[0]];const tx=(i,v)=>k?(PROJKO2[v]||k[i]):v;return `<li><b>${BI(esc(x[0]),esc(k?k[0]:x[0]))}</b><small>${BI(esc(x[1])+' · '+esc(x[3]),esc(tx(1,x[1]))+' · '+esc(tx(3,x[3])))}</small><p>${BI(esc(x[2]),esc(tx(2,x[2])))}</p></li>`;}).join('');
@@ -282,8 +283,80 @@ ${money}
 </html>
 `;
    fs.mkdirSync(path.join(ROOT,'festivals',x.slug),{recursive:true});fs.writeFileSync(path.join(ROOT,'festivals',x.slug,'index.html'),html);festPages.push(url);}}
+
+ // Town guide pages (/<region>/<town>/) for towns with written content in tools/town-details-*.js
+ const townPages=[];
+ {const any=fs.readFileSync(path.join(ROOT,order[0],'index.html'),'utf8');
+  const css=(any.match(/<style>[\s\S]*?<\/style>/)||[''])[0];
+  const TK=(I18N.ko&&I18N.ko.T)||{};
+  const KTXT=new Set();for(const k of (D.KT||[]))for(const t of (k[3]||[]))KTXT.add(t[0]);
+  for(const [tn,x] of Object.entries(TD)){const id=x.r,sp=(SPOTS[id]||[]).find(s=>s[0]===tn);if(!sp)throw new Error('town not in SPOTS: '+tn);
+   const i=(SPOTS[id]||[]).indexOf(sp),SG=(SPOTSIG.ko&&SPOTSIG.ko[id])||[],tk=sp[1],rn=name(id),rk=KOS[id]||rn,nk=((REG[id]&&REG[id].ko)||[])[0]||R[id].ko;
+   const url=`${SITE}/${id}/${x.slug}/`;
+   const title=`${tn}, Korea travel guide: things to do, food & getting there | Routemark Korea`;
+   const koTitle=`${tk} 여행 가이드: 볼거리, 먹거리, 가는 법 | 루트마크 코리아`;
+   const desc=x.intro.slice(0,158).replace(/\s+\S*$/,'')+'…';
+   const eats=(R[id].eat||[]).filter(e=>e[2]===tn).map(e=>{const m=META[e[1]]||[];return `<li><a href="${GM(e[1]+' '+R[id].ko)}" rel="noopener" target="_blank"><b>${BI(esc(e[0]),esc(e[1]))}</b></a>${BI(` <span class="ko">${esc(e[1])}</span>`,'')}<small>${BI(m[0]&&T[m[0]]?esc(T[m[0]]):'',m[0]&&(TK[m[0]]||T[m[0]])?esc(TK[m[0]]||T[m[0]]):'')}</small><p>${BI(esc(m[1]||e[3]||''),esc(MKO[e[1]]||m[1]||e[3]||''))}</p><a href="${NV(e[1]+' '+R[id].ko)}" rel="noopener" target="_blank" style="font-size:13px">${BI('Naver Map','네이버 지도')}</a></li>`;}).join('');
+   const fests=FEST.list.filter(f=>f.r===id&&(f.town===tn||f.town.includes('('+tn+')'))).map(f=>`<li><b>${FD[f.ko]?`<a href="/festivals/${FD[f.ko].slug}/">`:''}${BI(esc(f.en),esc(f.ko))}${FD[f.ko]?' →</a>':''}</b><small>${f.status==='confirmed'?BI('<span class="ok">2027 dates confirmed</span>','<span class="ok">2027 날짜 확정</span>'):BI('<span class="tba">Expected</span>','<span class="tba">예상</span>')} ${BI(esc(f.when),esc(f.whenKo||f.when))}</small><p>${BI(esc(f.d),esc(f.dKo||f.d))}</p></li>`).join('');
+   const ktx=x.rail!==undefined?x.rail:KTXT.has(tn);
+   const see=x.see.map(([a,ak,d,dk])=>`<li><b>${BI(esc(a)+` <span class="ko">${esc(ak)}</span>`,esc(ak))}</b><p>${BI(esc(d),esc(dk))}</p><a href="${GM(ak+' '+tk)}" rel="noopener" target="_blank" style="font-size:13px">Google Maps</a> · <a href="${NV(ak)}" rel="noopener" target="_blank" style="font-size:13px">${BI('Naver Map','네이버 지도')}</a></li>`).join('');
+   const dish=x.dish.map(([a,ak,d,dk])=>`<li><b>${BI(esc(a)+` <span class="ko">${esc(ak)}</span>`,esc(ak))}</b><p>${BI(esc(d),esc(dk))}</p></li>`).join('');
+   const tips=x.tips.map(([e,k])=>`<li>${BI(esc(e),esc(k))}</li>`).join('');
+   const sib=Object.entries(TD).filter(([n,y])=>y.r===id&&n!==tn).map(([n,y])=>{const z=(SPOTS[id]||[]).find(s=>s[0]===n);return `<a href="/${id}/${y.slug}/">${BI(esc(n),esc(z?z[1]:n))}</a>`;}).join('');
+   const ld=[{"@context":"https://schema.org","@type":"TouristDestination","name":`${tn}, South Korea`,"alternateName":tk,"description":x.intro,"url":url,"geo":{"@type":"GeoCoordinates","latitude":sp[3],"longitude":sp[4]},"containedInPlace":{"@type":"AdministrativeArea","name":rn+', South Korea',"url":`${SITE}/${id}/`},"includesAttraction":x.see.map(a=>({"@type":"TouristAttraction","name":a[0],"alternateName":a[1]}))},
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Korea","item":SITE+'/'},{"@type":"ListItem","position":2,"name":rn,"item":`${SITE}/${id}/`},{"@type":"ListItem","position":3,"name":tn,"item":url}]}];
+   const html=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${esc(tn)} travel guide · Routemark Korea">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}/og.png">
+<meta name="theme-color" content="#081243">
+${icon}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
+${css}
+</head>
+<body>
+<header><div class="w"><a class="logo" href="/">Routemark<span>Korea</span></a><div class="hdr-r">${LT}<a class="btn b2" href="/#${id}">${BI('Open the map','지도 열기')}</a></div></div></header>
+<div class="hero"><div class="w">
+<div class="crumb"><a href="/">${BI('Korea','한국')}</a> › <a href="/${id}/">${BI(esc(rn),esc(nk))}</a> › ${BI(esc(tn),esc(tk))}</div>
+<h1>${BI(`${esc(tn)}<span class="ko">${esc(tk)}</span>`,esc(tk))}</h1>
+<span class="sig">${BI(esc(sp[2]),esc(SG[i]||sp[2]))}</span>
+<p>${BI(esc(x.intro),esc(x.introKo))}</p>
+<a class="btn b1" href="${BK(tn+', South Korea')}" rel="noopener sponsored" target="_blank">${BI(`Hotels in ${esc(tn)}`,`${esc(tk)} 숙소`)} ↗</a><a class="btn b2" href="/${id}/">${BI(`${esc(rn)} travel guide`,`${esc(nk)} 여행 가이드`)}</a>
+</div></div>
+<main class="w">
+<section><h2>${BI(`Things to do in ${esc(tn)}`,`${esc(tk)} 볼거리`)}</h2><ul class="l">${see}</ul><p><a class="btn" style="background:var(--card)" href="${KL(tn+' Korea')}" rel="noopener sponsored" target="_blank">${BI(`Tours &amp; tickets in ${esc(tn)}`,`${esc(tk)} 투어·입장권`)} ↗</a></p></section>
+<section><h2>${BI(`What to eat in ${esc(tn)}`,`${esc(tk)} 먹거리`)}</h2><ul class="l">${dish}</ul>${eats?`<h3>${BI('Places to try','가 볼 만한 식당')}</h3><ul class="l">${eats}</ul>`:''}</section>
+${fests?`<section><h2>${BI(`Festivals in ${esc(tn)}`,`${esc(tk)} 축제`)}</h2><ul class="l">${fests}</ul><p><a href="/festivals/">${BI('See the full 2027 festival calendar','2027 축제 달력 전체 보기')} →</a></p></section>`:''}
+<section><h2>${BI(`Getting to ${esc(tn)}`,`${esc(tk)} 가는 법`)}</h2><p>${BI(esc(x.go),esc(x.goKo))}</p>${ktx?`<p><a class="btn" style="background:var(--blue);color:#fff" href="https://www.letskorail.com/ebizbf/EbizbfForeign_pr16100.do?gubun=1" rel="noopener" target="_blank">${BI('Book KTX / trains (Korail)','기차 예매 (코레일)')} ↗</a></p>`:''}</section>
+<section><h2>${BI('Tips','알아 두면 좋은 점')}</h2><ul>${tips}</ul></section>
+<section><h2>${BI(`More of ${esc(rn)}`,`${esc(nk)} 더 보기`)}</h2><nav class="others"><a href="/${id}/">${BI(`${esc(rn)} guide`,`${esc(nk)} 가이드`)}</a>${sib}<a href="/festivals/">${BI('Festivals 2027','2027 축제')}</a></nav></section>
+<section class="partner"><h2>${BI(`Represent ${esc(tn)}?`,`${esc(tk)} 담당자이신가요?`)}</h2><p>${BI(`Feature ${esc(tn)}’s sights, local products and projects in clear English, with Shorts on Routemark’s channels.`,`${esc(tk)}의 명소, 특산품, 사업을 쉬운 영어와 루트마크 쇼츠로 해외에 소개해요.`)}</p><a class="btn" href="/advertise/">${BI('See partnership options','제휴 안내 보기')}</a></section>
+</main>
+<footer><div class="w">© 2026 Routemark Korea · <a href="mailto:info@routemark.kr">info@routemark.kr</a><br>${BI('Travel times are typical and can change; check before you travel. Some booking links are affiliate links: we may earn a commission at no extra cost to you. Info checked December 2026.','이동 시간은 보통 기준이며 바뀔 수 있으니 출발 전 확인하세요. 일부 예약 링크는 제휴 링크로, 추가 비용 없이 루트마크에 수수료가 지급될 수 있어요. 2026년 12월 확인.')}</div></footer>
+${langJS(koTitle)}
+<script>window.RM_TOWN=${JSON.stringify([tn,sp[3],sp[4]])};</script>
+${money}
+</body>
+</html>
+`;
+   fs.mkdirSync(path.join(ROOT,id,x.slug),{recursive:true});fs.writeFileSync(path.join(ROOT,id,x.slug,'index.html'),html);townPages.push(url);}}
  const today=new Date().toISOString().slice(0,10);
- const urls=[SITE+'/'].concat(pages.map(id=>`${SITE}/${id}/`)).concat([SITE+'/festivals/']).concat(festPages).concat([SITE+'/quest/',SITE+'/advertise/',SITE+'/privacy/']);
+ const urls=[SITE+'/'].concat(pages.map(id=>`${SITE}/${id}/`)).concat(townPages).concat([SITE+'/festivals/']).concat(festPages).concat([SITE+'/quest/',SITE+'/advertise/',SITE+'/privacy/']);
  fs.writeFileSync(path.join(ROOT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
  console.log('built',pages.length,'region pages');
 })().catch(e=>{console.error(e);process.exit(1);});
