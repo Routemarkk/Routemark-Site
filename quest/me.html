@@ -106,7 +106,11 @@ document.addEventListener('click', async e => {
 });
 
 async function refresh(){
-  try { user = await RA.user(); if (user) { await RA.sync(C, local); acct = await RA.mine(); } }
+  try { user = await RA.user();
+    // Came here only to sign in from another page (for example /reviews/): go back there.
+    if (user) { let n = null; try { n = localStorage.getItem('rm_next'); localStorage.removeItem('rm_next'); } catch (e) {}
+      if (n && /^\/[a-z0-9\/-]*(\?[a-z0-9=&-]*)?(#[a-z]*)?$/i.test(n) && !n.startsWith('//')) { location.replace(n); return; } }
+    if (user) { await RA.sync(C, local); acct = await RA.mine(); } }
   catch (e) { msg = T('Could not reach your account right now. Showing this phone’s visits.','지금은 계정에 연결할 수 없어 이 휴대폰 기록만 보여 드려요.'); }
   render();
 }

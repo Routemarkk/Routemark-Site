@@ -59,5 +59,5 @@ window.RA = (function () {
     const { error } = await c.rpc('delete_my_account'); if (error) throw error;
     await c.auth.signOut();
   }
-  return { enabled, user, signIn, signOut, sync, mine, deleteMe, onChange: async f => { const c = await load(); if (c) c.auth.onAuthStateChange(() => f()); } };
+  return { enabled, client: load, user, signIn, signOut, sync, mine, deleteMe, onChange: async f => { const c = await load(); if (c) c.auth.onAuthStateChange(() => f()); } };
 })();
