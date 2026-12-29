@@ -18,6 +18,7 @@ const FEST=require('./festivals-data.js');
 const FD=require('./festival-details.js');
 const TD=Object.assign({},require('./town-details-1.js'),require('./town-details-2.js'),require('./town-details-3.js'));
 // Official tourism data (tools/tourapi-import.js). Optional: pages build without it.
+const {eatBlock,EATCSS,EATJS}=require('./eat-list.js');
 const TA=(()=>{try{return JSON.parse(fs.readFileSync(path.join(__dirname,'tourapi-data.json'),'utf8')).towns||{};}catch(e){return {};}})();
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const festSearch=f=>'https://www.google.com/search?q='+enc(f.ko+' 2027');
@@ -61,6 +62,10 @@ const festLi=(f,withRegion)=>`<li><b>${BI(esc(f.en)+` <span class="ko">${esc(f.k
   const sights=(r.see||[]).map(s=>`<li><b>${BI(esc(s)+(SK[s]?` <span class="ko">${esc(SK[s])}</span>`:''),esc(SK[s]||s))}</b>${SD[s]?`<p>${BI(esc(SD[s]),esc(SDKO[s]||SD[s]))}</p>`:''}</li>`).join('');
   const towns=(SPOTS[id]||[]).map((s,i)=>`<li><b>${(t=>t?`<a href="/${id}/${t.slug}/">`:'')(TD[s[0]]&&TD[s[0]].r===id&&TD[s[0]])}${BI(esc(s[0])+` <span class="ko">${esc(s[1])}</span>`,esc(s[1]))}${TD[s[0]]&&TD[s[0]].r===id?` →</a>`:''}</b><p>${BI(esc(s[2]),esc(SG[i]||s[2]))}</p></li>`).join('');
   const eat=(r.eat||[]).map(e=>{const m=META[e[1]]||[];return `<li><a href="${GM(e[1]+' '+ck(id))}" rel="noopener" target="_blank"><b>${BI(esc(e[0]),esc(e[1]))}</b></a>${BI(` <span class="ko">${esc(e[1])}</span>`,'')}<small>${BI(esc(e[2])+(m[0]&&T[m[0]]?' · '+esc(T[m[0]]):''),esc(townKo(e[2]))+(m[0]&&(TK[m[0]]||T[m[0]])?' · '+esc(TK[m[0]]||T[m[0]]):''))}</small><p>${BI(esc(m[1]||e[3]||''),esc(MKO[e[1]]||m[1]||e[3]||''))}</p><a href="${NV(e[1]+' '+ck(id))}" rel="noopener" target="_blank" style="font-size:13px">${BI('Naver Map','네이버 지도')}</a></li>`;}).join('');
+  // Restaurants across the region from official tourism data, taking turns town by town for variety
+  const rl=(SPOTS[id]||[]).map(s=>((TA[id+'|'+s[0]]||{}).eat||[]).map(x=>Object.assign({},x,{town:s[0],townKo:s[1]})));const rmix=[];
+  for(let i=0;rl.some(a=>a[i]);i++)for(const a of rl)if(a[i])rmix.push(a[i]);
+  const regionEat=eatBlock(rmix,{id:'eat-'+id,GM,NV,nearKo:ck(id),max:80});
   const stays=(STAY[id]||[]).map(a=>{const k=STAYKO[a[0]]||[a[0],a[1]];return `<li><a href="${BK(a[0]+', '+q)}" rel="noopener sponsored" target="_blank"><b>${BI(esc(a[0]),esc(k[0]))}</b><span>${BI(esc(a[1]),esc(k[1]))}</span><i>${BI('Find hotels','숙소 찾기')} ↗</i></a></li>`;}).join('');
   const proj=(PROJ[id]||[]).map(x=>{const k=PROJKO[x[0]];const tx=(i,v)=>k?(PROJKO2[v]||k[i]):v;return `<li><b>${BI(esc(x[0]),esc(k?k[0]:x[0]))}</b><small>${BI(esc(x[1])+' · '+esc(x[3]),esc(tx(1,x[1]))+' · '+esc(tx(3,x[3])))}</small><p>${BI(esc(x[2]),esc(tx(2,x[2])))}</p></li>`;}).join('');
   const fest=FEST.list.filter(f=>f.r===id).sort((a,b)=>a.m-b.m).map(f=>festLi(f)).join('');
@@ -89,7 +94,7 @@ ${icon}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
-<style>${BICSS}${LTCSS}
+<style>${BICSS}${LTCSS}${EATCSS}
 :root{--ink:#0f1630;--mute:#5d6680;--line:#e4e8f2;--card:#f3f5fb;--blue:#1F3FD1;--red:#D63E28;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,"Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#eef1f8}
 a{color:var(--blue)}
@@ -132,7 +137,7 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 ${towns?`<section><h2>${BI(`Towns to know in ${esc(n)}`,`${esc(nk)}의 주요 동네`)}</h2><ul class="l">${towns}</ul></section>`:''}
 <section><h2>${BI('Top things to see','꼭 가 볼 곳')}</h2><ul class="l">${sights}</ul>${(r.do||[]).length?`<h3>${BI('Don’t miss','놓치지 마세요')}</h3><ul>${r.do.map(d=>`<li>${BI(esc(d),esc(XKO[d]||d))}</li>`).join('')}</ul>`:''}<p><a class="btn" style="background:var(--card)" href="${KL(r.q)}" rel="noopener sponsored" target="_blank">${BI(`Tours &amp; tickets in ${esc(n)}`,`${esc(nk)} 투어·입장권`)} ↗</a></p></section>
 ${fest?`<section id="festivals"><h2>${BI(`Festivals in ${esc(n)} (2027)`,`${esc(nk)} 축제 (2027)`)}</h2><ul class="l">${fest}</ul><p class="ko" style="font-size:13px">${BI('“Expected” means the 2027 dates are not announced yet; timing is based on past years. <a href="/festivals/">See the full 2027 festival calendar</a>','“예상”은 2027년 날짜가 아직 발표되지 않아 예년 시기를 보여 준다는 뜻이에요. <a href="/festivals/">2027 전국 축제 달력 보기</a>')}</p></section>`:''}
-<section><h2>${BI(`What to eat in ${esc(n)}`,`${esc(nk)} 먹거리`)}</h2>${(r.food||[]).length?`<p>${BI(`<b>Local specialties:</b> ${r.food.map(esc).join(' · ')}`,`<b>지역 명물:</b> ${r.food.map(x=>esc(XKO[x]||x)).join(' · ')}`)}</p>`:''}${eat?`<ul class="l">${eat}</ul><p class="ko" style="font-size:14px">${BI('Names open Google Maps. Use Naver Map for walking and driving directions in Korea.','이름을 누르면 구글 지도가 열려요. 한국 안에서 걷기·운전 길찾기는 네이버 지도를 쓰세요.')}</p>`:''}</section>
+<section><h2>${BI(`What to eat in ${esc(n)}`,`${esc(nk)} 먹거리`)}</h2>${(r.food||[]).length?`<p>${BI(`<b>Local specialties:</b> ${r.food.map(esc).join(' · ')}`,`<b>지역 명물:</b> ${r.food.map(x=>esc(XKO[x]||x)).join(' · ')}`)}</p>`:''}${eat?`<ul class="l">${eat}</ul><p class="ko" style="font-size:14px">${BI('Names open Google Maps. Use Naver Map for walking and driving directions in Korea.','이름을 누르면 구글 지도가 열려요. 한국 안에서 걷기·운전 길찾기는 네이버 지도를 쓰세요.')}</p>`:''}${regionEat?`<h3>${BI(`More places to eat across ${esc(n)}`,`${esc(nk)} 곳곳의 식당`)}</h3>${regionEat}<p class="ko" style="font-size:12px">${BI('Source: Korea Tourism Organization (TourAPI)','출처: 한국관광공사(TourAPI)')}</p>`:''}</section>
 <section><h2>${BI(`Where to stay in ${esc(n)}`,`${esc(nk)} 숙소`)}</h2><p>${BI(esc(r.stay||''),esc(RK[4]||r.stay||''))}</p>${stays?`<div class="grid stay">${stays}</div>`:''}<p class="otas"><a href="${BK(q)}" rel="noopener sponsored" target="_blank">Booking.com</a><a href="https://www.expedia.com/Hotel-Search?destination=${enc(q)}" rel="noopener sponsored" target="_blank">Expedia</a><a href="https://www.hotels.com/Hotel-Search?destination=${enc(q)}" rel="noopener sponsored" target="_blank">Hotels.com</a></p></section>
 <section><h2>${BI(`Getting to ${esc(n)}`,`${esc(nk)} 가는 법`)}</h2><p>${BI(esc(r.go||''),esc(RK[3]||r.go||''))}</p><p><a class="btn" style="background:var(--blue);color:#fff" href="${ktx[1]}" rel="noopener" target="_blank">${BI(ktx[0],ktx[2])} ↗</a></p></section>
 <section><h2>${BI('Before you go','떠나기 전에')}</h2><div class="grid kit">
@@ -149,6 +154,7 @@ ${g?`<section><h2>${BI('Official info',GLK[0])}</h2><dl class="facts"><div><dt>$
 </main>
 <footer><div class="w">© 2026 Routemark Korea · <a href="mailto:info@routemark.kr">info@routemark.kr</a><br>${BI('Some booking links are affiliate links: we may earn a commission at no extra cost to you. Bookings are made on the partner’s site. Info checked December 2026; confirm details before you travel.','일부 예약 링크는 제휴 링크로, 추가 비용 없이 루트마크에 수수료가 지급될 수 있어요. 예약은 제휴사 사이트에서 이뤄져요. 2026년 12월 확인 정보이니 떠나기 전에 다시 확인하세요.')}</div></footer>
 ${langJS(`${esc(nk)} 여행 가이드: 먹거리, 볼거리, 숙소 | 루트마크 코리아`)}
+${regionEat?EATJS:''}
 ${money}
 </body>
 </html>
@@ -324,7 +330,7 @@ ${money}
    const more=(a,hEn,hKo)=>{const en=a.filter(o=>o.en).slice(0,8),ko=a.slice(0,8);if(!ko.length)return '';
     return (en.length?`<h3 class="xe">${hEn}</h3><ul class="l xe">${en.map(liEn).join('')}</ul>`:'')+`<h3 class="xk" lang="ko">${hKo}</h3><ul class="l xk" lang="ko">${ko.map(liKo).join('')}</ul>`;};
    const moreSee=more(enFirst((ta.see||[]).filter(o=>!isKnown(o.ko))),'More places nearby','주변 다른 볼거리');
-   const moreEat=more(enFirst(ta.eat||[]),'More restaurants nearby','주변 다른 식당');
+   const moreEat=eatBlock(ta.eat||[],{id:'eat-town',GM,NV,nearKo:tk,max:60});
    // "Near this town": the 4 closest other town guides by straight-line distance, any region
    const km=(a,b,c,d)=>{const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(h));};
    const near=Object.entries(TD).filter(([n])=>n!==tn).map(([n,y])=>{const z=(SPOTS[y.r]||[]).find(s=>s[0]===n);return z&&z[3]?{n,y,z,d:km(sp[3],sp[4],z[3],z[4])}:null;}).filter(Boolean).sort((a,b)=>a.d-b.d).slice(0,4)
@@ -355,7 +361,7 @@ ${icon}
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 ${css}
-<style>.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.gal figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#e8ebf5}.gal figcaption{font-size:13px;margin-top:4px}ol.route{padding-left:22px}ol.route li{margin:8px 0}</style>
+<style>${EATCSS}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.gal figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;background:#e8ebf5}.gal figcaption{font-size:13px;margin-top:4px}ol.route{padding-left:22px}ol.route li{margin:8px 0}</style>
 </head>
 <body>
 <header><div class="w"><a class="logo" href="/">Routemark<span>Korea</span></a><div class="hdr-r">${LT}<a class="btn b2" href="/#${id}">${BI('Open the map','지도 열기')}</a></div></div></header>
@@ -369,7 +375,7 @@ ${css}
 <main class="w">
 ${gal?`<section><h2>${BI(`${esc(tn)} in photos`,`사진으로 보는 ${esc(tk)}`)}</h2><div class="gal">${gal}</div><p class="ko" style="font-size:12px">${TAC}</p></section>`:''}
 <section><h2>${BI(`Things to do in ${esc(tn)}`,`${esc(tk)} 볼거리`)}</h2><ul class="l">${see}</ul>${moreSee}<p><a class="btn" style="background:var(--card)" href="${KL(tn+' Korea')}" rel="noopener sponsored" target="_blank">${BI(`Tours &amp; tickets in ${esc(tn)}`,`${esc(tk)} 투어·입장권`)} ↗</a></p></section>
-<section><h2>${BI(`What to eat in ${esc(tn)}`,`${esc(tk)} 먹거리`)}</h2><ul class="l">${dish}</ul>${eats?`<h3>${BI('Places to try','가 볼 만한 식당')}</h3><ul class="l">${eats}</ul>`:''}${moreEat?`${moreEat}<p class="ko" style="font-size:12px">${TAC}</p>`:''}</section>
+<section><h2>${BI(`What to eat in ${esc(tn)}`,`${esc(tk)} 먹거리`)}</h2><ul class="l">${dish}</ul>${eats?`<h3>${BI('Places to try','가 볼 만한 식당')}</h3><ul class="l">${eats}</ul>`:''}${moreEat?`<h3>${BI('More restaurants and cafés nearby','주변 식당·카페 더 보기')}</h3>${moreEat}<p class="ko" style="font-size:12px">${TAC}</p>`:''}</section>
 ${route?`<section><h2>${BI(`Half a day in ${esc(tn)}`,`${esc(tk)} 반나절 코스`)}</h2><p class="ko" style="font-size:13px">${BI('In walking order. Allow about 4 hours.','걷는 순서대로예요. 약 4시간 잡으세요.')}</p><ol class="route">${route}</ol></section>`:''}
 ${fests?`<section><h2>${BI(`Festivals in ${esc(tn)}`,`${esc(tk)} 축제`)}</h2><ul class="l">${fests}</ul><p><a href="/festivals/">${BI('See the full 2027 festival calendar','2027 축제 달력 전체 보기')} →</a></p></section>`:''}
 <section><h2>${BI(`Getting to ${esc(tn)}`,`${esc(tk)} 가는 법`)}</h2><p>${BI(esc(x.go),esc(x.goKo))}</p>${ktx?`<p><a class="btn" style="background:var(--blue);color:#fff" href="https://www.letskorail.com/ebizbf/EbizbfForeign_pr16100.do?gubun=1" rel="noopener" target="_blank">${BI('Book KTX / trains (Korail)','기차 예매 (코레일)')} ↗</a></p>`:''}</section>
@@ -381,6 +387,7 @@ ${near?`<section><h2>${BI(`Near ${esc(tn)}`,`${esc(tk)} 근처`)}</h2><p class="
 <footer><div class="w">© 2026 Routemark Korea · <a href="mailto:info@routemark.kr">info@routemark.kr</a><br>${BI('Travel times are typical and can change; check before you travel. Some booking links are affiliate links: we may earn a commission at no extra cost to you. Info checked December 2026.','이동 시간은 보통 기준이며 바뀔 수 있으니 출발 전 확인하세요. 일부 예약 링크는 제휴 링크로, 추가 비용 없이 루트마크에 수수료가 지급될 수 있어요. 2026년 12월 확인.')}</div></footer>
 ${langJS(koTitle)}
 <script>window.RM_TOWN=${JSON.stringify([tn,sp[3],sp[4]])};</script>
+${moreEat?EATJS:''}
 ${money}
 </body>
 </html>
