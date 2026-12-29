@@ -312,12 +312,19 @@ ${money}
    const ta=TA[id+'|'+tn]||{},TAC=BI('Photos and places: Korea Tourism Organization (TourAPI), KOGL Type 1','사진·장소 출처: 한국관광공사(TourAPI), 공공누리 제1유형');
    const known=x.see.map(a=>a[1].replace(/\s/g,''));
    const isKnown=n=>{const c=n.replace(/\s|\(.*?\)/g,'');return known.some(k=>c.includes(k)||k.includes(c));};
-   const pics=(ta.see||[]).filter(o=>o.img).slice(0,6);
+   // Places with an official English name first, so both languages read well
+   const enFirst=a=>a.slice().sort((p,q)=>(q.en?1:0)-(p.en?1:0));
+   const pics=enFirst((ta.see||[]).filter(o=>o.img)).slice(0,6);
    const heroImg=pics[0];
    const gal=pics.map(o=>`<figure><img src="${esc(o.img)}" alt="${esc(o.en||o.ko)}" loading="lazy" width="400" height="300"><figcaption>${BI(esc(o.en||o.ko),esc(o.ko))}</figcaption></figure>`).join('');
    const placeLi=o=>`<li><b>${BI(esc(o.en||o.ko)+(o.en?` <span class="ko">${esc(o.ko)}</span>`:''),esc(o.ko))}</b><small>${BI(esc(o.addrEn||o.addr),esc(o.addr))}</small><a href="${GM(o.ko+' '+tk)}" rel="noopener" target="_blank" style="font-size:13px">Google Maps</a> · <a href="${NV(o.ko)}" rel="noopener" target="_blank" style="font-size:13px">${BI('Naver Map','네이버 지도')}</a></li>`;
-   const moreSee=(ta.see||[]).filter(o=>!isKnown(o.ko)).slice(0,8).map(placeLi).join('');
-   const moreEat=(ta.eat||[]).slice(0,8).map(placeLi).join('');
+   // English view lists only places that have an official English name; Korean view lists all
+   const liEn=o=>`<li><b>${esc(o.en)} <span class="ko">${esc(o.ko)}</span></b><small>${esc(o.addrEn||o.addr)}</small><a href="${GM(o.ko+' '+tk)}" rel="noopener" target="_blank" style="font-size:13px">Google Maps</a> · <a href="${NV(o.ko)}" rel="noopener" target="_blank" style="font-size:13px">Naver Map</a></li>`;
+   const liKo=o=>`<li><b>${esc(o.ko)}</b><small>${esc(o.addr)}</small><a href="${GM(o.ko+' '+tk)}" rel="noopener" target="_blank" style="font-size:13px">Google Maps</a> · <a href="${NV(o.ko)}" rel="noopener" target="_blank" style="font-size:13px">네이버 지도</a></li>`;
+   const more=(a,hEn,hKo)=>{const en=a.filter(o=>o.en).slice(0,8),ko=a.slice(0,8);if(!ko.length)return '';
+    return (en.length?`<h3 class="xe">${hEn}</h3><ul class="l xe">${en.map(liEn).join('')}</ul>`:'')+`<h3 class="xk" lang="ko">${hKo}</h3><ul class="l xk" lang="ko">${ko.map(liKo).join('')}</ul>`;};
+   const moreSee=more(enFirst((ta.see||[]).filter(o=>!isKnown(o.ko))),'More places nearby','주변 다른 볼거리');
+   const moreEat=more(enFirst(ta.eat||[]),'More restaurants nearby','주변 다른 식당');
    // "Near this town": the 4 closest other town guides by straight-line distance, any region
    const km=(a,b,c,d)=>{const r=Math.PI/180,h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(h));};
    const near=Object.entries(TD).filter(([n])=>n!==tn).map(([n,y])=>{const z=(SPOTS[y.r]||[]).find(s=>s[0]===n);return z&&z[3]?{n,y,z,d:km(sp[3],sp[4],z[3],z[4])}:null;}).filter(Boolean).sort((a,b)=>a.d-b.d).slice(0,4)
@@ -361,8 +368,8 @@ ${css}
 </div></div>
 <main class="w">
 ${gal?`<section><h2>${BI(`${esc(tn)} in photos`,`사진으로 보는 ${esc(tk)}`)}</h2><div class="gal">${gal}</div><p class="ko" style="font-size:12px">${TAC}</p></section>`:''}
-<section><h2>${BI(`Things to do in ${esc(tn)}`,`${esc(tk)} 볼거리`)}</h2><ul class="l">${see}</ul>${moreSee?`<h3>${BI('More places nearby','주변 다른 볼거리')}</h3><ul class="l">${moreSee}</ul>`:''}<p><a class="btn" style="background:var(--card)" href="${KL(tn+' Korea')}" rel="noopener sponsored" target="_blank">${BI(`Tours &amp; tickets in ${esc(tn)}`,`${esc(tk)} 투어·입장권`)} ↗</a></p></section>
-<section><h2>${BI(`What to eat in ${esc(tn)}`,`${esc(tk)} 먹거리`)}</h2><ul class="l">${dish}</ul>${eats?`<h3>${BI('Places to try','가 볼 만한 식당')}</h3><ul class="l">${eats}</ul>`:''}${moreEat?`<h3>${BI('More restaurants nearby','주변 다른 식당')}</h3><ul class="l">${moreEat}</ul><p class="ko" style="font-size:12px">${TAC}</p>`:''}</section>
+<section><h2>${BI(`Things to do in ${esc(tn)}`,`${esc(tk)} 볼거리`)}</h2><ul class="l">${see}</ul>${moreSee}<p><a class="btn" style="background:var(--card)" href="${KL(tn+' Korea')}" rel="noopener sponsored" target="_blank">${BI(`Tours &amp; tickets in ${esc(tn)}`,`${esc(tk)} 투어·입장권`)} ↗</a></p></section>
+<section><h2>${BI(`What to eat in ${esc(tn)}`,`${esc(tk)} 먹거리`)}</h2><ul class="l">${dish}</ul>${eats?`<h3>${BI('Places to try','가 볼 만한 식당')}</h3><ul class="l">${eats}</ul>`:''}${moreEat?`${moreEat}<p class="ko" style="font-size:12px">${TAC}</p>`:''}</section>
 ${route?`<section><h2>${BI(`Half a day in ${esc(tn)}`,`${esc(tk)} 반나절 코스`)}</h2><p class="ko" style="font-size:13px">${BI('In walking order. Allow about 4 hours.','걷는 순서대로예요. 약 4시간 잡으세요.')}</p><ol class="route">${route}</ol></section>`:''}
 ${fests?`<section><h2>${BI(`Festivals in ${esc(tn)}`,`${esc(tk)} 축제`)}</h2><ul class="l">${fests}</ul><p><a href="/festivals/">${BI('See the full 2027 festival calendar','2027 축제 달력 전체 보기')} →</a></p></section>`:''}
 <section><h2>${BI(`Getting to ${esc(tn)}`,`${esc(tk)} 가는 법`)}</h2><p>${BI(esc(x.go),esc(x.goKo))}</p>${ktx?`<p><a class="btn" style="background:var(--blue);color:#fff" href="https://www.letskorail.com/ebizbf/EbizbfForeign_pr16100.do?gubun=1" rel="noopener" target="_blank">${BI('Book KTX / trains (Korail)','기차 예매 (코레일)')} ↗</a></p>`:''}</section>

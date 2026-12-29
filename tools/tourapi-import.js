@@ -34,8 +34,17 @@ const TYPES=[['see',12,76],['eat',39,82],['fest',15,85]];
                                   get('EngService2','locationBasedList2',{mapX:lng,mapY:lat,radius,contentTypeId:en,arrange:'E',numOfRows:20,pageNo:1}).catch(()=>[])]);calls+=2;
    const ek=E.map(item);
    // Pair each Korean entry with the English entry at (almost) the same spot
-   t[k]=K.map(item).map(x=>{const e=ek.filter(y=>km(x.lat,x.lng,y.lat,y.lng)<0.08).sort((a,b)=>km(x.lat,x.lng,a.lat,a.lng)-km(x.lat,x.lng,b.lat,b.lng))[0];
-    return{ko:x.t,en:e?e.t:'',addr:x.addr,addrEn:e?e.addr:'',lat:x.lat,lng:x.lng,img:x.img||(e&&e.img)||'',id:x.id};});
+   // English titles usually end with the Korean name in brackets: match on that first, then on position
+   const nk=v=>v.replace(/\s|\[.*?\]|\([^()]*\)/g,'');
+   const KP=/\s*\(((?:[^()]|\([^()]*\))*[가-힣](?:[^()]|\([^()]*\))*)\)\s*$/;
+   const koIn=y=>{const m=y.t.match(KP);return m?nk(m[1]):'';};
+   const enT=y=>y.t.replace(KP,'').replace(/\s*\[.*?\]/g,'').trim();
+   const used=new Set();
+   t[k]=K.map(item).map(x=>{const c=nk(x.t);let e=ek.find(y=>koIn(y)&&koIn(y)===c)||ek.filter(y=>km(x.lat,x.lng,y.lat,y.lng)<0.15).sort((a,b)=>km(x.lat,x.lng,a.lat,a.lng)-km(x.lat,x.lng,b.lat,b.lng))[0];if(e)used.add(e.id);
+    return{ko:x.t,en:e?enT(e):'',addr:x.addr,addrEn:e?e.addr:'',lat:x.lat,lng:x.lng,img:x.img||(e&&e.img)||'',id:x.id};});
+   // English-only entries (no Korean match nearby): keep them, the Korean name comes from the brackets
+   for(const e of ek)if(!used.has(e.id)){const m=e.t.match(KP);if(!m)continue;const ko=m[1].trim();if(t[k].some(x=>x.ko.replace(/\s/g,'')===ko.replace(/\s/g,'')))continue;
+    t[k].push({ko,en:enT(e),addr:'',addrEn:e.addr,lat:e.lat,lng:e.lng,img:e.img,id:'e'+e.id});}
    await sleep(150);}
   out.towns[rid+'|'+tn]=t;console.log(rid,tn,'see',t.see.length,'eat',t.eat.length,'fest',t.fest.length,'photos',t.see.filter(x=>x.img).length);}
  fs.writeFileSync(path.join(__dirname,'tourapi-data.json'),JSON.stringify(out,null,1));
