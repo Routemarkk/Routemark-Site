@@ -98,7 +98,7 @@ async function refresh(){
   try { const u = await RA.user(); if (u) { await RA.sync(C, local); acct = await RA.mine(); } } catch (e) {}
   render();
 }
-document.getElementById('lang').onclick = () => { L = L === 'ko' ? 'en' : 'ko'; localStorage.setItem('rq_lang', L); render(); };
+document.getElementById('lang').onclick = () => { L = L === 'ko' ? 'en' : 'ko'; localStorage.setItem('rq_lang', L); localStorage.setItem('rm-lang', L); render(); };
 render(); refresh(); RA.onChange(refresh);
 })();
 </script>

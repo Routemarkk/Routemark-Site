@@ -6,7 +6,8 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Routemark Quest</title>
-<meta name="description" content="Collect stamps on a local Korean route, get checked at the tourist information center, and take home a numbered regional badge.">
+<meta name="description" content="Collect stamps on a local Korean route, get checked at the tourist information center, and take home a numbered city card.">
+<link rel="canonical" href="https://routemark.kr/quest/">
 <meta name="theme-color" content="#1F3FD1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -264,7 +265,7 @@ function foot(){
   $('#demo').onchange = e => { localStorage.setItem('rq_demo', e.target.checked ? '1' : '0'); route(); };
 }
 function setLang(){ document.documentElement.lang = L; $('#lang').textContent = L === 'ko' ? 'English' : '한국어'; foot(); }
-$('#lang').onclick = () => { L = L === 'ko' ? 'en' : 'ko'; localStorage.setItem('rq_lang', L); setLang(); route(); };
+$('#lang').onclick = () => { L = L === 'ko' ? 'en' : 'ko'; localStorage.setItem('rq_lang', L); localStorage.setItem('rm-lang', L); setLang(); route(); };
 
 let deferred = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; showInstall(); });

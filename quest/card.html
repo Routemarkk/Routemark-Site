@@ -89,7 +89,7 @@ function render(){
   </main>`;
   document.querySelector('[data-t=foot]').textContent = T('Routemark Quest is being proposed to local governments and is not open yet. Perks, partners and card details may change.','루트마크 퀘스트는 지자체에 제안 중이며 아직 시작하지 않았어요. 혜택·제휴처·카드 내용은 바뀔 수 있어요.');
 }
-document.getElementById('lang').onclick = () => { L = L === 'ko' ? 'en' : 'ko'; localStorage.setItem('rq_lang', L); render(); };
+document.getElementById('lang').onclick = () => { L = L === 'ko' ? 'en' : 'ko'; localStorage.setItem('rq_lang', L); localStorage.setItem('rm-lang', L); render(); };
 render();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
