@@ -43,8 +43,11 @@ window.RQ = (function () {
     return 2 * 6371e3 * Math.asin(Math.sqrt(h));
   }
   function lang() {
-    const s = localStorage.getItem('rq_lang');
-    if (s) return s;
+    // Same language as the main site: ?lang=, then the site's choice (rm-lang), then the older Quest-only key.
+    const q = (location.search.match(/[?&]lang=(ko|en)/) || [])[1];
+    if (q) { try { localStorage.setItem('rm-lang', q); } catch (e) {} return q; }
+    const s = localStorage.getItem('rm-lang') || localStorage.getItem('rq_lang');
+    if (s === 'ko' || s === 'en') return s;
     return (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
   }
   return { COURSES, deskCode, checkDeskCode, dist, lang, WINDOW_MS, STAFF_PIN, GPS_RADIUS_M: 300 };

@@ -16,7 +16,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const enc=encodeURIComponent;
 const FEST=require('./festivals-data.js');
 const FD=require('./festival-details.js');
-const TD=Object.assign({},require('./town-details-1.js'),require('./town-details-2.js'));
+const TD=Object.assign({},require('./town-details-1.js'),require('./town-details-2.js'),require('./town-details-3.js'));
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const festSearch=f=>'https://www.google.com/search?q='+enc(f.ko+' 2027');
 const KOS={gyeonggi:'경기',gangwon:'강원','north-chungcheong':'충북','south-chungcheong':'충남','north-jeolla':'전북','south-jeolla':'전남','north-gyeongsang':'경북','south-gyeongsang':'경남',jeju:'제주',seoul:'서울',busan:'부산',daegu:'대구',incheon:'인천',gwangju:'광주',daejeon:'대전',ulsan:'울산',sejong:'세종','ulleung-dokdo':'울릉·독도'};

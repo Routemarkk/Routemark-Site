@@ -114,7 +114,7 @@ async function refresh(){
   catch (e) { msg = T('Could not reach your account right now. Showing this phone’s visits.','지금은 계정에 연결할 수 없어 이 휴대폰 기록만 보여 드려요.'); }
   render();
 }
-document.getElementById('lang').onclick = () => { L = L === 'ko' ? 'en' : 'ko'; localStorage.setItem('rq_lang', L); render(); };
+document.getElementById('lang').onclick = () => { L = L === 'ko' ? 'en' : 'ko'; localStorage.setItem('rq_lang', L); localStorage.setItem('rm-lang', L); render(); };
 render(); refresh(); RA.onChange(refresh);
 })();
 </script>
