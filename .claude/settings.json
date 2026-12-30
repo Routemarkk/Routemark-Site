@@ -1,0 +1,6 @@
+{
+  "env": {
+    "AGENT_BROWSER_EXECUTABLE_PATH": "/opt/pw-browsers/chromium",
+    "HYPERFRAMES_NO_TELEMETRY": "1"
+  }
+}
