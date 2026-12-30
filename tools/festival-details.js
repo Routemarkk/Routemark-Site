@@ -3,6 +3,7 @@
    "In past years" marks things not yet announced for 2027. */
 module.exports={
 '간절곶 해맞이':{slug:'ganjeolgot-sunrise',
+ photo:{src:'https://tong.visitkorea.or.kr/cms/resource/52/3583352_image2_1.jpg',en:'Ganjeolgot Cape, the festival site',ko:'축제 장소인 간절곶'},
  venue:'Ganjeolgot Cape, Seosaeng-myeon, Ulju-gun, Ulsan',venueKo:'울산 울주군 서생면 간절곶',locality:'Ulju-gun',region:'Ulsan',free:true,
  intro:'Ganjeolgot is a cape on the southeast coast of Korea, south of Ulsan. Locals say the sun rises here about a minute earlier than at Pohang’s Homigot and about five minutes earlier than at Gangneung’s Jeongdongjin, so thousands of people come on New Year’s Eve to see the first sunrise of 2027.',
  introKo:'간절곶은 울산 남쪽 동해안의 곶이에요. 포항 호미곶보다 약 1분, 강릉 정동진보다 약 5분 먼저 해가 뜬다고 알려져 있어서, 매년 섣달그믐 밤부터 수많은 사람이 2027년 첫 해를 보러 모여요.',
@@ -18,7 +19,8 @@ module.exports={
   ['Admission is free. The main entrance is step-free, with accessible parking and toilets.','입장은 무료예요. 주 출입구는 턱이 없고 장애인 주차장과 화장실이 있어요.'],
   ['Ulju County festival info line: 052-239-6313 (Korean).','울주군 문의: 052-239-6313.']],
  srcs:[['news-wa.com, Dec 24, 2026','https://news-wa.com/article/travel/tour-korea/2026/12/24/20261224500010'],['Ministry of Culture festival list','https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp?pCurrentPage=3']]},
-'화천산천어축제':{slug:'hwacheon-sancheoneo-ice-festival',rail:false,
+'화천산천어축제':{slug:'hwacheon-sancheoneo-ice-festival',
+ photo:{src:'https://tong.visitkorea.or.kr/cms/resource/77/4289577_image2_1.jpg',en:'Paroho Lake in Hwacheon County (not a festival photo)',ko:'화천군 파로호 (축제 사진 아님)'},rail:false,
  venue:'Hwacheoncheon stream, Hwacheon-eup, Hwacheon-gun, Gangwon',venueKo:'강원 화천군 화천읍 화천천 일대',locality:'Hwacheon-gun',region:'Gangwon',
  intro:'Every January the small mountain town of Hwacheon, about two hours northeast of Seoul, freezes its stream and turns it into one of Korea’s best-known winter festivals. People drill holes in the ice and fish for sancheoneo (cherry salmon, a mountain trout), then grill their catch on the spot.',
  introKo:'서울에서 북동쪽으로 약 2시간 거리의 산골 마을 화천은 매년 1월 얼어붙은 화천천에서 한국 대표 겨울 축제를 열어요. 얼음 구멍을 뚫고 산천어를 낚아 바로 구워 먹을 수 있어요.',
@@ -35,6 +37,7 @@ module.exports={
   ['The festival depends on thick ice. Check the official site before you go in case of warm weather.','얼음 두께에 따라 운영이 바뀔 수 있어요. 출발 전 공식 안내를 확인하세요.']],
  srcs:[['Kukinews, Dec 22, 2026','https://www.kukinews.com/article/view/kuk202612220082'],['VisitKorea','https://english.visitkorea.or.kr/enu/ATR/SI_EN_3_2_1.jsp?cid=507599']]},
 '태백산 눈축제':{slug:'taebaeksan-snow-festival',
+ photo:{src:'https://tong.visitkorea.or.kr/cms/resource/78/4115778_image2_1.jpg',en:'Dangun Shrine at the foot of Taebaeksan, Taebaek (not a festival photo)',ko:'태백산 자락 단군성전 (축제 사진 아님)'},
  venue:'Taebaeksan National Park (Danggol Plaza), Taebaek, Gangwon',venueKo:'강원 태백시 태백산국립공원 당골광장 일대',locality:'Taebaek',region:'Gangwon',
  intro:'Taebaek is Korea’s highest city, and its snowy mountain hosts the 34th Taebaeksan Snow Festival for 11 days in 2027. The festival runs through the Lunar New Year holiday, so it is a good way to see a Korean holiday in the mountains, with giant snow sculptures, sledding and a winter climb to the snowy summit.',
  introKo:'태백은 한국에서 가장 높은 곳에 있는 도시예요. 2027년 제34회 태백산 눈축제가 11일간 열리고, 설 연휴와 겹쳐서 대형 눈 조각, 눈썰매, 눈꽃 산행을 명절 분위기 속에 즐길 수 있어요.',
