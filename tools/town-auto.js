@@ -16,10 +16,10 @@ const cut=(t,max)=>{if(!t)return '';const s=t.match(/[^.!?]+[.!?]+(\s|$)/g)||[t]
 const slugify=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // Medical-tourism listings (clinics) are not sights
 const notMed=o=>!/^EX0508/.test(o.c||'')&&!/의원|치과|피부과|성형|병원|클리닉|의료재단/.test(o.ko);
-const ok=t=>{const see=(t.see||[]).filter(notMed);return see.length>=3&&see.some(o=>o.img)&&(t.eat||[]).length>=3;};
+const ok=t=>{const see=(t.see||[]).filter(notMed);return see.length>=3&&see.some(o=>o.img&&!(o.kb>600))&&(t.eat||[]).length>=3;};
 function all(){const S=spots(),out=[];
  for(const [r,l] of Object.entries(S))l.forEach((s,i)=>{const [tn,tk,tag,lat]=s;if(!lat||(TD[tn]&&TD[tn].r===r))return;
-  const t=TA[r+'|'+tn]||{};const sights=(t.see||[]).filter(notMed).sort((a,b)=>(b.img?2:0)+(b.en?1:0)-((a.img?2:0)+(a.en?1:0))).slice(0,4);
+  const t=TA[r+'|'+tn]||{};const sights=(t.see||[]).filter(notMed).sort((a,b)=>(b.img&&!(b.kb>600)?2:0)+(b.en?1:0)-((a.img&&!(a.kb>600)?2:0)+(a.en?1:0))).slice(0,4);
   out.push({tn,tk,tag,r,i,slug:slugify(tn),sights,ok:ok(t),n:{see:(t.see||[]).length,photos:(t.see||[]).filter(o=>o.img).length,eat:(t.eat||[]).length}});});
  return out;}
 const autoTowns=()=>all().filter(a=>a.ok);
