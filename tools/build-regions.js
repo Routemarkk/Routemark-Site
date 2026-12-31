@@ -14,6 +14,7 @@ const icon=(src.match(/<link rel="icon"[^>]*>/)||[''])[0];
 const SHORTS={};{const m=src.match(/const SHORTS=window\.RM_SHORTS=\{([\s\S]*?)\};/);if(m)for(const x of m[1].matchAll(/"([a-z-]+)":"(https:\/\/www\.youtube\.com\/shorts\/[A-Za-z0-9_-]+)"/g))SHORTS[x[1]]=x[2];}
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const enc=encodeURIComponent;
+const PHOTOS=(()=>{const m=src.match(/window\.RM_PHOTOS=(\{.*?\});/);return m?JSON.parse(m[1]):{};})();
 const FEST=require('./festivals-data.js');
 const FD=require('./festival-details.js');
 const TD=Object.assign({},require('./town-details-1.js'),require('./town-details-2.js'),require('./town-details-3.js'));
@@ -328,8 +329,10 @@ ${money}
    const enFirst=a=>a.slice().sort((p,q)=>(q.en?1:0)-(p.en?1:0));
    // Skip huge originals (some official photos are 10–20 MB); sizes come from tools/tourapi-photo-sizes.js
    const pics=enFirst((ta.see||[]).filter(o=>o.img&&!(o.kb>600))).slice(0,6);
-   const heroImg=pics[0];
-   const gal=pics.map((o,i)=>`<figure><img src="${esc(o.img)}" alt="${esc(o.en||o.ko)}" ${i<2?'fetchpriority="high"':'loading="lazy"'} decoding="async" width="400" height="300"><figcaption>${BI(esc(o.en||o.ko),esc(o.ko))}</figcaption></figure>`).join('');
+   // The page script shows the town's RM_PHOTOS photo in the hero (tools/town-photos.js); preload that same one
+   const heroImg=PHOTOS[id+'|'+tn]?{img:PHOTOS[id+'|'+tn].src}:pics[0];
+   // Gallery leaves out the photo already used as the hero
+   const gal=pics.filter(o=>!heroImg||o.img!==heroImg.img).map((o,i)=>`<figure><img src="${esc(o.img)}" alt="${esc(o.en||o.ko)}" ${i<2?'fetchpriority="high"':'loading="lazy"'} decoding="async" width="400" height="300"><figcaption>${BI(esc(o.en||o.ko),esc(o.ko))}</figcaption></figure>`).join('');
    const placeLi=o=>`<li><b>${BI(esc(o.en||o.ko)+(o.en?` <span class="ko">${esc(o.ko)}</span>`:''),esc(o.ko))}</b><small>${BI(esc(o.addrEn||o.addr),esc(o.addr))}</small><a href="${GM(o.ko+' '+tk)}" rel="noopener" target="_blank" style="font-size:13px">Google Maps</a> · <a href="${NV(o.ko)}" rel="noopener" target="_blank" style="font-size:13px">${BI('Naver Map','네이버 지도')}</a></li>`;
    // English view lists only places that have an official English name; Korean view lists all
    const liEn=o=>`<li><b>${esc(o.en)} <span class="ko">${esc(o.ko)}</span></b><small>${esc(o.addrEn||o.addr)}</small><a href="${GM(o.ko+' '+tk)}" rel="noopener" target="_blank" style="font-size:13px">Google Maps</a> · <a href="${NV(o.ko)}" rel="noopener" target="_blank" style="font-size:13px">Naver Map</a></li>`;
