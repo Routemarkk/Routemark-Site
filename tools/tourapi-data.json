@@ -1708,7 +1708,8 @@
      "id": "e4179343",
      "c": "EV030400"
     }
-   ]
+   ],
+   "pics": []
   },
   "seoul|Gwangjang Market": {
    "eat": [
@@ -3504,7 +3505,8 @@
      "id": "e3523584",
      "c": "EV020200"
     }
-   ]
+   ],
+   "pics": []
   },
   "seoul|Sindang-dong": {
    "eat": [
@@ -4808,7 +4810,8 @@
      "id": "e3352353",
      "c": "EV020200"
     }
-   ]
+   ],
+   "pics": []
   },
   "seoul|Itaewon": {
    "eat": [
@@ -5789,7 +5792,8 @@
      "eid": "",
      "c": "EV030400"
     }
-   ]
+   ],
+   "pics": []
   },
   "busan|Gijang": {
    "eat": [
@@ -6174,7 +6178,16 @@
      "c": "HS010900"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/28/4289628_image2_1.jpg",
+     "ko": "해동용궁사",
+     "en": "Haedong Yonggungsa Temple",
+     "id": "126848",
+     "kb": 152
+    }
+   ]
   },
   "busan|Seomyeon": {
    "eat": [
@@ -7294,7 +7307,8 @@
      "eid": "",
      "c": "EV010300"
     }
-   ]
+   ],
+   "pics": []
   },
   "busan|Gwangalli": {
    "eat": [
@@ -8311,7 +8325,8 @@
      "id": "e3115770",
      "c": "EV030400"
     }
-   ]
+   ],
+   "pics": []
   },
   "daegu|Dongin-dong": {
    "eat": [
@@ -9258,7 +9273,8 @@
      "eid": "697432",
      "c": "EV010400"
     }
-   ]
+   ],
+   "pics": []
   },
   "daegu|Anjirang": {
    "eat": [
@@ -9783,7 +9799,8 @@
      "eid": "953428",
      "c": "EV020300"
     }
-   ]
+   ],
+   "pics": []
   },
   "daegu|Pyeonghwa Market": {
    "eat": [
@@ -10223,7 +10240,8 @@
      "c": "EX050800"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "daegu|Yangnyeongsi": {
    "eat": [
@@ -11247,7 +11265,8 @@
      "eid": "",
      "c": "EV010600"
     }
-   ]
+   ],
+   "pics": []
   },
   "daegu|Suseong Lake": {
    "eat": [
@@ -12114,6 +12133,36 @@
      "id": "e3386385",
      "c": "EV030100"
     }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource_photo/86/4113886_image2_1.JPG",
+     "ko": "수성못 유원지",
+     "en": "Suseongmot Lake Resort",
+     "id": "1115613",
+     "kb": 157
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/75/3422775_image2_1.png",
+     "ko": "수성못 유원지",
+     "en": "Suseongmot Lake Resort",
+     "id": "1115613",
+     "kb": 876
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/08/4105808_image2_1.jpg",
+     "ko": "수성못 유원지",
+     "en": "Suseongmot Lake Resort",
+     "id": "1115613",
+     "kb": 68
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/07/4105807_image2_1.jpg",
+     "ko": "수성못 유원지",
+     "en": "Suseongmot Lake Resort",
+     "id": "1115613",
+     "kb": 60
+    }
    ]
   },
   "daegu|Apsan": {
@@ -12523,7 +12572,8 @@
      "eid": "",
      "c": "EV010200"
     }
-   ]
+   ],
+   "pics": []
   },
   "incheon|Ganghwa": {
    "eat": [
@@ -12842,7 +12892,8 @@
      "kb": 195
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "incheon|Songdo": {
    "eat": [
@@ -13606,7 +13657,8 @@
      "id": "e3346871",
      "c": "EV030200"
     }
-   ]
+   ],
+   "pics": []
   },
   "incheon|Yeongjong": {
    "eat": [
@@ -14114,7 +14166,44 @@
      "kb": 153
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/53/3516453_image2_1.jpg",
+     "ko": "용아생가",
+     "en": "",
+     "id": "129198",
+     "kb": 148
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/54/3516454_image2_1.jpg",
+     "ko": "용아생가",
+     "en": "",
+     "id": "129198",
+     "kb": 173
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/55/3516455_image2_1.jpg",
+     "ko": "용아생가",
+     "en": "",
+     "id": "129198",
+     "kb": 179
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/56/3516456_image2_1.jpg",
+     "ko": "용아생가",
+     "en": "",
+     "id": "129198",
+     "kb": 180
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/57/3516457_image2_1.jpg",
+     "ko": "용아생가",
+     "en": "",
+     "id": "129198",
+     "kb": 225
+    }
+   ]
   },
   "gwangju|Yu-dong": {
    "eat": [
@@ -14904,6 +14993,43 @@
      "id": "692682",
      "eid": "752980",
      "c": "EV010100"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/78/3514678_image2_1.jpg",
+     "ko": "오리요리의 거리",
+     "en": "",
+     "id": "1621447",
+     "kb": 104
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/79/3514679_image2_1.jpg",
+     "ko": "오리요리의 거리",
+     "en": "",
+     "id": "1621447",
+     "kb": 200
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/76/3514676_image2_1.jpg",
+     "ko": "오리요리의 거리",
+     "en": "",
+     "id": "1621447",
+     "kb": 180
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/75/3514675_image2_1.jpg",
+     "ko": "오리요리의 거리",
+     "en": "",
+     "id": "1621447",
+     "kb": 180
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/74/3514674_image2_1.jpg",
+     "ko": "오리요리의 거리",
+     "en": "",
+     "id": "1621447",
+     "kb": 181
     }
    ]
   },
@@ -16042,7 +16168,8 @@
      "eid": "",
      "c": "EV030400"
     }
-   ]
+   ],
+   "pics": []
   },
   "gwangju|Yangnim": {
    "eat": [
@@ -17254,7 +17381,8 @@
      "eid": "",
      "c": "EV030400"
     }
-   ]
+   ],
+   "pics": []
   },
   "gwangju|Mudeungsan": {
    "eat": [],
@@ -18181,7 +18309,8 @@
      "eid": "",
      "c": "EV010200"
     }
-   ]
+   ],
+   "pics": []
   },
   "daejeon|Yuseong": {
    "eat": [
@@ -18963,6 +19092,50 @@
      "eid": "",
      "c": "EV010600"
     }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/93/3521393_image2_1.jpg",
+     "ko": "유성온천공원",
+     "en": "Yuseongoncheon Hot Springs District",
+     "id": "2760707",
+     "kb": 125
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/94/3521394_image2_1.jpg",
+     "ko": "유성온천공원",
+     "en": "Yuseongoncheon Hot Springs District",
+     "id": "2760707",
+     "kb": 116
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/95/3521395_image2_1.jpg",
+     "ko": "유성온천공원",
+     "en": "Yuseongoncheon Hot Springs District",
+     "id": "2760707",
+     "kb": 101
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/97/3521397_image2_1.jpg",
+     "ko": "유성온천공원",
+     "en": "Yuseongoncheon Hot Springs District",
+     "id": "2760707",
+     "kb": 125
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/96/3521396_image2_1.jpg",
+     "ko": "유성온천공원",
+     "en": "Yuseongoncheon Hot Springs District",
+     "id": "2760707",
+     "kb": 123
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/99/3521399_image2_1.jpg",
+     "ko": "유성온천공원",
+     "en": "Yuseongoncheon Hot Springs District",
+     "id": "2760707",
+     "kb": 110
+    }
    ]
   },
   "daejeon|Daedeok": {
@@ -19477,7 +19650,8 @@
      "id": "e3435541",
      "c": "EV020100"
     }
-   ]
+   ],
+   "pics": []
   },
   "daejeon|Jangtaesan": {
    "eat": [
@@ -19808,6 +19982,36 @@
      "eid": "",
      "c": "EV030200"
     }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/31/4100631_image2_1.jpg",
+     "ko": "언양읍성",
+     "en": "",
+     "id": "2754455",
+     "kb": 110
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/20/4100620_image2_1.jpg",
+     "ko": "언양읍성",
+     "en": "",
+     "id": "2754455",
+     "kb": 78
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/19/4100619_image2_1.jpg",
+     "ko": "언양읍성",
+     "en": "",
+     "id": "2754455",
+     "kb": 102
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/21/4100621_image2_1.jpg",
+     "ko": "언양읍성",
+     "en": "",
+     "id": "2754455",
+     "kb": 90
+    }
    ]
   },
   "ulsan|Jangsaengpo": {
@@ -20082,6 +20286,36 @@
      "id": "141375",
      "eid": "1145227",
      "c": "EV010200"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/11/3422811_image2_1.png",
+     "ko": "간절곶",
+     "en": "Ganjeolgot Lighthouse",
+     "id": "128022",
+     "kb": 511
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/10/3422810_image2_1.png",
+     "ko": "간절곶",
+     "en": "Ganjeolgot Lighthouse",
+     "id": "128022",
+     "kb": 672
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/09/3422809_image2_1.png",
+     "ko": "간절곶",
+     "en": "Ganjeolgot Lighthouse",
+     "id": "128022",
+     "kb": 530
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/52/3583352_image2_1.jpg",
+     "ko": "간절곶",
+     "en": "Ganjeolgot Lighthouse",
+     "id": "128022",
+     "kb": 77
     }
    ]
   },
@@ -20475,7 +20709,8 @@
      "eid": "3307779",
      "c": "EV010100"
     }
-   ]
+   ],
+   "pics": []
   },
   "sejong|Jochiwon": {
    "eat": [
@@ -20803,7 +21038,8 @@
      "eid": "",
      "c": "EV030200"
     }
-   ]
+   ],
+   "pics": []
   },
   "sejong|Sejong Lake": {
    "eat": [
@@ -21815,7 +22051,8 @@
      "eid": "",
      "c": "EV030400"
     }
-   ]
+   ],
+   "pics": []
   },
   "sejong|Bugang": {
    "eat": [
@@ -21917,7 +22154,51 @@
      "kb": 131
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/94/2820094_image2_1.jpg",
+     "ko": "삼버들협동조합",
+     "en": "",
+     "id": "2717493",
+     "kb": 90
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/96/2820096_image2_1.JPG",
+     "ko": "삼버들협동조합",
+     "en": "",
+     "id": "2717493",
+     "kb": 64
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/97/2820097_image2_1.jpg",
+     "ko": "삼버들협동조합",
+     "en": "",
+     "id": "2717493",
+     "kb": 92
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/88/3526688_image2_1.jpg",
+     "ko": "부용체육공원",
+     "en": "",
+     "id": "2986644",
+     "kb": 146
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/87/3526687_image2_1.jpg",
+     "ko": "부용체육공원",
+     "en": "",
+     "id": "2986644",
+     "kb": 156
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/90/3526690_image2_1.jpg",
+     "ko": "부용체육공원",
+     "en": "",
+     "id": "2986644",
+     "kb": 102
+    }
+   ]
   },
   "gyeonggi|Icheon": {
    "eat": [
@@ -22496,7 +22777,8 @@
      "eid": "700890",
      "c": "EV010100"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Pocheon": {
    "eat": [
@@ -22769,6 +23051,43 @@
      "id": "2802702",
      "eid": "",
      "c": "EV010600"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/14/3519914_image2_1.jpg",
+     "ko": "포천 이동갈비마을",
+     "en": "Pocheon Idong Galbi Village",
+     "id": "612915",
+     "kb": 155
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/15/3519915_image2_1.jpg",
+     "ko": "포천 이동갈비마을",
+     "en": "Pocheon Idong Galbi Village",
+     "id": "612915",
+     "kb": 160
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/16/3519916_image2_1.jpg",
+     "ko": "포천 이동갈비마을",
+     "en": "Pocheon Idong Galbi Village",
+     "id": "612915",
+     "kb": 110
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/18/3519918_image2_1.jpg",
+     "ko": "포천 이동갈비마을",
+     "en": "Pocheon Idong Galbi Village",
+     "id": "612915",
+     "kb": 136
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/19/3519919_image2_1.jpg",
+     "ko": "포천 이동갈비마을",
+     "en": "Pocheon Idong Galbi Village",
+     "id": "612915",
+     "kb": 121
     }
    ]
   },
@@ -23235,7 +23554,30 @@
      "kb": 16086
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/63/3096563_image2_1.jpg",
+     "ko": "에버랜드",
+     "en": "",
+     "id": "127797",
+     "kb": 505
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/88/3096488_image2_1.jpg",
+     "ko": "에버랜드",
+     "en": "",
+     "id": "127797",
+     "kb": 496
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/44/3095444_image2_1.jpg",
+     "ko": "에버랜드",
+     "en": "",
+     "id": "127797",
+     "kb": 499
+    }
+   ]
   },
   "gyeonggi|Ansan": {
    "eat": [
@@ -23850,7 +24192,8 @@
      "eid": "",
      "c": "EV010600"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Goyang": {
    "eat": [
@@ -24830,7 +25173,30 @@
      "c": "EX050800"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/68/3527668_image2_1.jpg",
+     "ko": "성라공원",
+     "en": "",
+     "id": "2733850",
+     "kb": 228
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/64/3527664_image2_1.jpg",
+     "ko": "성라공원",
+     "en": "",
+     "id": "2733850",
+     "kb": 230
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/65/3527665_image2_1.jpg",
+     "ko": "성라공원",
+     "en": "",
+     "id": "2733850",
+     "kb": 222
+    }
+   ]
   },
   "gyeonggi|Gwangmyeong": {
    "eat": [
@@ -25843,7 +26209,8 @@
      "id": "e4100813",
      "c": "EV010400"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Yangpyeong": {
    "eat": [
@@ -26247,6 +26614,29 @@
      "id": "3560787",
      "eid": "",
      "c": "EV020900"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/38/4122238_image2_1.jpg",
+     "ko": "강상체육공원",
+     "en": "",
+     "id": "2765231",
+     "kb": 117
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/37/4122237_image2_1.jpg",
+     "ko": "강상체육공원",
+     "en": "",
+     "id": "2765231",
+     "kb": 109
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/36/4122236_image2_1.jpg",
+     "ko": "강상체육공원",
+     "en": "",
+     "id": "2765231",
+     "kb": 115
     }
    ]
   },
@@ -27266,7 +27656,8 @@
      "eid": "",
      "c": "EV030400"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Yeoju": {
    "eat": [
@@ -28052,7 +28443,8 @@
      "id": "e703303",
      "c": "EV010300"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Anseong": {
    "eat": [
@@ -28461,7 +28853,8 @@
      "id": "e3435521",
      "c": "EV020100"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Bucheon": {
    "eat": [
@@ -29545,7 +29938,8 @@
      "eid": "1273884",
      "c": "EV010100"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Hwaseong": {
    "eat": [
@@ -29682,7 +30076,44 @@
      "c": "HS010900"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/05/4066505_image2_1.jpg",
+     "ko": "남양성모성지",
+     "en": "",
+     "id": "126709",
+     "kb": 115
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/06/4066506_image2_1.jpg",
+     "ko": "남양성모성지",
+     "en": "",
+     "id": "126709",
+     "kb": 122
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/07/4066507_image2_1.jpg",
+     "ko": "남양성모성지",
+     "en": "",
+     "id": "126709",
+     "kb": 116
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/08/4066508_image2_1.jpg",
+     "ko": "남양성모성지",
+     "en": "",
+     "id": "126709",
+     "kb": 105
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/09/4066509_image2_1.jpg",
+     "ko": "남양성모성지",
+     "en": "",
+     "id": "126709",
+     "kb": 88
+    }
+   ]
   },
   "gyeonggi|Namyangju": {
    "eat": [
@@ -29946,7 +30377,37 @@
      "c": "EX030300"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/75/4121075_image2_1.jpg",
+     "ko": "약대울체육공원",
+     "en": "",
+     "id": "2733851",
+     "kb": 161
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/74/4121074_image2_1.jpg",
+     "ko": "약대울체육공원",
+     "en": "",
+     "id": "2733851",
+     "kb": 211
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/73/4121073_image2_1.jpg",
+     "ko": "약대울체육공원",
+     "en": "",
+     "id": "2733851",
+     "kb": 118
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/71/4121071_image2_1.jpg",
+     "ko": "약대울체육공원",
+     "en": "",
+     "id": "2733851",
+     "kb": 117
+    }
+   ]
   },
   "gyeonggi|Pyeongtaek": {
    "eat": [
@@ -30505,6 +30966,29 @@
      "id": "2867300",
      "eid": "",
      "c": "EV010500"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/57/3521457_image2_1.jpg",
+     "ko": "배다리지",
+     "en": "",
+     "id": "2750342",
+     "kb": 126
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/58/3521458_image2_1.jpg",
+     "ko": "배다리지",
+     "en": "",
+     "id": "2750342",
+     "kb": 163
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/59/3521459_image2_1.jpg",
+     "ko": "배다리지",
+     "en": "",
+     "id": "2750342",
+     "kb": 137
     }
    ]
   },
@@ -31197,7 +31681,8 @@
      "eid": "",
      "c": "EV010500"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Hanam": {
    "eat": [
@@ -32146,7 +32631,8 @@
      "eid": "",
      "c": "EV030400"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Siheung": {
    "eat": [
@@ -32872,7 +33358,8 @@
      "eid": "2481976",
      "c": "EV010100"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Uijeongbu": {
    "eat": [
@@ -33536,7 +34023,8 @@
      "id": "e3553549",
      "c": "EV020700"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Gunpo": {
    "eat": [
@@ -34353,7 +34841,8 @@
      "eid": "",
      "c": "EV010600"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Osan": {
    "eat": [
@@ -34991,7 +35480,8 @@
      "c": "VE030500"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "gyeonggi|Gwacheon": {
    "eat": [
@@ -36004,7 +36494,8 @@
      "eid": "",
      "c": "EV010600"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Guri": {
    "eat": [
@@ -37084,7 +37575,8 @@
      "id": "e3356766",
      "c": "EV020900"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Gwangju (Gyeonggi)": {
    "eat": [
@@ -37796,7 +38288,8 @@
      "kb": 135
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "gyeonggi|Dongducheon": {
    "eat": [
@@ -38173,7 +38666,8 @@
      "eid": "",
      "c": "EV020900"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Yeoncheon": {
    "eat": [
@@ -38443,7 +38937,30 @@
      "c": "VE020100"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/28/4108428_image2_1.jpg",
+     "ko": "연천역 급수탑",
+     "en": "",
+     "id": "250366",
+     "kb": 120
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/27/4108427_image2_1.jpg",
+     "ko": "연천역 급수탑",
+     "en": "",
+     "id": "250366",
+     "kb": 55
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/30/4108430_image2_1.jpg",
+     "ko": "연천역 급수탑",
+     "en": "",
+     "id": "250366",
+     "kb": 70
+    }
+   ]
   },
   "gyeonggi|Uiwang": {
    "eat": [
@@ -39417,7 +39934,8 @@
      "eid": "",
      "c": "EV030400"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Yangju": {
    "eat": [
@@ -39874,7 +40392,8 @@
      "id": "e3553549",
      "c": "EV020700"
     }
-   ]
+   ],
+   "pics": []
   },
   "gangwon|Pyeongchang": {
    "eat": [
@@ -40723,7 +41242,8 @@
      "eid": "679008",
      "c": "EV010200"
     }
-   ]
+   ],
+   "pics": []
   },
   "gangwon|Hoengseong": {
    "eat": [
@@ -41064,6 +41584,29 @@
      "id": "3334712",
      "eid": "293152",
      "c": "EV010200"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/28/4096128_image2_1.jpg",
+     "ko": "횡성성당",
+     "en": "",
+     "id": "4096597",
+     "kb": 85
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/30/4096130_image2_1.jpg",
+     "ko": "횡성성당",
+     "en": "",
+     "id": "4096597",
+     "kb": 135
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/29/4096129_image2_1.jpg",
+     "ko": "횡성성당",
+     "en": "",
+     "id": "4096597",
+     "kb": 148
     }
    ]
   },
@@ -41522,7 +42065,8 @@
      "eid": "",
      "c": "EV010500"
     }
-   ]
+   ],
+   "pics": []
   },
   "gangwon|Jeongseon": {
    "eat": [
@@ -41796,6 +42340,43 @@
      "img": "",
      "id": "e3435533",
      "c": "EV020300"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/91/3565991_image2_1.jpg",
+     "ko": "아라리촌",
+     "en": "",
+     "id": "2414753",
+     "kb": 188
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/92/3565992_image2_1.jpg",
+     "ko": "아라리촌",
+     "en": "",
+     "id": "2414753",
+     "kb": 183
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/93/3565993_image2_1.jpg",
+     "ko": "아라리촌",
+     "en": "",
+     "id": "2414753",
+     "kb": 187
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/94/3565994_image2_1.jpg",
+     "ko": "아라리촌",
+     "en": "",
+     "id": "2414753",
+     "kb": 164
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/95/3565995_image2_1.jpg",
+     "ko": "아라리촌",
+     "en": "",
+     "id": "2414753",
+     "kb": 122
     }
    ]
   },
@@ -42560,7 +43141,8 @@
      "eid": "",
      "c": "EV030400"
     }
-   ]
+   ],
+   "pics": []
   },
   "gangwon|Donghae": {
    "eat": [
@@ -43112,7 +43694,8 @@
      "c": "NA020900"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "gangwon|Samcheok": {
    "eat": [
@@ -43798,7 +44381,8 @@
      "c": "HS011200"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "north-chungcheong|Chungju": {
    "eat": [
@@ -44570,7 +45154,8 @@
      "eid": "",
      "c": "EV010200"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-chungcheong|Cheongju": {
    "eat": [
@@ -45590,7 +46175,8 @@
      "eid": "",
      "c": "EV030200"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-chungcheong|Boeun": {
    "eat": [
@@ -45852,6 +46438,92 @@
      "id": "3109655",
      "eid": "",
      "c": "EV010500"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/97/4058797_image2_1.png",
+     "ko": "보은 삼년산성",
+     "en": "Boeun Samnyeonsanseong Fortress",
+     "id": "125989",
+     "kb": 1246
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/91/4058791_image2_1.png",
+     "ko": "보은 삼년산성",
+     "en": "Boeun Samnyeonsanseong Fortress",
+     "id": "125989",
+     "kb": 1185
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/92/4058792_image2_1.png",
+     "ko": "보은 삼년산성",
+     "en": "Boeun Samnyeonsanseong Fortress",
+     "id": "125989",
+     "kb": 1315
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/95/4058795_image2_1.png",
+     "ko": "보은 삼년산성",
+     "en": "Boeun Samnyeonsanseong Fortress",
+     "id": "125989",
+     "kb": 1307
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/96/4058796_image2_1.png",
+     "ko": "보은 삼년산성",
+     "en": "Boeun Samnyeonsanseong Fortress",
+     "id": "125989",
+     "kb": 1214
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/94/4058794_image2_1.png",
+     "ko": "보은 삼년산성",
+     "en": "Boeun Samnyeonsanseong Fortress",
+     "id": "125989",
+     "kb": 582
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/14/4102314_image2_1.JPG",
+     "ko": "보은동헌",
+     "en": "",
+     "id": "1626739",
+     "kb": 78
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/18/4102318_image2_1.JPG",
+     "ko": "보은동헌",
+     "en": "",
+     "id": "1626739",
+     "kb": 93
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/21/4102321_image2_1.JPG",
+     "ko": "보은동헌",
+     "en": "",
+     "id": "1626739",
+     "kb": 34
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/13/4102313_image2_1.JPG",
+     "ko": "보은동헌",
+     "en": "",
+     "id": "1626739",
+     "kb": 119
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/55/3571955_image2_1.jpg",
+     "ko": "보은동헌",
+     "en": "",
+     "id": "1626739",
+     "kb": 116
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/54/3571954_image2_1.jpg",
+     "ko": "보은동헌",
+     "en": "",
+     "id": "1626739",
+     "kb": 134
     }
    ]
   },
@@ -46275,7 +46947,8 @@
      "id": "e293066",
      "c": "EV010300"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-chungcheong|Jecheon": {
    "eat": [
@@ -46938,7 +47611,8 @@
      "eid": "",
      "c": "EV010300"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-chungcheong|Eumseong": {
    "eat": [
@@ -47168,6 +47842,22 @@
      "id": "141731",
      "eid": "292992",
      "c": "EV010100"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/53/3576253_image2_1.jpg",
+     "ko": "감곡매괴성모순례지성당",
+     "en": "Gamgok Maegoe Catholic Shrine",
+     "id": "1114686",
+     "kb": 148
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/89/3586789_image2_1.jpg",
+     "ko": "반기문 유엔사무총장 생가마을 (행치마을)",
+     "en": "",
+     "id": "1087407",
+     "kb": 161
     }
    ]
   },
@@ -48073,6 +48763,29 @@
      "eid": "",
      "c": "EV030400"
     }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/86/3568286_image2_1.jpg",
+     "ko": "불당동 유적공원 (선사유적지 공원)",
+     "en": "",
+     "id": "2758500",
+     "kb": 188
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/87/3568287_image2_1.jpg",
+     "ko": "불당동 유적공원 (선사유적지 공원)",
+     "en": "",
+     "id": "2758500",
+     "kb": 158
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/88/3568288_image2_1.jpg",
+     "ko": "불당동 유적공원 (선사유적지 공원)",
+     "en": "",
+     "id": "2758500",
+     "kb": 225
+    }
    ]
   },
   "south-chungcheong|Byeongcheon": {
@@ -48381,7 +49094,30 @@
      "kb": 239
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/39/4114339_image2_1.jpg",
+     "ko": "아우내독립만세운동기념공원",
+     "en": "",
+     "id": "2778533",
+     "kb": 156
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/44/4114344_image2_1.jpg",
+     "ko": "아우내독립만세운동기념공원",
+     "en": "",
+     "id": "2778533",
+     "kb": 164
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/43/4114343_image2_1.jpg",
+     "ko": "아우내독립만세운동기념공원",
+     "en": "",
+     "id": "2778533",
+     "kb": 219
+    }
+   ]
   },
   "south-chungcheong|Boryeong": {
    "eat": [
@@ -48737,7 +49473,8 @@
      "c": "HS030100"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "south-chungcheong|Geumsan": {
    "eat": [
@@ -48985,6 +49722,36 @@
      "id": "2719507",
      "eid": "",
      "c": "EV010300"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/61/3560461_image2_1.jpg",
+     "ko": "금산 대원정사",
+     "en": "",
+     "id": "128014",
+     "kb": 147
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/63/3560463_image2_1.jpg",
+     "ko": "금산 대원정사",
+     "en": "",
+     "id": "128014",
+     "kb": 155
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/64/3560464_image2_1.jpg",
+     "ko": "금산 대원정사",
+     "en": "",
+     "id": "128014",
+     "kb": 150
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/65/3560465_image2_1.jpg",
+     "ko": "금산 대원정사",
+     "en": "",
+     "id": "128014",
+     "kb": 157
     }
    ]
   },
@@ -49321,7 +50088,30 @@
      "c": "NA020300"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/63/3560063_image2_1.jpg",
+     "ko": "서산객사",
+     "en": "",
+     "id": "917778",
+     "kb": 192
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/65/3560065_image2_1.jpg",
+     "ko": "서산객사",
+     "en": "",
+     "id": "917778",
+     "kb": 152
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/66/3560066_image2_1.jpg",
+     "ko": "서산객사",
+     "en": "",
+     "id": "917778",
+     "kb": 129
+    }
+   ]
   },
   "south-chungcheong|Taean": {
    "eat": [
@@ -49581,7 +50371,37 @@
      "c": "HS030100"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/50/4087150_image2_1.jpg",
+     "ko": "태안성당",
+     "en": "",
+     "id": "2782427",
+     "kb": 58
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/48/4087148_image2_1.jpg",
+     "ko": "태안성당",
+     "en": "",
+     "id": "2782427",
+     "kb": 80
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/51/4087151_image2_1.jpg",
+     "ko": "태안성당",
+     "en": "",
+     "id": "2782427",
+     "kb": 58
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/47/4087147_image2_1.jpg",
+     "ko": "태안성당",
+     "en": "",
+     "id": "2782427",
+     "kb": 131
+    }
+   ]
   },
   "south-chungcheong|Asan": {
    "eat": [
@@ -50245,7 +51065,8 @@
      "eid": "",
      "c": "EV020100"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-chungcheong|Gyeryong": {
    "eat": [
@@ -50519,6 +51340,43 @@
      "eid": "",
      "c": "EV010200"
     }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/30/4125130_image2_1.jpg",
+     "ko": "천마산",
+     "en": "",
+     "id": "1114311",
+     "kb": 140
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/29/4125129_image2_1.jpg",
+     "ko": "천마산",
+     "en": "",
+     "id": "1114311",
+     "kb": 206
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/28/4125128_image2_1.jpg",
+     "ko": "천마산",
+     "en": "",
+     "id": "1114311",
+     "kb": 225
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/27/4125127_image2_1.jpg",
+     "ko": "천마산",
+     "en": "",
+     "id": "1114311",
+     "kb": 174
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/26/4125126_image2_1.jpg",
+     "ko": "천마산",
+     "en": "",
+     "id": "1114311",
+     "kb": 164
+    }
    ]
   },
   "south-chungcheong|Nonsan": {
@@ -50746,6 +51604,36 @@
      "id": "525292",
      "eid": "708055",
      "c": "EV010100"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/96/3577096_image2_1.jpg",
+     "ko": "논산 시민가족공원",
+     "en": "",
+     "id": "2770311",
+     "kb": 179
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/93/3577093_image2_1.jpg",
+     "ko": "논산 시민가족공원",
+     "en": "",
+     "id": "2770311",
+     "kb": 182
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/94/3577094_image2_1.jpg",
+     "ko": "논산 시민가족공원",
+     "en": "",
+     "id": "2770311",
+     "kb": 161
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/95/3577095_image2_1.jpg",
+     "ko": "논산 시민가족공원",
+     "en": "",
+     "id": "2770311",
+     "kb": 203
     }
    ]
   },
@@ -51054,7 +51942,8 @@
      "eid": "",
      "c": "EV010600"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-jeolla|Imsil": {
    "eat": [
@@ -51360,7 +52249,8 @@
      "eid": "4060911",
      "c": "EV010500"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-jeolla|Gochang": {
    "eat": [
@@ -51860,7 +52750,8 @@
      "kb": 181
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "north-jeolla|Namwon": {
    "eat": [
@@ -52592,7 +53483,8 @@
      "id": "e3435554",
      "c": "EV020100"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-jeolla|Jinan": {
    "eat": [
@@ -52978,7 +53870,8 @@
      "eid": "2643198",
      "c": "EV010100"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-jeolla|Iksan": {
    "eat": [
@@ -53438,7 +54331,8 @@
      "eid": "",
      "c": "EV030400"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-jeolla|Gimje": {
    "eat": [
@@ -53831,7 +54725,8 @@
      "eid": "",
      "c": "EV010500"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-jeolla|Jeongeup": {
    "eat": [
@@ -54226,7 +55121,8 @@
      "kb": 252
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "south-jeolla|Boseong": {
    "eat": [
@@ -54340,7 +55236,44 @@
      "kb": 108
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/36/3553136_image2_1.jpg",
+     "ko": "보성 문익점 부조묘",
+     "en": "",
+     "id": "1624464",
+     "kb": 171
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/37/3553137_image2_1.jpg",
+     "ko": "보성 문익점 부조묘",
+     "en": "",
+     "id": "1624464",
+     "kb": 140
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/38/3553138_image2_1.jpg",
+     "ko": "보성 문익점 부조묘",
+     "en": "",
+     "id": "1624464",
+     "kb": 122
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/39/3553139_image2_1.jpg",
+     "ko": "보성 문익점 부조묘",
+     "en": "",
+     "id": "1624464",
+     "kb": 108
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/40/3553140_image2_1.jpg",
+     "ko": "보성 문익점 부조묘",
+     "en": "",
+     "id": "1624464",
+     "kb": 171
+    }
+   ]
   },
   "south-jeolla|Beolgyo": {
    "eat": [
@@ -54560,7 +55493,37 @@
      "c": "HS030100"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/98/3548698_image2_1.jpg",
+     "ko": "소화다리",
+     "en": "",
+     "id": "2613183",
+     "kb": 180
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/99/3548699_image2_1.jpg",
+     "ko": "소화다리",
+     "en": "",
+     "id": "2613183",
+     "kb": 135
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/00/3548700_image2_1.jpg",
+     "ko": "소화다리",
+     "en": "",
+     "id": "2613183",
+     "kb": 141
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/02/3548702_image2_1.jpg",
+     "ko": "소화다리",
+     "en": "",
+     "id": "2613183",
+     "kb": 115
+    }
+   ]
   },
   "south-jeolla|Yeonggwang": {
    "eat": [
@@ -54767,7 +55730,44 @@
      "kb": 563
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/30/3352030_image2_1.jpg",
+     "ko": "THE영광커피",
+     "en": "",
+     "id": "2775315",
+     "kb": 304
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/32/3352032_image2_1.jpg",
+     "ko": "THE영광커피",
+     "en": "",
+     "id": "2775315",
+     "kb": 329
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/33/3352033_image2_1.jpg",
+     "ko": "THE영광커피",
+     "en": "",
+     "id": "2775315",
+     "kb": 257
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/34/3352034_image2_1.jpg",
+     "ko": "THE영광커피",
+     "en": "",
+     "id": "2775315",
+     "kb": 308
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/35/3352035_image2_1.jpg",
+     "ko": "THE영광커피",
+     "en": "",
+     "id": "2775315",
+     "kb": 310
+    }
+   ]
   },
   "south-jeolla|Wando": {
    "eat": [
@@ -55169,7 +56169,8 @@
      "c": "VE040200"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "south-jeolla|Naju": {
    "eat": [
@@ -55738,7 +56739,8 @@
      "eid": "",
      "c": "EV010200"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-jeolla|Jangseong": {
    "eat": [
@@ -56054,7 +57056,8 @@
      "id": "e4108424",
      "c": "EV010500"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-jeolla|Gurye": {
    "eat": [
@@ -56509,7 +57512,8 @@
      "eid": "",
      "c": "EV010500"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-jeolla|Haenam": {
    "eat": [
@@ -57368,7 +58372,30 @@
      "kb": 198
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/71/3564271_image2_1.jpg",
+     "ko": "해남향교",
+     "en": "",
+     "id": "1624520",
+     "kb": 188
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/72/3564272_image2_1.jpg",
+     "ko": "해남향교",
+     "en": "",
+     "id": "1624520",
+     "kb": 139
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/73/3564273_image2_1.jpg",
+     "ko": "해남향교",
+     "en": "",
+     "id": "1624520",
+     "kb": 175
+    }
+   ]
   },
   "north-gyeongsang|Yeongdeok": {
    "eat": [
@@ -57518,6 +58545,36 @@
      "id": "4069159",
      "eid": "",
      "c": "EV030400"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/20/3515920_image2_1.jpg",
+     "ko": "오천솔밭유원지",
+     "en": "",
+     "id": "2762547",
+     "kb": 205
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/19/3515919_image2_1.jpg",
+     "ko": "오천솔밭유원지",
+     "en": "",
+     "id": "2762547",
+     "kb": 205
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/15/3515915_image2_1.jpg",
+     "ko": "오천솔밭유원지",
+     "en": "",
+     "id": "2762547",
+     "kb": 197
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/17/3515917_image2_1.jpg",
+     "ko": "오천솔밭유원지",
+     "en": "",
+     "id": "2762547",
+     "kb": 197
     }
    ]
   },
@@ -57700,7 +58757,44 @@
      "c": "HS010900"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/21/4175721_image2_1.jpg",
+     "ko": "강변조각공원",
+     "en": "",
+     "id": "2753912",
+     "kb": 122
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/22/4175722_image2_1.jpg",
+     "ko": "강변조각공원",
+     "en": "",
+     "id": "2753912",
+     "kb": 192
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/29/4175729_image2_1.jpg",
+     "ko": "강변조각공원",
+     "en": "",
+     "id": "2753912",
+     "kb": 146
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/30/4175730_image2_1.jpg",
+     "ko": "강변조각공원",
+     "en": "",
+     "id": "2753912",
+     "kb": 138
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/18/4175718_image2_1.jpg",
+     "ko": "강변조각공원",
+     "en": "",
+     "id": "2753912",
+     "kb": 152
+    }
+   ]
   },
   "north-gyeongsang|Seongju": {
    "eat": [
@@ -57966,7 +59060,8 @@
      "eid": "",
      "c": "EV010300"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-gyeongsang|Cheongdo": {
    "eat": [
@@ -58434,7 +59529,8 @@
      "c": "HS010900"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "north-gyeongsang|Mungyeong": {
    "eat": [
@@ -58729,6 +59825,43 @@
      "id": "4107073",
      "eid": "",
      "c": "EV030400"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/27/3528027_image2_1.jpg",
+     "ko": "전고령가야왕릉",
+     "en": "",
+     "id": "128745",
+     "kb": 154
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/26/3528026_image2_1.jpg",
+     "ko": "전고령가야왕릉",
+     "en": "",
+     "id": "128745",
+     "kb": 129
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/25/3528025_image2_1.jpg",
+     "ko": "전고령가야왕릉",
+     "en": "",
+     "id": "128745",
+     "kb": 145
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/24/3528024_image2_1.jpg",
+     "ko": "전고령가야왕릉",
+     "en": "",
+     "id": "128745",
+     "kb": 123
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/23/3528023_image2_1.jpg",
+     "ko": "전고령가야왕릉",
+     "en": "",
+     "id": "128745",
+     "kb": 163
     }
    ]
   },
@@ -59214,7 +60347,8 @@
      "eid": "",
      "c": "EV010600"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-gyeongsang|Uljin": {
    "eat": [
@@ -59429,7 +60563,8 @@
      "kb": 147
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "north-gyeongsang|Uiseong": {
    "eat": [
@@ -59530,6 +60665,43 @@
      "id": "2560471",
      "eid": "",
      "c": "EV010300"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/75/3542175_image2_1.jpg",
+     "ko": "의성읍 도서동의 회나무",
+     "en": "",
+     "id": "791462",
+     "kb": 236
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/78/3542178_image2_1.jpg",
+     "ko": "의성읍 도서동의 회나무",
+     "en": "",
+     "id": "791462",
+     "kb": 238
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/79/3542179_image2_1.jpg",
+     "ko": "의성읍 도서동의 회나무",
+     "en": "",
+     "id": "791462",
+     "kb": 223
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/80/3542180_image2_1.jpg",
+     "ko": "의성읍 도서동의 회나무",
+     "en": "",
+     "id": "791462",
+     "kb": 189
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/77/3542177_image2_1.jpg",
+     "ko": "의성읍 도서동의 회나무",
+     "en": "",
+     "id": "791462",
+     "kb": 195
     }
    ]
   },
@@ -59822,7 +60994,8 @@
      "eid": "",
      "c": "EV010300"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-gyeongsang|Gyeongsan": {
    "eat": [
@@ -60394,7 +61567,8 @@
      "eid": "",
      "c": "EV010600"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-gyeongsang|Namhae": {
    "eat": [
@@ -60530,6 +61704,43 @@
      "id": "141578",
      "eid": "4078308",
      "c": "EV010300"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/63/3556663_image2_1.jpg",
+     "ko": "법흥사(남해)",
+     "en": "",
+     "id": "312120",
+     "kb": 130
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/64/3556664_image2_1.jpg",
+     "ko": "법흥사(남해)",
+     "en": "",
+     "id": "312120",
+     "kb": 144
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/68/3556668_image2_1.jpg",
+     "ko": "법흥사(남해)",
+     "en": "",
+     "id": "312120",
+     "kb": 155
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/65/3556665_image2_1.jpg",
+     "ko": "법흥사(남해)",
+     "en": "",
+     "id": "312120",
+     "kb": 156
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/69/3556669_image2_1.jpg",
+     "ko": "법흥사(남해)",
+     "en": "",
+     "id": "312120",
+     "kb": 161
     }
    ]
   },
@@ -60842,7 +62053,8 @@
      "id": "e700153",
      "c": "EV010200"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-gyeongsang|Hapcheon": {
    "eat": [
@@ -61207,7 +62419,8 @@
      "kb": 120
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "south-gyeongsang|Miryang": {
    "eat": [
@@ -62179,7 +63392,8 @@
      "eid": "",
      "c": "EV010200"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-gyeongsang|Gimhae": {
    "eat": [
@@ -62810,7 +64024,8 @@
      "id": "e3447748",
      "c": "EV021000"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-gyeongsang|Changwon": {
    "eat": [
@@ -63339,7 +64554,8 @@
      "eid": "",
      "c": "EV010200"
     }
-   ]
+   ],
+   "pics": []
   },
   "jeju|Hallasan": {
    "eat": [],
@@ -64181,7 +65397,8 @@
      "c": "NA020700"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "jeju|Gujwa": {
    "eat": [
@@ -64598,7 +65815,37 @@
      "c": "EX030400"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/78/4107978_image2_1.JPG",
+     "ko": "세화해수욕장",
+     "en": "Sehwa Beach",
+     "id": "1621077",
+     "kb": 69
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/77/4107977_image2_1.JPG",
+     "ko": "세화해수욕장",
+     "en": "Sehwa Beach",
+     "id": "1621077",
+     "kb": 73
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/76/4107976_image2_1.JPG",
+     "ko": "세화해수욕장",
+     "en": "Sehwa Beach",
+     "id": "1621077",
+     "kb": 68
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/75/4107975_image2_1.JPG",
+     "ko": "세화해수욕장",
+     "en": "Sehwa Beach",
+     "id": "1621077",
+     "kb": 85
+    }
+   ]
   },
   "ulleung-dokdo|Ulleungdo": {
    "eat": [
@@ -65015,7 +66262,8 @@
      "c": "NA020800"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "ulleung-dokdo|Dokdo": {
    "eat": [],
@@ -66736,7 +67984,8 @@
      "img": "",
      "id": "e1842234"
     }
-   ]
+   ],
+   "pics": []
   },
   "seoul|Myeong-dong": {
    "see": [
@@ -68429,7 +69678,8 @@
      "img": "",
      "id": "e3043397"
     }
-   ]
+   ],
+   "pics": []
   },
   "seoul|Hongdae": {
    "see": [
@@ -69564,7 +70814,8 @@
      "img": "",
      "id": "e3380066"
     }
-   ]
+   ],
+   "pics": []
   },
   "seoul|Gangnam": {
    "see": [
@@ -70578,6 +71829,57 @@
      "lng": 127.0362073445,
      "img": "",
      "id": "e3356692"
+    }
+   ],
+   "pics": [
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/09/2947509_image2_1.jpg",
+     "ko": "길상도예",
+     "en": "",
+     "id": "2946113",
+     "kb": 67
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/06/2947506_image2_1.jpg",
+     "ko": "길상도예",
+     "en": "",
+     "id": "2946113",
+     "kb": 69
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/50/2946050_image2_1.jpg",
+     "ko": "길상도예",
+     "en": "",
+     "id": "2946113",
+     "kb": 13087
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/07/2947507_image2_1.jpg",
+     "ko": "길상도예",
+     "en": "",
+     "id": "2946113",
+     "kb": 39
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/43/3508043_image2_1.jpg",
+     "ko": "학동근린공원",
+     "en": "",
+     "id": "2754735",
+     "kb": 210
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/44/3508044_image2_1.jpg",
+     "ko": "학동근린공원",
+     "en": "",
+     "id": "2754735",
+     "kb": 205
+    },
+    {
+     "img": "https://tong.visitkorea.or.kr/cms/resource/45/3508045_image2_1.jpg",
+     "ko": "학동근린공원",
+     "en": "",
+     "id": "2754735",
+     "kb": 214
     }
    ]
   },
@@ -71599,7 +72901,8 @@
      "id": "3114311",
      "eid": ""
     }
-   ]
+   ],
+   "pics": []
   },
   "busan|Haeundae": {
    "see": [
@@ -72573,7 +73876,8 @@
      "img": "",
      "id": "566822"
     }
-   ]
+   ],
+   "pics": []
   },
   "busan|Jagalchi": {
    "see": [
@@ -73582,7 +74886,8 @@
      "img": "",
      "id": "2486085"
     }
-   ]
+   ],
+   "pics": []
   },
   "busan|Gamcheon": {
    "see": [
@@ -74525,7 +75830,8 @@
      "img": "",
      "id": "2952109"
     }
-   ]
+   ],
+   "pics": []
   },
   "daegu|Seomun Market": {
    "see": [
@@ -75379,7 +76685,8 @@
      "img": "",
      "id": "506516"
     }
-   ]
+   ],
+   "pics": []
   },
   "incheon|Chinatown": {
    "see": [
@@ -76501,7 +77808,8 @@
      "img": "",
      "id": "3492276"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Suwon": {
    "see": [
@@ -77666,7 +78974,8 @@
      "img": "",
      "id": "4132933"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Paju": {
    "see": [
@@ -78030,7 +79339,8 @@
      "img": "",
      "id": "2812160"
     }
-   ]
+   ],
+   "pics": []
   },
   "gyeonggi|Gapyeong": {
    "see": [
@@ -78609,7 +79919,8 @@
      "img": "",
      "id": "3099365"
     }
-   ]
+   ],
+   "pics": []
   },
   "gangwon|Chuncheon": {
    "see": [
@@ -79685,7 +80996,8 @@
      "img": "",
      "id": "e1373574"
     }
-   ]
+   ],
+   "pics": []
   },
   "gangwon|Sokcho": {
    "see": [
@@ -80729,7 +82041,8 @@
      "img": "",
      "id": "2611034"
     }
-   ]
+   ],
+   "pics": []
   },
   "gangwon|Gangneung": {
    "see": [
@@ -81752,7 +83065,8 @@
      "img": "",
      "id": "4116994"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-chungcheong|Danyang": {
    "see": [
@@ -82297,7 +83611,8 @@
      "img": "",
      "id": "557329"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-chungcheong|Gongju": {
    "see": [
@@ -82962,7 +84277,8 @@
      "img": "",
      "id": "2877244"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-chungcheong|Buyeo": {
    "see": [
@@ -83654,7 +84970,8 @@
      "img": "",
      "id": "e3435534"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-jeolla|Jeonju": {
    "see": [
@@ -84894,7 +86211,8 @@
      "img": "",
      "id": "e1089379"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-jeolla|Gunsan": {
    "see": [
@@ -85900,7 +87218,8 @@
      "img": "",
      "id": "3483210"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-jeolla|Yeosu": {
    "see": [
@@ -86779,7 +88098,8 @@
      "img": "",
      "id": "4095228"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-jeolla|Damyang": {
    "see": [
@@ -87496,7 +88816,8 @@
      "img": "",
      "id": "506480"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-jeolla|Suncheon": {
    "see": [
@@ -88327,7 +89648,8 @@
      "img": "",
      "id": "4070242"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-jeolla|Mokpo": {
    "see": [
@@ -89776,7 +91098,8 @@
      "img": "",
      "id": "2774275"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-jeolla|Gokseong": {
    "see": [
@@ -90142,7 +91465,8 @@
      "id": "1624017",
      "eid": ""
     }
-   ]
+   ],
+   "pics": []
   },
   "north-gyeongsang|Gyeongju": {
    "see": [
@@ -91302,7 +92626,8 @@
      "img": "",
      "id": "e3447661"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-gyeongsang|Andong": {
    "see": [
@@ -91971,7 +93296,8 @@
      "img": "",
      "id": "e4076918"
     }
-   ]
+   ],
+   "pics": []
   },
   "north-gyeongsang|Pohang": {
    "see": [
@@ -92470,7 +93796,8 @@
      "img": "",
      "id": "588175"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-gyeongsang|Tongyeong": {
    "see": [
@@ -93528,7 +94855,8 @@
      "img": "",
      "id": "4013337"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-gyeongsang|Jinju": {
    "see": [
@@ -94485,7 +95813,8 @@
      "img": "",
      "id": "e1394335"
     }
-   ]
+   ],
+   "pics": []
   },
   "south-gyeongsang|Geoje": {
    "see": [
@@ -95360,7 +96689,8 @@
      "c": "FD020300"
     }
    ],
-   "fest": []
+   "fest": [],
+   "pics": []
   },
   "south-gyeongsang|Jinhae": {
    "see": [
@@ -95799,7 +97129,8 @@
      "img": "",
      "id": "523079"
     }
-   ]
+   ],
+   "pics": []
   },
   "jeju|Jeju City": {
    "see": [
@@ -96884,7 +98215,8 @@
      "img": "",
      "id": "3349628"
     }
-   ]
+   ],
+   "pics": []
   },
   "jeju|Seogwipo": {
    "see": [
@@ -97932,7 +99264,8 @@
      "img": "",
      "id": "921281"
     }
-   ]
+   ],
+   "pics": []
   },
   "jeju|Seongsan": {
    "see": [
@@ -98806,7 +100139,8 @@
      "img": "",
      "id": "3108284"
     }
-   ]
+   ],
+   "pics": []
   },
   "jeju|Jungmun": {
    "see": [
@@ -99731,7 +101065,8 @@
      "img": "",
      "id": "3318880"
     }
-   ]
+   ],
+   "pics": []
   }
  }
 }
