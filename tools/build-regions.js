@@ -37,6 +37,9 @@ const LOCKO={"Andong Old Market": "안동구시장", "Beopseongpo, Yeonggwang": 
 const popKo=v=>{const m=/^([\d.]+) million$/.exec(v||'');return m?Math.round(+m[1]*100).toLocaleString('en-US')+'만 명':v;};
 const festLi=(f,withRegion)=>`<li><b>${BI(esc(f.en)+` <span class="ko">${esc(f.ko)}</span>`,esc(f.ko))}</b><small>${f.status==='confirmed'?BI('<span class="ok">2027 dates confirmed</span>','<span class="ok">2027 날짜 확정</span>'):BI('<span class="tba">Expected</span>','<span class="tba">예상</span>')} ${BI(esc(f.when),esc(f.whenKo||f.when))} · ${BI(esc(f.town),esc(TOWNKO[f.town]||f.town))}${withRegion?` · <a href="/${f.r}/">${BI(esc(withRegion),esc(KOS[f.r]||withRegion))}</a>`:''}</small><p>${BI(esc(f.d),esc(f.dKo||f.d))}</p><p class="fl">${FD[f.ko]?`<a href="/festivals/${FD[f.ko].slug}/"><b>${BI('Full guide: what to do, getting there, tips','상세 안내: 즐길 거리, 가는 법, 팁')} →</b></a> · `:''}${f.src?`<a href="${esc(f.src)}" rel="noopener" target="_blank">${f.status==='confirmed'?BI('Date source','날짜 출처'):BI('Source','출처')} ↗</a> · `:''}<a href="${festSearch(f)}" rel="noopener" target="_blank">${BI('Check latest dates','최신 날짜 확인')} ↗</a></p></li>`;
 (async()=>{
+ // Sitemap lastmod = the day the page file last changed: today if it differs from the last commit, else that commit's date (Google trusts lastmod only when it is accurate)
+ const {execFileSync}=require('child_process');
+ const lastmod=(f,today)=>{try{const g=a=>execFileSync('git',a,{cwd:ROOT,encoding:'utf8'}).trim();if(g(['status','--porcelain','--',f]))return today;return g(['log','-1','--format=%cs','--',f])||today;}catch(e){return today;}};
  const tmp=path.join(require('os').tmpdir(),'rm-build-'+process.pid+'.html');fs.writeFileSync(tmp,patched);
  const b=await chromium.launch();const p=await b.newPage();
  await p.route(/^https?:/,r=>r.abort());
@@ -94,8 +97,8 @@ const festLi=(f,withRegion)=>`<li><b>${BI(esc(f.en)+` <span class="ko">${esc(f.k
 <meta name="twitter:image" content="${SITE}/og.png">
 <meta name="theme-color" content="#081243">
 ${icon}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap"></noscript>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 <style>${BICSS}${LTCSS}${EATCSS}
 :root{--ink:#0f1630;--mute:#5d6680;--line:#e4e8f2;--card:#f3f5fb;--blue:#1F3FD1;--red:#D63E28;color-scheme:light}
@@ -198,8 +201,8 @@ ${money}
 <meta name="twitter:image" content="${SITE}/og.png">
 <meta name="theme-color" content="#081243">
 ${icon}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap"></noscript>
 ${ev.length?`<script type="application/ld+json">${JSON.stringify(ev).replace(/</g,'\\u003c')}</script>`:''}
 ${css}
 <style>.months{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}.months a{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.4)}.months a.off{opacity:.45}
@@ -266,8 +269,8 @@ ${money}
 <meta name="twitter:image" content="${SITE}/og.png">
 <meta name="theme-color" content="#081243">
 ${icon}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap"></noscript>
 <script type="application/ld+json">${JSON.stringify([ev,bc]).replace(/</g,'\\u003c')}</script>
 ${css}
 </head>
@@ -298,7 +301,7 @@ ${money}
  festPages.push(SITE+'/deals/'); // hand-written page (deals/index.html), listed in the sitemap here
 
  // Town guide pages (/<region>/<town>/) for towns with written content in tools/town-details-*.js
- const townPages=[];
+ const townPages=[],townList=[];
  {const any=fs.readFileSync(path.join(ROOT,order[0],'index.html'),'utf8');
   const css=(any.match(/<style>[\s\S]*?<\/style>/)||[''])[0];
   const TK=(I18N.ko&&I18N.ko.T)||{};
@@ -371,8 +374,8 @@ ${money}
 <meta name="twitter:image" content="${SITE}/og.png">
 <meta name="theme-color" content="#081243">
 ${icon}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap"></noscript>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 ${css}
 ${heroImg?`<link rel="preconnect" href="https://tong.visitkorea.or.kr"><link rel="preload" as="image" href="${esc(heroImg.img)}" fetchpriority="high">`:''}
@@ -408,13 +411,18 @@ ${money}
 </body>
 </html>
 `;
-   fs.mkdirSync(path.join(ROOT,id,x.slug),{recursive:true});fs.writeFileSync(path.join(ROOT,id,x.slug,'index.html'),html);townPages.push(url);}}
+   fs.mkdirSync(path.join(ROOT,id,x.slug),{recursive:true});fs.writeFileSync(path.join(ROOT,id,x.slug,'index.html'),html);townPages.push(url);townList.push({r:id,s:x.slug,n:tn,k:tk});}}
  const today=new Date().toISOString().slice(0,10);
  // Town guide list for the homepage cards (window.RM_GUIDES in index.html)
  {const T3=require('./town-details-3.js'),G=Object.entries(TD).filter(([n,y])=>!y.auto).sort((a,b)=>(b[0] in T3)-(a[0] in T3)).map(([n,y])=>{const z=(SPOTS[y.r]||[]).find(q=>q[0]===n);return {r:y.r,s:y.slug,n,k:z?z[1]:n,rn:name(y.r),rk:((REG[y.r]&&REG[y.r].ko)||[])[0]||KOS[y.r]||R[y.r].ko};});
   const ip=path.join(ROOT,'index.html'),ix=fs.readFileSync(ip,'utf8'),re=/\/\*RM_GUIDES\*\/[\s\S]*?\/\*\/RM_GUIDES\*\//;
-  if(re.test(ix))fs.writeFileSync(ip,ix.replace(re,()=>'/*RM_GUIDES*/window.RM_GUIDES='+JSON.stringify(G).replace(/</g,'\\u003c')+';/*/RM_GUIDES*/'));}
- const urls=[SITE+'/'].concat(pages.map(id=>`${SITE}/${id}/`)).concat(townPages).concat([SITE+'/festivals/']).concat(festPages).concat([SITE+'/quest/',SITE+'/reviews/',SITE+'/advertise/',SITE+'/privacy/']);
- fs.writeFileSync(path.join(ROOT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  let nx=re.test(ix)?ix.replace(re,()=>'/*RM_GUIDES*/window.RM_GUIDES='+JSON.stringify(G).replace(/</g,'\\u003c')+';/*/RM_GUIDES*/'):ix;
+  // Crawlable links from the homepage to every town guide (the map itself is drawn by JavaScript)
+  const tre=/<!--RM_TOWNNAV-->[\s\S]*?<!--\/RM_TOWNNAV-->/;
+  const tnav='<!--RM_TOWNNAV--><nav id="tguides" aria-label="Town travel guides"><div class="wrap"><details><summary><b>Town guides · 동네 가이드</b> ('+townList.length+')</summary>'+order.map(id=>{const ts=townList.filter(t=>t.r===id);return ts.length?`<p><a href="/${id}/"><b>${esc(name(id))} <span lang="ko">${esc(KOS[id]||R[id].ko)}</span></b></a> ${ts.map(t=>`<a href="/${id}/${t.s}/">${esc(t.n)} <span lang="ko">${esc(t.k)}</span></a>`).join(' ')}</p>`:'';}).join('')+'</details></div></nav><!--/RM_TOWNNAV-->';
+  if(tre.test(nx))nx=nx.replace(tre,()=>tnav);
+  if(nx!==ix)fs.writeFileSync(ip,nx);}
+ const urls=[SITE+'/'].concat(pages.map(id=>`${SITE}/${id}/`)).concat(townPages).concat([SITE+'/festivals/']).concat(festPages).concat([SITE+'/reviews/',SITE+'/advertise/',SITE+'/privacy/']);
+ fs.writeFileSync(path.join(ROOT,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u=>`  <url><loc>${u}</loc><lastmod>${lastmod(path.join(ROOT,u.slice(SITE.length+1),'index.html'),today)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
  console.log('built',pages.length,'region pages');
 })().catch(e=>{console.error(e);process.exit(1);});
