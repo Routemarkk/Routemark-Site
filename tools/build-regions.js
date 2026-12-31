@@ -328,7 +328,8 @@ ${money}
    // Places with an official English name first, so both languages read well
    const enFirst=a=>a.slice().sort((p,q)=>(q.en?1:0)-(p.en?1:0));
    // Skip huge originals (some official photos are 10–20 MB); sizes come from tools/tourapi-photo-sizes.js
-   const pics=enFirst((ta.see||[]).filter(o=>o.img&&!(o.kb>600))).slice(0,6);
+   // Extra photos of the same sights (tools/tourapi-more-photos.js) fill pages that have few
+   const pics=enFirst((ta.see||[]).filter(o=>o.img&&!(o.kb>600))).concat((ta0.pics||[]).filter(o=>!(o.kb>600))).slice(0,9);
    // The page script shows the town's RM_PHOTOS photo in the hero (tools/town-photos.js); preload that same one
    const heroImg=PHOTOS[id+'|'+tn]?{img:PHOTOS[id+'|'+tn].src}:pics[0];
    // Gallery leaves out the photo already used as the hero
