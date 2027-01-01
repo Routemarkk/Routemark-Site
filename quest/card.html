@@ -36,9 +36,16 @@ p{margin:6px 0}
 .how3{display:grid;gap:12px;padding:0;list-style:none;margin:8px 0}
 .how3 li{display:flex;gap:10px;align-items:flex-start}
 .how3 b{flex:none;width:28px;height:28px;border-radius:50%;background:#14131c;color:var(--gold);display:grid;place-items:center;font-size:14px}
-.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.perk{border:1px solid var(--line);border-radius:12px;padding:12px}
-.perk .i{font-size:24px}
+/* Planned perks are plain info rows, not boxes, so they don't look tappable */
+.perks{list-style:none;padding:0;margin:8px 0 0}
+.perk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.perk:first-child{border-top:0}
+.perk .i{flex:none;font-size:22px;line-height:1.3}
+.perk .st{font-size:12px;color:var(--warn);font-weight:600;margin-left:6px}
+.share{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.share .qr{flex:none;width:132px;height:132px;background:#fff;border-radius:10px;padding:6px}
+.share .qr svg{display:block;width:100%;height:100%}
+.share .u{font-weight:600;word-break:break-all}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-weight:600;text-decoration:none;margin-top:10px}
 .btn.ghost{background:transparent;color:var(--blue2);border:1px solid var(--line)}
 a{color:var(--blue2)}
@@ -50,10 +57,12 @@ footer{max-width:560px;margin:0 auto;padding:8px 16px 32px;font-size:13px;color:
 <div id="app"></div>
 <footer><p data-t="foot"></p><p>© Routemark · <a href="/privacy/">Privacy</a> · <a href="/">routemark.kr</a></p></footer>
 <script src="courses.js"></script>
+<script src="qrcode.min.js"></script>
 <script>
 (function(){
 let L = RQ.lang();
 const T = (en, ko) => L === 'ko' ? ko : en;
+const PAGE = 'https://routemark.kr/quest/card.html';
 function render(){
   document.documentElement.lang = L;
   document.getElementById('lang').textContent = L === 'ko' ? 'English' : '한국어';
@@ -76,17 +85,21 @@ function render(){
       <li><b>3</b><span>${T('Show the card at partner places in that city for a member perk.','그 도시의 제휴처에서 카드를 보여 주면 혜택을 받아요.')}</span></li></ul>
       <p class="mute">${T('Step 3 is not open yet: no partners have signed up so far.','3단계는 아직 열리지 않았어요. 지금은 참여한 제휴처가 없어요.')}</p>
       <p class="mute">${T('Also planned: a special edition for overnight guests, and a local gift voucher (지역사랑상품권) handed out with the card. Both depend on each local government.','함께 계획 중: 숙박객용 특별판 카드, 카드와 함께 주는 지역사랑상품권. 둘 다 지자체마다 정해요.')}</p></div>
-    <div class="card"><h2>${T('Planned perks','계획 중인 혜택')}</h2><div class="perks">
+    <div class="card"><h2>${T('Planned perks','계획 중인 혜택')}</h2><p class="mute">${T('Nothing to tap here yet: these are the kinds of perks we plan to offer.','아직 누를 수 있는 항목은 없어요. 앞으로 준비할 혜택의 종류예요.')}</p><ul class="perks">
       ${[['🍜','Eat','먹고','Local restaurants and cafés','지역 식당·카페'],['🏯','See','보고','Museums and sights','박물관·명소'],['🚲','Play','놀고','Rides and experiences','체험·액티비티'],['🛏','Stay','자고','Guesthouses and hotels','숙소']].map(p => `
-        <div class="perk"><div class="i" aria-hidden="true">${p[0]}</div><h3>${T(p[1], p[2])}</h3><p class="mute">${T(p[3], p[4])}</p><p class="mute">${T('In preparation','준비 중')}</p></div>`).join('')}
-    </div></div>
+        <li class="perk"><span class="i" aria-hidden="true">${p[0]}</span><div><h3>${T(p[1], p[2])}<span class="st">${T('In preparation','준비 중')}</span></h3><p class="mute">${T(p[3], p[4])}</p></div></li>`).join('')}
+    </ul></div>
     <div class="card"><h2>${T('Partners by city','도시별 제휴처')}</h2>
       ${Object.values(RQ.COURSES).map(c => `<h3 style="margin-top:8px">${T(c.region[0], c.region[1])} <span class="tag">${T('Pilot','시범')}</span></h3><p class="mute">${T('No partners confirmed yet. Confirmed partners will be listed here.','아직 확정된 제휴처가 없어요. 확정되면 여기에 올려요.')}</p>`).join('')}
       <a class="btn ghost" href="./">${T('See the quest routes','퀘스트 코스 보기')}</a></div>
     <div class="card"><h2>${T('Own a shop or venue on a quest route?','퀘스트 코스에서 가게를 하시나요?')}</h2>
       <p>${T('Welcome card holders with a perk you choose. Tell us about your place and we will get back to you.','카드를 가진 여행자에게 원하는 혜택을 정해 맞이해 주세요. 가게 소개를 보내 주시면 연락드릴게요.')}</p>
       <a class="btn" href="mailto:info@routemark.kr?subject=${encodeURIComponent('Routemark Quest partner')}">✉ info@routemark.kr</a></div>
+    <div class="card"><h2>${T('Share this page','이 페이지 공유하기')}</h2><div class="share">
+      <div class="qr" id="qr" role="img" aria-label="${T('QR code for','QR 코드:')} ${PAGE}"></div>
+      <div><p class="mute">${T('Scan to open this page on a phone.','휴대폰으로 스캔하면 이 페이지가 열려요.')}</p><p class="u"><a href="${PAGE}">${PAGE.replace('https://','')}</a></p></div></div></div>
   </main>`;
+  try { const q = qrcode(0, 'M'); q.addData(PAGE); q.make(); document.getElementById('qr').innerHTML = q.createSvgTag({cellSize: 4, margin: 0, scalable: true}); } catch (e) { document.getElementById('qr').remove(); }
   document.querySelector('[data-t=foot]').textContent = T('Routemark Quest is being proposed to local governments and is not open yet. Perks, partners and card details may change.','루트마크 퀘스트는 지자체에 제안 중이며 아직 시작하지 않았어요. 혜택·제휴처·카드 내용은 바뀔 수 있어요.');
 }
 document.getElementById('lang').onclick = () => { L = L === 'ko' ? 'en' : 'ko'; localStorage.setItem('rq_lang', L); localStorage.setItem('rm-lang', L); render(); };

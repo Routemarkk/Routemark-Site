@@ -59,9 +59,14 @@ const festLi=(f,withRegion)=>`<li${f.e?` data-e="${f.e}"`:''}${f.e&&f.e<TODAY_KS
  const name=id=>id==='north-jeolla'?'Jeonbuk':R[id].en;
  const KL=q=>'https://www.klook.com/search/result/?query='+enc(q);
  const BK=q=>'https://www.booking.com/searchresults.html?ss='+enc(q);
+ /* Booking free-text search for an area or town: one place name ("Jongno & Bukchon" -> "Jongno"), the city for neighborhoods in big cities and Jeju, then the country */
+ const CITYQ={seoul:'Seoul',busan:'Busan',daegu:'Daegu',incheon:'Incheon',gwangju:'Gwangju',daejeon:'Daejeon',ulsan:'Ulsan',jeju:'Jeju'};
+ const stayQ=(nm,id)=>{const a=nm.split(' & ')[0],c=CITYQ[id];return a+', '+(c&&c!==a?c+', ':'')+'South Korea';};
  const NV=q=>'https://map.naver.com/p/search/'+enc(q);
  const GM=q=>'https://www.google.com/maps/search/?api=1&query='+enc(q);
  const ck=id=>R[id].ko;
+ /* map search for a restaurant: its town ("Byeongcheon, Cheonan" -> 병천) when the town is on the map, else the region */
+ const eatQ=(e,id)=>{const f=String(e[2]||'').split(',')[0].trim(),t=(SPOTS[id]||[]).find(x=>x[0]===f);return e[1]+' '+(t?t[1]:ck(id));};
  const pages=[];
  for(const id of order){const r=R[id],n=name(id),g=GOVD[(GOVID&&GOVID[id])||id];
   const q=r.q+', South Korea';
@@ -72,12 +77,12 @@ const festLi=(f,withRegion)=>`<li${f.e?` data-e="${f.e}"`:''}${f.e&&f.e<TODAY_KS
   const townKo=x=>{const t=(SPOTS[id]||[]).find(s=>s[0]===x);return t?t[1]:(x==='Gwangju'&&id==='gwangju'?'광주':LOCKO[x]||x);};
   const sights=(r.see||[]).map(s=>`<li><b>${BI(esc(s)+(SK[s]?` <span class="ko">${esc(SK[s])}</span>`:''),esc(SK[s]||s))}</b>${SD[s]?`<p>${BI(esc(SD[s]),esc(SDKO[s]||SD[s]))}</p>`:''}</li>`).join('');
   const towns=(SPOTS[id]||[]).map((s,i)=>`<li><b>${(t=>t?`<a href="/${id}/${t.slug}/">`:'')(TD[s[0]]&&TD[s[0]].r===id&&TD[s[0]])}${BI(esc(s[0])+` <span class="ko">${esc(s[1])}</span>`,esc(s[1]))}${TD[s[0]]&&TD[s[0]].r===id?` →</a>`:''}</b><p>${BI(esc(s[2]),esc(SG[i]||s[2]))}</p></li>`).join('');
-  const eat=(r.eat||[]).map(e=>{const m=META[e[1]]||[];return `<li><a href="${GM(e[1]+' '+ck(id))}" rel="noopener" target="_blank"><b>${BI(esc(e[0]),esc(e[1]))}</b></a>${BI(` <span class="ko">${esc(e[1])}</span>`,'')}<small>${BI(esc(e[2])+(m[0]&&T[m[0]]?' · '+esc(T[m[0]]):''),esc(townKo(e[2]))+(m[0]&&(TK[m[0]]||T[m[0]])?' · '+esc(TK[m[0]]||T[m[0]]):''))}</small><p>${BI(esc(m[1]||e[3]||''),esc(MKO[e[1]]||m[1]||e[3]||''))}</p><a href="${NV(e[1]+' '+ck(id))}" rel="noopener" target="_blank" style="font-size:13px">${BI('Naver Map','네이버 지도')}</a></li>`;}).join('');
+  const eat=(r.eat||[]).map(e=>{const m=META[e[1]]||[];return `<li><a href="${GM(eatQ(e,id))}" rel="noopener" target="_blank"><b>${BI(esc(e[0]),esc(e[1]))}</b></a>${BI(` <span class="ko">${esc(e[1])}</span>`,'')}<small>${BI(esc(e[2])+(m[0]&&T[m[0]]?' · '+esc(T[m[0]]):''),esc(townKo(e[2]))+(m[0]&&(TK[m[0]]||T[m[0]])?' · '+esc(TK[m[0]]||T[m[0]]):''))}</small><p>${BI(esc(m[1]||e[3]||''),esc(MKO[e[1]]||m[1]||e[3]||''))}</p><a href="${NV(eatQ(e,id))}" rel="noopener" target="_blank" style="font-size:13px">${BI('Naver Map','네이버 지도')}</a></li>`;}).join('');
   // Restaurants across the region from official tourism data, taking turns town by town for variety
   const rl=(SPOTS[id]||[]).map(s=>((TA[id+'|'+s[0]]||{}).eat||[]).map(x=>Object.assign({},x,{town:s[0],townKo:s[1]})));const rmix=[];
   for(let i=0;rl.some(a=>a[i]);i++)for(const a of rl)if(a[i])rmix.push(a[i]);
   const regionEat=eatBlock(rmix,{id:'eat-'+id,GM,NV,nearKo:ck(id),max:80});
-  const stays=(STAY[id]||[]).map(a=>{const k=STAYKO[a[0]]||[a[0],a[1]];return `<li><a href="${BK(a[0]+', '+q)}" rel="noopener sponsored" target="_blank"><b>${BI(esc(a[0]),esc(k[0]))}</b><span>${BI(esc(a[1]),esc(k[1]))}</span><i>${BI('Find hotels','숙소 찾기')} ↗</i></a></li>`;}).join('');
+  const stays=(STAY[id]||[]).map(a=>{const k=STAYKO[a[0]]||[a[0],a[1]];return `<li><a href="${BK(stayQ(a[0],id))}" rel="noopener sponsored" target="_blank"><b>${BI(esc(a[0]),esc(k[0]))}</b><span>${BI(esc(a[1]),esc(k[1]))}</span><i>${BI('Find hotels','숙소 찾기')} ↗</i></a></li>`;}).join('');
   const proj=(PROJ[id]||[]).map(x=>{const k=PROJKO[x[0]];const tx=(i,v)=>k?(PROJKO2[v]||k[i]):v;return `<li><b>${BI(esc(x[0]),esc(k?k[0]:x[0]))}</b><small>${BI(esc(x[1])+' · '+esc(x[3]),esc(tx(1,x[1]))+' · '+esc(tx(3,x[3])))}</small><p>${BI(esc(x[2]),esc(tx(2,x[2])))}</p></li>`;}).join('');
   const fest=FEST.list.filter(f=>f.r===id).sort((a,b)=>a.m-b.m).map(f=>festLi(f)).join('');
   const others=order.filter(o=>o!==id).map(o=>`<a href="/${o}/">${BI(esc(name(o)),KOS[o]||esc(name(o)))}</a>`).join('');
@@ -179,6 +184,10 @@ ${money}
   // Summary page: link to the festival pages that carry the full Event markup (Google event "summary page" pattern)
   const listed=FEST.list.filter(f=>f.status==='confirmed'&&f.s&&FD[f.ko]&&f.e>=new Date(Date.now()+324e5).toISOString().slice(0,10)).sort((a,b)=>a.s.localeCompare(b.s));
   const ev=listed.length?[{"@context":"https://schema.org","@type":"ItemList","itemListElement":listed.map((f,i)=>({"@type":"ListItem","position":i+1,"url":`${SITE}/festivals/${FD[f.ko].slug}/`}))}]:[];
+  // Confirmed festivals with no page of their own keep a short Event here, from the calendar data only (name, dates, town, source-checked)
+  const kstToday=new Date(Date.now()+324e5).toISOString().slice(0,10);
+  for(const f of FEST.list.filter(f=>f.status==='confirmed'&&f.s&&f.e&&!FD[f.ko]&&f.e>=kstToday).sort((a,b)=>a.s.localeCompare(b.s)))
+   ev.push({"@context":"https://schema.org","@type":"Event","name":`${f.en} 2027`,"alternateName":f.ko,"description":f.d,"startDate":f.s,"endDate":f.e,"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","image":[SITE+'/og.png'],"url":`${SITE}/festivals/`,"location":{"@type":"Place","name":`${f.town}, ${R[f.r].en}, South Korea`,"address":{"@type":"PostalAddress","addressLocality":f.town,"addressRegion":R[f.r].en,"addressCountry":"KR"}}});
   const title='Korea festivals 2027: month-by-month calendar | Routemark Korea';
   const desc='Korean festivals in 2027 by month, from ice fishing in January to lantern festivals in autumn. Confirmed dates are marked; the rest show when they are usually held.';
   // provinces first, then the big cities (Sam 2026-12-28: "큰 도가 먼저")
@@ -404,7 +413,7 @@ ${heroImg?`<link rel="preconnect" href="https://tong.visitkorea.or.kr"><link rel
 <h1>${BI(`${esc(tn)}<span class="ko">${esc(tk)}</span>`,esc(tk))}</h1>
 <span class="sig">${BI(esc(sp[2]),esc(SG[i]||sp[2]))}</span>
 <p>${BI(esc(x.intro),esc(x.introKo))}</p>
-<a class="btn b1" href="${BK(tn+', South Korea')}" rel="noopener sponsored" target="_blank">${BI(`Hotels in ${esc(tn)}`,`${esc(tk)} 숙소`)} ↗</a><a class="btn b2" href="/${id}/">${BI(`${esc(rn)} travel guide`,`${esc(nk)} 여행 가이드`)}</a>
+<a class="btn b1" href="${BK(stayQ(tn,id))}" rel="noopener sponsored" target="_blank">${BI(`Hotels in ${esc(tn)}`,`${esc(tk)} 숙소`)} ↗</a><a class="btn b2" href="/${id}/">${BI(`${esc(rn)} travel guide`,`${esc(nk)} 여행 가이드`)}</a>
 </div></div>
 <main class="w">
 ${gal?`<section><h2>${BI(`${esc(tn)} in photos`,`사진으로 보는 ${esc(tk)}`)}</h2><div class="gal">${gal}</div><p class="ko" style="font-size:12px">${TAC}</p></section>`:''}
