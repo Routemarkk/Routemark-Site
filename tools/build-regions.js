@@ -174,7 +174,9 @@ ${money}
   const css=(any.match(/<style>[\s\S]*?<\/style>/)||[''])[0];
   const byM=MON.map((mn,i)=>[mn,FEST.list.filter(f=>f.m===i+1).sort((a,b)=>(a.s||'').localeCompare(b.s||'')||a.en.localeCompare(b.en))]);
   const nConf=FEST.list.filter(f=>f.status==='confirmed').length;
-  const ev=FEST.list.filter(f=>f.s&&f.e>=new Date(Date.now()+324e5).toISOString().slice(0,10)).map(f=>({"@context":"https://schema.org","@type":"Event","name":f.en,"alternateName":f.ko,"startDate":f.s,"endDate":f.e,"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":f.town+', South Korea',"address":{"@type":"PostalAddress","addressLocality":f.town,"addressCountry":"KR"}},"description":f.d}));
+  // Summary page: link to the festival pages that carry the full Event markup (Google event "summary page" pattern)
+  const listed=FEST.list.filter(f=>f.status==='confirmed'&&f.s&&FD[f.ko]&&f.e>=new Date(Date.now()+324e5).toISOString().slice(0,10)).sort((a,b)=>a.s.localeCompare(b.s));
+  const ev=listed.length?[{"@context":"https://schema.org","@type":"ItemList","itemListElement":listed.map((f,i)=>({"@type":"ListItem","position":i+1,"url":`${SITE}/festivals/${FD[f.ko].slug}/`}))}]:[];
   const title='Korea festivals 2027: month-by-month calendar | Routemark Korea';
   const desc='Korean festivals in 2027 by month, from ice fishing in January to lantern festivals in autumn. Confirmed dates are marked; the rest show when they are usually held.';
   // provinces first, then the big cities (Sam 2026-12-28: "큰 도가 먼저")
@@ -248,9 +250,11 @@ ${money}
    const title=`${f.en} 2027: dates, what to do & how to get there | Routemark Korea`;
    const koTitle=`2027 ${f.ko}: 일정, 즐길 거리, 가는 법 | 루트마크 코리아`;
    const desc=`${f.en} runs ${f.when}. ${f.d}`.slice(0,158).replace(/\s+\S*$/,'')+'…';
-   const ev={"@context":"https://schema.org","@type":"Event","name":`${f.en} 2027`,"alternateName":f.ko,"description":x.intro,"startDate":f.s,"endDate":f.e,"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","image":[SITE+'/og.png'],"url":url,
+   const ev={"@context":"https://schema.org","@type":"Event","name":`${f.en} 2027`,"alternateName":f.ko,"description":x.intro,"startDate":f.s,"endDate":f.e,"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":x.cancelled?"https://schema.org/EventCancelled":"https://schema.org/EventScheduled","image":x.photo?[x.photo.src]:[SITE+'/og.png'],"url":url,
     "location":{"@type":"Place","name":x.venue,"address":{"@type":"PostalAddress","streetAddress":x.venue,"addressLocality":x.locality,"addressRegion":x.region,"addressCountry":"KR"}}};
-   if(x.free)ev.isAccessibleForFree=true;
+   if(x.org)ev.organizer=x.org.map(([n])=>({"@type":"Organization","name":n}));
+   // offers only where admission is confirmed (free); paid festivals are left out until an official price is published
+   if(x.free){ev.isAccessibleForFree=true;ev.offers={"@type":"Offer","price":0,"priceCurrency":"KRW","availability":"https://schema.org/InStock","url":url,"validFrom":`${f.s}T00:00:00+09:00`};}
    const bc={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Korea","item":SITE+'/'},{"@type":"ListItem","position":2,"name":"Festivals 2027","item":SITE+'/festivals/'},{"@type":"ListItem","position":3,"name":f.en,"item":url}]};
    const li=a=>a.map(([e,k])=>`<li>${BI(esc(e),esc(k))}</li>`).join('');
    const sib=FEST.list.filter(o=>o!==f&&o.r===f.r).slice(0,6).map(o=>`<li><b>${BI(esc(o.en),esc(o.ko))}</b><small>${BI(esc(o.when),esc(o.whenKo||o.when))}</small></li>`).join('');
@@ -284,12 +288,12 @@ ${css}
 <div class="crumb"><a href="/">${BI('Korea','한국')}</a> › <a href="/festivals/">${BI('Festivals 2027','2027 축제')}</a> › ${BI(esc(f.en),esc(f.ko))}</div>
 <h1>${BI(`${esc(f.en)} 2027<span class="ko">${esc(f.ko)}</span>`,`2027 ${esc(f.ko)}`)}</h1>
 ${f.e?`<p class="past" data-fe="${f.e}" hidden><b>${BI('This edition has ended. We will post the next dates when they are announced.','올해 축제는 끝났어요. 다음 날짜가 발표되면 바로 올릴게요.')}</b></p>`:''}
-<span class="sig">${BI('<span class="ok">2027 dates confirmed</span> '+esc(f.when),'<span class="ok">2027 날짜 확정</span> '+esc(f.whenKo||f.when))}</span>
+${x.cancelled?`<p><b>${BI('Cancelled: '+esc(x.cancelled[0]),'취소: '+esc(x.cancelled[1]))}</b> <a href="${esc(x.cancelled[2])}" rel="noopener" target="_blank">${BI('Source','출처')} ↗</a></p>`:`<span class="sig">${BI('<span class="ok">2027 dates confirmed</span> '+esc(f.when),'<span class="ok">2027 날짜 확정</span> '+esc(f.whenKo||f.when))}</span>`}
 <p>${BI(esc(x.intro),esc(x.introKo))}</p>
 <a class="btn b1" href="/${f.r}/">${BI(`${esc(rn)} travel guide`,`${esc(rk)} 여행 가이드`)}</a><a class="btn b2" href="${BK(x.locality+', South Korea')}" rel="noopener sponsored" target="_blank">${BI('Hotels nearby','근처 숙소')} ↗</a>
 </div></div>
 <main class="w">
-<section><h2>${BI('Dates and place','일정과 장소')}</h2><dl class="facts"><div><dt>${BI('Starts','시작')}</dt><dd>${BI(fmt(f.s),fmt(f.s,1))}</dd></div><div><dt>${BI('Ends','끝')}</dt><dd>${BI(fmt(f.e),fmt(f.e,1))}</dd></div><div><dt>${BI('Where','장소')}</dt><dd>${BI(esc(x.venue),esc(x.venueKo))}</dd></div>${x.free?`<div><dt>${BI('Admission','입장료')}</dt><dd>${BI('Free','무료')}</dd></div>`:''}</dl><p><a href="${GM(x.venueKo)}" rel="noopener" target="_blank">Google Maps ↗</a> · <a href="${NV(x.venueKo)}" rel="noopener" target="_blank">${BI('Naver Map (best for directions in Korea)','네이버 지도')} ↗</a></p></section>
+<section><h2>${BI('Dates and place','일정과 장소')}</h2><dl class="facts"><div><dt>${BI('Starts','시작')}</dt><dd>${BI(fmt(f.s),fmt(f.s,1))}</dd></div><div><dt>${BI('Ends','끝')}</dt><dd>${BI(fmt(f.e),fmt(f.e,1))}</dd></div><div><dt>${BI('Where','장소')}</dt><dd>${BI(esc(x.venue),esc(x.venueKo))}</dd></div>${x.org?`<div><dt>${BI('Organizer','주최')}</dt><dd>${BI(esc(x.org.map(o=>o[0]).join(', ')),esc(x.org.map(o=>o[1]).join(', ')))}</dd></div>`:''}${x.free?`<div><dt>${BI('Admission','입장료')}</dt><dd>${BI('Free','무료')}</dd></div>`:''}</dl><p><a href="${GM(x.venueKo)}" rel="noopener" target="_blank">Google Maps ↗</a> · <a href="${NV(x.venueKo)}" rel="noopener" target="_blank">${BI('Naver Map (best for directions in Korea)','네이버 지도')} ↗</a></p></section>
 ${x.photo?`<figure style="margin:0 0 18px"><img src="${esc(x.photo.src)}" alt="${esc(x.photo.en)}" width="800" height="533" fetchpriority="high" style="width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block;background:#e8ebf5"><figcaption style="font-size:13px;margin-top:6px">${BI(esc(x.photo.en),esc(x.photo.ko))} · ${BI('Photo: Korea Tourism Organization (TourAPI), KOGL Type 1','사진: 한국관광공사(TourAPI), 공공누리 제1유형')}</figcaption></figure>`:''}<section><h2>${BI('What to do','즐길 거리')}</h2><ul>${li(x.hi)}</ul></section>
 <section><h2>${BI('Getting there','가는 법')}</h2><p>${BI(esc(x.go),esc(x.goKo))}</p>${x.rail===false?'':`<p><a class="btn" style="background:var(--blue);color:#fff" href="https://www.letskorail.com/ebizbf/EbizbfForeign_pr16100.do?gubun=1" rel="noopener" target="_blank">${BI('Book KTX / trains (Korail)','기차 예매 (코레일)')} ↗</a></p>`}</section>
 <section><h2>${BI('Tips','알아 두면 좋은 점')}</h2><ul>${li(x.tips)}</ul></section>
