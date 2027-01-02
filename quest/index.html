@@ -173,11 +173,10 @@ function shareStep(c, s){
 }
 function spendCard(id, c, s){
   const r = c.spend; if (!r || !s.desk) return '';
-  const rule = T(`${r.receipts} same-day receipts from local places, ₩${r.minKrw.toLocaleString('en-US')} or more in total`, `동네 가게 당일 영수증 ${r.receipts}장, 합계 ${r.minKrw.toLocaleString('ko-KR')}원 이상`);
   if (s.spend) return `<div class="card step ok"><h3>🧾 ${T('Local spending (optional)','동네 소비 인증 (선택)')}</h3><p class="proof">✓ ${T('Receipts checked','영수증 확인')} · ${s.spend.n} · ₩${Number(s.spend.krw).toLocaleString()} · ${when(s.spend.t)}</p><p class="mute">${T('The benefit for this is planned and depends on the local government.','이에 따른 혜택은 계획 중이며 지자체가 정해요.')}</p></div>`;
   return `<div class="card"><h3>🧾 ${T('Local spending (optional)','동네 소비 인증 (선택)')}</h3>
-    <p>${T('Not needed for the city card. If you like, show staff ','도시 카드와는 상관없어요. 원하시면 ')}${rule}${T('. Large chains and supermarkets don’t count.','을 직원에게 보여 주세요. 대형마트와 전국 체인점은 빠져요.')}</p>
-    <p class="mute">${T('Planned: a town benefit such as a local gift voucher (지역사랑상품권). No local government has joined yet, so nothing is given now.','계획 중: 지역사랑상품권 같은 동네 혜택. 아직 참여한 지자체가 없어서 지금은 드리는 것이 없어요.')} <span class="tag">${T('Pilot plan','시범 계획')}</span></p>
+    <p>${T('Not needed for the city card. If you like, show staff your same-day receipts from local places in town. Large chains and supermarkets don’t count.','도시 카드와는 상관없어요. 원하시면 오늘 동네 가게에서 받은 영수증을 직원에게 보여 주세요. 대형마트와 전국 체인점은 빠져요.')}</p>
+    <p class="mute">${T('Planned: a town benefit such as a local gift voucher (지역사랑상품권). The local government will set the benefit and any condition for it. None has joined yet, so nothing is given now.','계획 중: 지역사랑상품권 같은 동네 혜택. 혜택과 조건은 지자체가 정해요. 아직 참여한 지자체가 없어서 지금은 드리는 것이 없어요.')} <span class="tag">${T('Pilot plan','시범 계획')}</span></p>
     <p class="mute">${T('For staff: count the receipts and the total, mark them so they can’t be reused, then enter your PIN. Only the count and total are kept, for the town’s spending statistics.','직원용: 영수증 장수와 합계를 넣고, 다시 못 쓰게 표시한 뒤 PIN을 넣어요. 장수와 합계만 남기고, 지자체 소비 통계에 써요.')}</p>
     <div class="row" style="flex-wrap:wrap"><input id="rn" inputmode="numeric" maxlength="2" placeholder="${T('Receipts','장수')}" style="max-width:90px"><input id="rk" inputmode="numeric" maxlength="8" placeholder="${T('Total ₩','합계 원')}" style="max-width:140px"></div>
     <div class="row" style="margin-top:8px"><input id="spin" type="password" inputmode="numeric" maxlength="8" placeholder="${T('Staff PIN','직원 PIN')}${demo() ? ' (demo ' + RQ.STAFF_PIN + ')' : ''}"><button class="btn small ghost" type="button" data-act="spend">${T('Save receipts','영수증 저장')}</button></div></div>`;
@@ -232,7 +231,7 @@ app.addEventListener('click', async e => {
     const n = parseInt($('#rn').value, 10), krw = parseInt(($('#rk').value || '').replace(/\D/g, ''), 10);
     if (!(n > 0) || !(krw > 0)) return toast(T('Staff: enter the number of receipts and the total','직원: 영수증 장수와 합계를 넣어 주세요'));
     if ($('#spin').value !== RQ.STAFF_PIN) return toast(T('Wrong staff PIN','직원 PIN이 틀려요'));
-    const s = Store.load(id); s.spend = {t: Date.now(), n, krw, ok: n >= c.spend.receipts && krw >= c.spend.minKrw}; Store.save(id, s); toast(T('Receipts saved','영수증 저장 완료')); course(id); return;
+    const s = Store.load(id); s.spend = {t: Date.now(), n, krw}; Store.save(id, s); toast(T('Receipts saved','영수증 저장 완료')); course(id); return;
   }
   if (act === 'share') { const d = {title: 'Routemark Quest', text: P(c.title), url: 'https://routemark.kr/quest/#c/' + id}; try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); toast(T('Link copied','링크를 복사했어요')); } } catch (err) {} return; }
   if (act === 'redeem') {
