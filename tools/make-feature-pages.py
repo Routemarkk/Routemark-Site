@@ -279,7 +279,7 @@ GS_SOON = [('Seomjingang Fairytale Garden (full opening)','섬진강 동화정�
            ('Eco forest tourism garden','생태형 산림관광정원','A forest garden with a “Supertree” observation tower, a ₩33.3 billion project.','“슈퍼트리” 전망대가 들어서는 숲 정원. 333억 원 규모 사업이에요.','By 2028','2028년까지')]
 
 def gokseong():
-    chips = ''.join(f'<li><a href="#{z[0]}">{BI(z[1], z[2])}</a></li>' for z in GS_ZONES) + f'<li><a href="#soon">{BI("Coming soon","새로 생기는 곳")}</a></li>'
+    chips = ''.join(f'<li><a href="#{z[0]}">{BI(z[1], z[2])}</a></li>' for z in GS_ZONES) + f'<li><a href="#soon">{BI("Coming soon &amp; proposed","새로 생기는 곳·추진 사업")}</a></li>'
     secs = []
     for i, (zid, nE, nK, iE, iK, cards) in enumerate(GS_ZONES):
         body = ''.join(card(c) for c in cards)
@@ -296,14 +296,21 @@ def gokseong():
         else:
             secs.append(f'<section id="{zid}"><h2>{BI(nE,nK)}</h2>{BI(iE,iK,"p","lead")}{body}</section>')
     soon = ''.join(f'<div class="d"><span class="when soon">{BI(yE,yK)}</span><h3>{BI(e(a),e(ak))}</h3>{BI(d,dk,"p")}<a class="go" href="{GS_SRC}" target="_blank" rel="noopener">{BI("Source (Korean news)","출처 (기사)")}&nbsp;↗</a></div>' for a, ak, d, dk, yE, yK in GS_SOON)
-    secs.append(f'<section id="soon" class="grey"><div><h2>{BI("Coming soon in Gokseong","곡성에 새로 생기는 곳")}</h2>{BI("Funded leisure and culture projects. Dates are the county’s plan and may change.","예산이 잡힌 레저·문화시설 사업이에요. 시기는 군의 계획이라 바뀔 수 있어요.","p","lead")}{soon}</div></section>')
+    prop = (f'<h3 style="margin-top:26px">{BI("What Gokseong is asking for","곡성이 정부에 요청하고 있는 사업")}</h3>'
+            f'<div class="d"><span class="when soon">{BI("Proposed · not approved yet","추진 중 · 아직 승인 전")}</span>'
+            f'<h3>{BI("Seomjingang water leisure complex and boat racing course","섬진강 수상레저 관광단지와 경정장")}</h3>'
+            + BI('Since 2022 Gokseong has asked the national government for a permit to run boat races (kyeongjeong) at a planned water leisure complex by the Seomjingang, with a rafting park, resort and water park, to be built with private investment. The culture ministry was hesitant in 2023. In October 2026 the South Jeolla–Gwangju mayor and the county asked the culture minister again, and the minister was reported as saying he would review it quickly. If it goes ahead, it would turn the train-village day trip into an overnight stay.',
+                 '곡성군은 2022년부터 섬진강변에 래프팅 파크, 리조트, 워터파크를 갖춘 수상레저 관광단지를 민간 투자로 만들고, 그 안에서 경정을 열 수 있게 허가해 달라고 정부에 요청하고 있어요. 2023년엔 문화체육관광부가 난색을 보였고, 2026년 10월 전남광주통합특별시장과 곡성군이 장관에게 다시 건의했어요. 장관은 서둘러 검토하겠다고 답한 것으로 보도됐어요. 성사되면 기차마을 당일 여행이 하룻밤 머무는 여행으로 바뀌어요.', 'p')
+            + f'<a class="go" href="https://www.ytn.co.kr/_ln/0115_202309280633240756" target="_blank" rel="noopener">{BI("YTN, Sep 2023 (Korean)","YTN 2023.9")}&nbsp;↗</a> · '
+            f'<a class="go" href="https://www.naewoeilbo.com/news/articleView.html?idxno=2434017" target="_blank" rel="noopener">{BI("Naewoe Ilbo, Oct 2026 (Korean)","내외일보 2026.10")}&nbsp;↗</a></div>')
+    secs.append(f'<section id="soon" class="grey"><div><h2>{BI("Coming soon in Gokseong","곡성에 새로 생기는 곳")}</h2>{BI("Funded leisure and culture projects. Dates are the county’s plan and may change.","예산이 잡힌 레저·문화시설 사업이에요. 시기는 군의 계획이라 바뀔 수 있어요.","p","lead")}{soon}{prop}</div></section>')
     secs.append(f'''<section><h2>{BI("Festivals and getting there","축제와 가는 길")}</h2><ul>
 <li>{BI("The Gokseong World Rose Festival is usually in late May, next to the train village. 2027 dates are not announced yet.","곡성세계장미축제는 보통 5월 말 기차마을 옆에서 열려요. 2027년 날짜는 아직 발표되지 않았어요.")}</li>
 <li>{BI("KTX trains that stop at Gokseong take about 2 hours from Yongsan Station in Seoul. The train village is a short walk from the station.","곡성에 서는 KTX로 서울 용산역에서 약 2시간이에요. 기차마을은 역에서 걸어서 가까워요.")}</li>
 <li>{BI("Local food to try: sundae gukbap near the station and freshwater fish stew (maeuntang) from the Seomjingang.","먹어 볼 음식: 역 근처 순대국밥, 섬진강 민물 매운탕.")}</li>
 </ul><p><a href="/south-jeolla/gokseong/">{BI("Gokseong town guide: restaurants, stays and photos","곡성 동네 가이드: 식당·숙소·사진")} →</a> · <a href="/festivals/">{BI("2027 festival calendar","2027 축제 달력")} →</a></p></section>''')
     tE, tK = 'Gokseong: steam train, roses and the Seomjingang, a KTX day trip · Routemark Korea', '곡성: 증기기관차·장미·섬진강 KTX 당일 여행 · 루트마크 코리아'
-    desc = 'Gokseong by area: the walkable station zone with the five-day market and Seomjingang Train Village, river activities, quiet forests and temples, and new leisure and culture projects coming in 2027–2028.'
+    desc = 'Gokseong by area: the walkable station zone with the five-day market and Seomjingang Train Village, river activities, quiet forests and temples, new leisure and culture projects coming in 2027–2028, and the proposed boat racing and water leisure complex.'
     out = HEAD.format(title=tE, desc=e(desc), ogt='Gokseong: steam train, roses and the Seomjingang', path='/gokseong/')
     out += f'''<div class="hero"><div class="w">
 <div class="crumb"><a href="/">{BI("Korea","한국")}</a> › <a href="/south-jeolla/">{BI("South Jeolla","전남")}</a> › {BI("Gokseong","곡성")}</div>
