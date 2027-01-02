@@ -318,7 +318,7 @@ def daegu():
             secs.append(f'<section id="{zid}"><h2>{BI(nE,nK)}</h2>{BI(iE,iK,"p","lead")}{body}</section>')
     total = sum(len(m) for _, _, m in ALL)
     def tile(en, k):
-        img = (f'<img src="{ALL_PH[k]}" alt="{e(en)}" width="940" height="626" loading="lazy" decoding="async">' if k in ALL_PH
+        img = (f'<img src="{ALL_PH[k].replace("_image2_1", "_image3_1")}" alt="{e(en)}" width="300" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(&#39;_image3_1&#39;,&#39;_image2_1&#39;)">' if k in ALL_PH
                else f'<span class="noph">{BI("No official photo","공식 사진 없음")}</span>')
         return (f'<li><a href="https://map.naver.com/p/search/{quote(k if "대구" in k else "대구 "+k)}" target="_blank" rel="noopener">'
                 f'{img}<span class="n">{BI(e(en), e(k))}</span></a></li>')
