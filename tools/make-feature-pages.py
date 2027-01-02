@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the hand-made feature pages: /daegu/markets/ and /gokseong/.
+"""Builds the hand-made feature pages: /daegu/markets/, /gokseong/ and /about/.
 Run from the repo root:  python3 tools/make-feature-pages.py .
 Style is copied from deals/index.html. Facts come from the Korea Tourism
 Organization (TourAPI) entries named in each card; check them again before editing."""
@@ -10,14 +10,27 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 CHECKED_EN, CHECKED_KO = 'January 2, 2027', '2027년 1월 2일'
 e = html.escape
 
+import json
+def ld(path, crumbs, name, desc, place=None):
+    """JSON-LD for search engines: breadcrumb trail, the page, and the place it is about."""
+    items = [{'@type': 'ListItem', 'position': 1, 'name': 'Korea', 'item': 'https://routemark.kr/'}]
+    items += [{'@type': 'ListItem', 'position': i + 2, 'name': n, 'item': 'https://routemark.kr' + u} for i, (n, u) in enumerate(crumbs)]
+    g = [{'@type': 'BreadcrumbList', 'itemListElement': items},
+         {'@type': 'WebPage', 'name': name, 'description': desc, 'url': 'https://routemark.kr' + path, 'inLanguage': ['en', 'ko'],
+          'publisher': {'@type': 'Organization', 'name': 'Routemark Korea', 'url': 'https://routemark.kr/'}}]
+    if place:
+        g.append({'@type': 'TouristDestination', 'name': place, 'description': desc, 'url': 'https://routemark.kr' + path,
+                  'containedInPlace': {'@type': 'Country', 'name': 'South Korea'}})
+    return '\n<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
 def BI(en, ko, tag='span', cls=''):
     c = f' class="{cls}"' if cls else ''
     return f'<{tag}{c} data-l="en">{en}</{tag}><{tag}{c} data-l="ko" lang="ko">{ko}</{tag}>'
 
 def maps(ko):
     q = quote(ko)
-    return (f'<a class="go" href="https://map.naver.com/p/search/{q}" target="_blank" rel="noopener">Naver Map&nbsp;↗</a> · '
-            f'<a class="go" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">Google Maps&nbsp;↗</a>')
+    return (f'<a class="go" href="https://map.naver.com/p/search/{q}" target="_blank" rel="noopener">{BI("Naver Map","네이버 지도")}&nbsp;↗</a> · '
+            f'<a class="go" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">{BI("Google Maps","구글 지도")}&nbsp;↗</a>')
 
 def card(c):
     en, ko, tagE, tagK, dE, dK, q = c[:7]
@@ -38,12 +51,12 @@ HEAD = '''<!DOCTYPE html>
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://routemark.kr{path}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://routemark.kr/og.png">
+<meta property="og:image" content="https://routemark.kr{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://routemark.kr/og.png">
-<meta name="theme-color" content="#081243">
+<meta name="twitter:image" content="https://routemark.kr{og}">
+<meta name="theme-color" content="#081243">{ld}
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Noto+Sans+KR:wght@400;700&display=swap"></noscript>
@@ -98,7 +111,7 @@ footer{{color:var(--mute);font-size:14px;padding:24px 0 44px;border-top:1px soli
 '''
 
 def tail(titleEn, titleKo, footEn, footKo):
-    return f'''<footer><div class="w">{BI(footEn, footKo)}<br>© 2027 Routemark Korea · <a href="mailto:info@routemark.kr">info@routemark.kr</a> · <a href="/guides/">{BI('Travel guides','여행 가이드')}</a> · <a href="/privacy/">{BI('Privacy','개인정보 처리방침')}</a></div></footer>
+    return f'''<footer><div class="w">{BI(footEn, footKo)}<br>© 2027 Routemark Korea · <a href="mailto:info@routemark.kr">info@routemark.kr</a> · <a href="/guides/">{BI('Travel guides','여행 가이드')}</a> · <a href="/about/">{BI('About','소개')}</a> · <a href="/privacy/">{BI('Privacy','개인정보 처리방침')}</a></div></footer>
 <script>
 {{const H=document.documentElement;
 function setLang(l){{H.lang=l;document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.set===l));document.title=l==='ko'?{titleKo!r}:{titleEn!r};}}
@@ -238,7 +251,7 @@ def daegu():
     secs.append(questbox('We are preparing a collectible city card for visitors who explore a town’s markets and streets in person. It is not running in Daegu yet.','직접 시장과 골목을 둘러본 여행자에게 드리는 도시 카드를 준비하고 있어요. 대구에서는 아직 운영하지 않아요.'))
     tE, tK = 'Daegu traditional markets by area: Gyodong, Dongseong-ro, Seomun, Chilseong · Routemark Korea', '대구 전통시장 구역별 안내: 교동·동성로·서문·칠성 · 루트마크 코리아'
     desc = 'Daegu’s traditional markets grouped by area: the Gyodong and Dongseong-ro downtown walk, Seomun, Dalseong Park dawn market, Chilseong night market, Pyeonghwa, Gwanmun and all 45 KTO-listed markets by district.'
-    out = HEAD.format(title=tE, desc=e(desc), ogt='Daegu traditional markets, area by area', path='/daegu/markets/')
+    out = HEAD.format(title=tE, desc=e(desc), ogt='Daegu traditional markets, area by area', path='/daegu/markets/', og='/og/daegu-markets.jpg', ld=ld('/daegu/markets/', [('Daegu','/daegu/'),('Markets','/daegu/markets/')], tE, desc))
     out += f'''<div class="hero"><div class="w">
 <div class="crumb"><a href="/">{BI("Korea","한국")}</a> › <a href="/daegu/">{BI("Daegu","대구")}</a> › {BI("Markets","전통시장")}</div>
 {BI("Daegu’s traditional markets, area by area","대구 전통시장, 구역별로 보기","h1")}
@@ -321,7 +334,7 @@ def gokseong():
     secs.append(questbox('We are preparing a collectible city card for visitors who travel a town’s route in person. It is not running in Gokseong yet.','직접 그 도시의 코스를 여행한 사람에게 드리는 도시 카드를 준비하고 있어요. 곡성에서는 아직 운영하지 않아요.'))
     tE, tK = 'Gokseong: steam train, roses and the Seomjingang, a KTX day trip · Routemark Korea', '곡성: 증기기관차·장미·섬진강 KTX 당일 여행 · 루트마크 코리아'
     desc = 'Gokseong by area: the walkable station zone with the five-day market and Seomjingang Train Village, river activities, quiet forests and temples, new leisure and culture projects coming in 2027–2028, and the proposed boat racing and water leisure complex.'
-    out = HEAD.format(title=tE, desc=e(desc), ogt='Gokseong: steam train, roses and the Seomjingang', path='/gokseong/')
+    out = HEAD.format(title=tE, desc=e(desc), ogt='Gokseong: steam train, roses and the Seomjingang', path='/gokseong/', og='/og/gokseong.jpg', ld=ld('/gokseong/', [('South Jeolla','/south-jeolla/'),('Gokseong','/gokseong/')], tE, desc, place='Gokseong County'))
     out += f'''<div class="hero"><div class="w">
 <div class="crumb"><a href="/">{BI("Korea","한국")}</a> › <a href="/south-jeolla/">{BI("South Jeolla","전남")}</a> › {BI("Gokseong","곡성")}</div>
 {BI("Gokseong: steam trains, roses and the Seomjingang","곡성: 증기기관차, 장미, 섬진강","h1")}
@@ -336,5 +349,61 @@ def gokseong():
                 f'{CHECKED_KO} 확인. 장소 설명 출처: 한국관광공사(TourAPI)와 링크한 자료. 루트마크는 독립 사이트이며 곡성군과 관계가 없어요.')
     write('/gokseong/', out)
 
+# ---------------------------------------------------------------- About
+def about():
+    def blk(hE, hK, items):
+        lis = ''.join(f'<li>{BI(a, b)}</li>' for a, b in items)
+        return f'<section><h2>{BI(hE, hK)}</h2><ul>{lis}</ul></section>'
+    secs = [
+     blk('What Routemark is', '루트마크는 어떤 곳인가요', [
+      ('An independent travel map of Korea’s 18 regions, written in English for visitors from overseas and readable in Korean with one tap.',
+       '해외 여행자를 위해 영어로 만든 한국 18개 지역 여행 지도예요. 버튼 하나로 한국어로도 볼 수 있어요.'),
+      ('Each region opens town by town: what to see, what to eat, where to stay, how to get there by KTX or bus, and the official links for help.',
+       '지역마다 동네 단위로 볼거리, 먹거리, 숙소 지역, KTX·버스로 가는 길, 공식 안내 링크를 정리해요.'),
+      ('Feature pages go deeper on places that are easy to miss, such as Daegu’s traditional markets and Gokseong on the Seomjingang.',
+       '대구 전통시장, 섬진강 곡성처럼 여행자가 놓치기 쉬운 곳은 따로 깊이 있는 페이지로 소개해요.')]),
+     blk('How we check information', '정보는 이렇게 확인해요', [
+      ('Facts come from official sources: the Korea Tourism Organization (TourAPI), city and county websites, and national news. Each page says when it was last checked.',
+       '한국관광공사(TourAPI), 시·군 누리집, 주요 언론 같은 공식 자료를 바탕으로 해요. 페이지마다 마지막 확인 날짜를 적어요.'),
+      ('New projects are shown as “coming” only when they are approved or funded. Proposals are labelled “Proposed · not approved yet” with a source.',
+       '새 사업은 승인되거나 예산이 잡힌 것만 “새로 생기는 곳”으로 보여 줘요. 추진 중인 사업은 “아직 승인 전”이라고 출처와 함께 표시해요.'),
+      ('Photos carry their source and licence, mostly Korea Tourism Organization images under KOGL Type 1.',
+       '사진에는 출처와 이용 조건을 함께 적어요. 대부분 공공누리 제1유형 한국관광공사 사진이에요.'),
+      ('Prices and timetables change. We give a price only when an official source shows it, and link to that source.',
+       '요금과 시간표는 바뀌어요. 공식 자료에 나온 가격만 적고, 그 자료를 링크해요.')]),
+     blk('Independence and money', '독립성과 수익', [
+      ('Being on Routemark is free for every region, and corrections are always free.',
+       '모든 지역은 무료로 소개되고, 잘못된 정보를 고치는 것도 늘 무료예요.'),
+      ('Paid placements are marked “Advertisement” and never change what we write about a place.',
+       '유료 광고에는 “광고” 표시를 하고, 광고가 장소 설명 내용을 바꾸지 않아요.'),
+      ('Some booking links are affiliate links: we may earn a commission at no extra cost to you. Bookings are made on the partner’s site.',
+       '일부 예약 링크는 제휴 링크예요. 추가 비용 없이 루트마크에 수수료가 지급될 수 있고, 예약은 제휴사 사이트에서 이뤄져요.'),
+      ('Routemark is not run by, or affiliated with, any city, county or government body.',
+       '루트마크는 어떤 지자체나 정부 기관이 운영하거나 제휴한 사이트가 아니에요.')]),
+    ]
+    secs.append('<section class="grey"><div><h2>' + BI("For cities, counties and tourism offices","지자체·관광 기관 담당자께") + '</h2>'
+        + BI("We work with local governments that want more overseas visitors: an English region page built from your official sources, English Shorts about your flagship places, and a visitor mission with a collectible city card, confirmed at your tourist information center.",
+             "해외 관광객을 늘리고 싶은 지자체와 함께 일해요. 공식 자료로 만든 영어 지역 페이지, 대표 명소를 소개하는 영어 쇼츠, 관광안내소에서 확인하고 도시 카드를 드리는 방문 미션을 준비해 드려요.","p","lead")
+        + '<p><a class="go" href="/advertise/">' + BI("Partner and ad options","협력·광고 안내") + ' →</a> · <a class="go" href="/gokseong/">' + BI("Example: Gokseong","예시: 곡성")
+        + ' →</a> · <a class="go" href="/daegu/markets/">' + BI("Example: Daegu markets","예시: 대구 전통시장") + ' →</a></p></div></section>')
+    secs.append('<section><h2>' + BI("Contact and corrections","문의와 정정 요청") + '</h2>'
+        + BI("Found something out of date, or want to work with us? Email us and we will reply in English or Korean.","바뀐 정보를 발견했거나 함께 일하고 싶으시면 메일 주세요. 한국어나 영어로 답장드려요.","p")
+        + '<p><a class="go" href="mailto:info@routemark.kr">info@routemark.kr</a> · <a class="go" href="https://www.youtube.com/@Routemarkk" target="_blank" rel="noopener">YouTube&nbsp;↗</a> · '
+        + '<a class="go" href="https://www.instagram.com/routemarkk" target="_blank" rel="noopener">Instagram&nbsp;↗</a></p></section>')
+    tE, tK = 'About Routemark Korea: an independent English travel map of Korea', '루트마크 코리아 소개: 해외 여행자를 위한 한국 여행 지도'
+    desc = 'Routemark Korea is an independent travel map of Korea’s 18 regions for overseas visitors, in English and Korean: how we check information, how the site is funded, and how cities and counties can work with us.'
+    org = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Routemark Korea', 'url': 'https://routemark.kr/',
+           'logo': 'https://routemark.kr/og.png', 'email': 'info@routemark.kr',
+           'sameAs': ['https://www.youtube.com/@Routemarkk', 'https://www.instagram.com/routemarkk']}
+    ldo = '\n<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>'
+    out = HEAD.format(title=tE, desc=e(desc), ogt='About Routemark Korea', path='/about/', og='/og.png', ld=ldo)
+    out += ('<div class="hero"><div class="w">\n<div class="crumb"><a href="/">' + BI("Korea","한국") + '</a> › ' + BI("About","소개") + '</div>\n'
+        + BI("A travel map of Korea, town by town","한국을 동네 단위로 보는 여행 지도","h1") + '\n'
+        + BI("Routemark helps travelers from overseas plan trips beyond Seoul, with checked facts, clear directions and links to official help.","루트마크는 해외 여행자가 서울 밖까지 여행을 계획할 수 있도록, 확인된 정보와 쉬운 길 안내, 공식 안내 링크를 모아 둔 사이트예요.","p")
+        + '\n</div></div>\n<main class="w">\n' + ''.join(secs) + '\n</main>\n')
+    out += tail(tE, tK, f'Checked {CHECKED_EN}.', f'{CHECKED_KO} 확인.')
+    write('/about/', out)
+
 daegu()
 gokseong()
+about()

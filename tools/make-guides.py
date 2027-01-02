@@ -56,7 +56,7 @@ def page(slug, title_en, title_ko, desc_en, h1_en, h1_ko, intro_en, intro_ko, bo
 <main class="w">
 {body}
 </main>
-<footer><div class="w">{bi(f'Checked {CHECKED_EN}. Rules, fares and timetables change: confirm on the official site before you travel. Routemark is not affiliated with the Korean government or the transport operators named here.', f'{CHECKED_KO} 확인. 규정, 요금, 시간표는 바뀔 수 있으니 떠나기 전에 공식 사이트에서 확인하세요. 루트마크는 한국 정부나 여기 나온 교통 회사와 관계가 없어요.', 'span')}<br>© 2027 Routemark Korea · <a href="mailto:info@routemark.kr">info@routemark.kr</a> · <a href="/privacy/"><span data-l="en">Privacy</span><span data-l="ko" lang="ko">개인정보 처리방침</span></a></div></footer>
+<footer><div class="w">{bi(f'Checked {CHECKED_EN}. Rules, fares and timetables change: confirm on the official site before you travel. Routemark is not affiliated with the Korean government or the transport operators named here.', f'{CHECKED_KO} 확인. 규정, 요금, 시간표는 바뀔 수 있으니 떠나기 전에 공식 사이트에서 확인하세요. 루트마크는 한국 정부나 여기 나온 교통 회사와 관계가 없어요.', 'span')}<br>© 2027 Routemark Korea · <a href="mailto:info@routemark.kr">info@routemark.kr</a> · <a href="/about/"><span data-l="en">About</span><span data-l="ko" lang="ko">소개</span></a> · <a href="/privacy/"><span data-l="en">Privacy</span><span data-l="ko" lang="ko">개인정보 처리방침</span></a></div></footer>
 <script>
 {{const H=document.documentElement,T={json.dumps({'en': title_en + ' · Routemark Korea', 'ko': title_ko + ' · 루트마크 코리아'}, ensure_ascii=False)};
 function setLang(l){{H.lang=l;document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.set===l));document.title=T[l];}}
