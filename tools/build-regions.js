@@ -28,6 +28,9 @@ const KOS={gyeonggi:'경기',gangwon:'강원','north-chungcheong':'충북','sout
 const TOWNKO={'Ulju':'울주','Hwacheon':'화천','Taebaek':'태백','Pyeongchang':'평창','Gwangyang':'광양','Gurye':'구례','Changwon (Jinhae)':'창원 진해','Jindo':'진도','Yeouido':'여의도','Seogwipo':'서귀포','Jeonju':'전주','Hampyeong':'함평','Damyang':'담양','Boseong':'보성','Jongno':'종로','Namwon':'남원','Haeundae':'해운대','Chuncheon':'춘천','Gokseong':'곡성','Pohang':'포항','Gangneung':'강릉','Daegu':'대구','Boryeong':'보령','Songdo':'송도','Tongyeong':'통영','Daejeon':'대전','Muju':'무주','Andong':'안동','Gongju':'공주','Cheongju':'청주','Jinju':'진주','Suwon':'수원','Gapyeong':'가평','Gimje':'김제','Gwangju':'광주','Boeun':'보은','Jeju City':'제주시','Gwangalli':'광안리'};
 // bilingual text: English shows unless <html lang="ko"> (only /festivals/ switches; region pages stay English)
 const BI=(en,ko)=>`<span class="xe">${en}</span><span class="xk" lang="ko">${ko}</span>`;
+const FEAT={daegu:['/daegu/markets/','Daegu traditional markets, area by area','대구 전통시장 구역별 안내'],gokseong:['/gokseong/','Gokseong by area: station, river and what’s coming','곡성 구역별 안내: 역 주변·섬진강·새로 생기는 곳'],'seomun-market':0,'pyeonghwa-market':0,yangnyeongsi:0};
+FEAT['seomun-market']=FEAT['pyeonghwa-market']=FEAT.yangnyeongsi=FEAT.daegu;
+const FEATBOX=k=>FEAT[k]?`<section><p><a class="btn" style="background:var(--card)" href="${FEAT[k][0]}">${BI(FEAT[k][1],FEAT[k][2])} →</a></p></section>\n`:'';
 const BICSS='html:not([lang=ko]) .xk,html[lang=ko] .xe{display:none}';
 // EN / 한국어 switch shared by region pages and /festivals/. English is the default; ?lang= or the homepage choice (rm-lang) picks Korean.
 const LT='<div class="lt" role="group" aria-label="Language"><button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="ko" aria-pressed="false">한국어</button></div>';
@@ -145,6 +148,7 @@ footer{color:var(--mute);font-size:14px;padding:20px 0 40px}
 <a class="btn b1" href="/#${id}">${BI(`Explore ${esc(n)} on the interactive map`,`지도에서 ${esc(nk)} 둘러보기`)}</a><a class="btn b2" href="${BK(q)}" rel="noopener sponsored" target="_blank">${BI(`Hotels in ${esc(n)}`,`${esc(nk)} 숙소`)} ↗</a>${SHORTS[id]?`<a class="btn b2" href="${SHORTS[id]}" rel="noopener" target="_blank">▶ ${BI(`Watch the ${esc(n)} Short`,`${esc(nk)} 쇼츠 보기`)}</a>`:''}
 </div></div>
 <main class="w">
+${FEATBOX(id)}
 ${towns?`<section><h2>${BI(`Towns to know in ${esc(n)}`,`${esc(nk)}의 주요 동네`)}</h2><ul class="l">${towns}</ul></section>`:''}
 <section><h2>${BI('Top things to see','꼭 가 볼 곳')}</h2><ul class="l">${sights}</ul>${(r.do||[]).length?`<h3>${BI('Don’t miss','놓치지 마세요')}</h3><ul>${r.do.map(d=>`<li>${BI(esc(d),esc(XKO[d]||d))}</li>`).join('')}</ul>`:''}<p><a class="btn" style="background:var(--card)" href="${KL(r.q)}" rel="noopener sponsored" target="_blank">${BI(`Tours &amp; tickets in ${esc(n)}`,`${esc(nk)} 투어·입장권`)} ↗</a></p></section>
 ${fest?`<section id="festivals"><h2>${BI(`Festivals in ${esc(n)} (2027)`,`${esc(nk)} 축제 (2027)`)}</h2><ul class="l">${fest}</ul><p class="ko" style="font-size:13px">${BI('“Expected” means the 2027 dates are not announced yet; timing is based on past years. <a href="/festivals/">See the full 2027 festival calendar</a>','“예상”은 2027년 날짜가 아직 발표되지 않아 예년 시기를 보여 준다는 뜻이에요. <a href="/festivals/">2027 전국 축제 달력 보기</a>')}</p></section>${PASTJS}`:''}
@@ -311,6 +315,7 @@ ${money}
 `;
    fs.mkdirSync(path.join(ROOT,'festivals',x.slug),{recursive:true});fs.writeFileSync(path.join(ROOT,'festivals',x.slug,'index.html'),html);festPages.push(url);}}
  festPages.push(SITE+'/deals/');
+festPages.push(SITE+'/daegu/markets/',SITE+'/gokseong/'); // hand-written feature pages (tools/make-feature-pages.py)
 festPages.push(SITE+'/guides/',SITE+'/guides/arriving-in-korea/',SITE+'/guides/getting-around-korea/'); // hand-written guide pages // hand-written page (deals/index.html), listed in the sitemap here
 
  // Town guide pages (/<region>/<town>/) for towns with written content in tools/town-details-*.js
@@ -407,6 +412,7 @@ ${heroImg?`<link rel="preconnect" href="https://tong.visitkorea.or.kr"><link rel
 <a class="btn b1" href="${BK(tn+', South Korea')}" rel="noopener sponsored" target="_blank">${BI(`Hotels in ${esc(tn)}`,`${esc(tk)} 숙소`)} ↗</a><a class="btn b2" href="/${id}/">${BI(`${esc(rn)} travel guide`,`${esc(nk)} 여행 가이드`)}</a>
 </div></div>
 <main class="w">
+${FEATBOX(x.slug)}
 ${gal?`<section><h2>${BI(`${esc(tn)} in photos`,`사진으로 보는 ${esc(tk)}`)}</h2><div class="gal">${gal}</div><p class="ko" style="font-size:12px">${TAC}</p></section>`:''}
 <section><h2>${BI(`Things to do in ${esc(tn)}`,`${esc(tk)} 볼거리`)}</h2><ul class="l">${see}</ul>${x.auto?`<p class="ko" style="font-size:12px">${BI('Descriptions: Korea Tourism Organization (TourAPI). English names in plain letters are romanised from Korean.','설명 출처: 한국관광공사(TourAPI)')}</p>`:''}${moreSee}<p><a class="btn" style="background:var(--card)" href="${KL(tn+' Korea')}" rel="noopener sponsored" target="_blank">${BI(`Tours &amp; tickets in ${esc(tn)}`,`${esc(tk)} 투어·입장권`)} ↗</a></p></section>
 <section><h2>${BI(`What to eat in ${esc(tn)}`,`${esc(tk)} 먹거리`)}</h2>${dish?`<ul class="l">${dish}</ul>`:''}${eats?`<h3>${BI('Places to try','가 볼 만한 식당')}</h3><ul class="l">${eats}</ul>`:''}${moreEat?`<h3>${BI('More restaurants and cafés nearby','주변 식당·카페 더 보기')}</h3>${moreEat}<p class="ko" style="font-size:12px">${TAC}</p>`:''}</section>
