@@ -13,6 +13,7 @@ window.RQ = (function () {
       gift: ['Numbered Gokseong city card in lacquer and mother-of-pearl (sample design)', '번호가 새겨진 곡성 옻칠·자개 도시 카드 (예시 디자인)'],
       desk: ['Gokseong tourist information center', '곡성 관광안내소'],
       sample: true,
+      spend: { receipts: 2, minKrw: 20000 }, // optional local-spending step, pilot example; each local government sets its own rule and benefit
       pick: 1, // photo spots: finish any one of them. Spots stay within walking distance of the desk (train village entrance).
       greet: ['annyeonghaseyo, Gokseong!', '안녕하세요, 곡성!'], // optional bonus at the desk: staff say it, the visitor repeats it
       steps: [
