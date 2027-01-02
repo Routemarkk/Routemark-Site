@@ -19,6 +19,16 @@
   "t": "부산 자갈치시장",
   "id": "132190"
  },
+ "daegu/seomun-market|서문시장": {
+  "img": "https://tong.visitkorea.or.kr/cms/resource/27/4163127_image2_1.png",
+  "t": "대구 서문시장 & 서문시장 야시장",
+  "id": "132532"
+ },
+ "daegu/seomun-market|서문야시장": {
+  "img": "https://tong.visitkorea.or.kr/cms/resource/15/4149315_image2_1.jpg",
+  "t": "대구 서문시장 & 서문시장 야시장",
+  "id": "132532"
+ },
  "daegu/seomun-market|청라언덕과 계산성당": {
   "img": "https://tong.visitkorea.or.kr/cms/resource/65/3095965_image2_1.jpg",
   "t": "[한류대표코스]청라언덕",
@@ -49,6 +59,11 @@
   "t": "강릉 오죽헌·시립박물관",
   "id": "129784"
  },
+ "gangwon/gangneung|정동진": {
+  "img": "https://tong.visitkorea.or.kr/cms/resource/07/4093707_image2_1.jpg",
+  "t": "정동진역",
+  "id": "2605193"
+ },
  "gangwon/sokcho|설악산국립공원": {
   "img": "https://tong.visitkorea.or.kr/cms/resource/45/3505945_image2_1.jpg",
   "t": "설악산국립공원(남설악)",
@@ -58,6 +73,11 @@
   "img": "https://tong.visitkorea.or.kr/cms/resource/67/4041467_image2_1.jpg",
   "t": "속초관광수산시장",
   "id": "1260275"
+ },
+ "gangwon/wonju|원주교육문화관 독도체험관": {
+  "img": "https://tong.visitkorea.or.kr/cms/resource/88/3453088_image2_1.jpg",
+  "t": "원주교육문화관 독도체험관",
+  "id": "3453166"
  },
  "gyeonggi/gapyeong|쁘띠프랑스": {
   "img": "https://tong.visitkorea.or.kr/cms/resource/31/4177431_image2_1.JPG",
@@ -184,6 +204,11 @@
   "t": "경암동 철길마을",
   "id": "2605528"
  },
+ "north-jeolla/gunsan|선유도": {
+  "img": "https://tong.visitkorea.or.kr/cms/resource/44/4158844_image2_1.jpg",
+  "t": "선유도",
+  "id": "226923"
+ },
  "north-jeolla/jeonju|경기전": {
   "img": "https://tong.visitkorea.or.kr/cms/resource_photo/45/3365745_image2_1.jpg",
   "t": "전주 경기전",
@@ -308,6 +333,11 @@
   "img": "https://tong.visitkorea.or.kr/cms/resource/04/3516504_image2_1.jpg",
   "t": "경화역 벚꽃길",
   "id": "716272"
+ },
+ "south-gyeongsang/jinju|국립진주박물관": {
+  "img": "https://tong.visitkorea.or.kr/cms/resource/99/4122399_image2_1.JPG",
+  "t": "국립진주박물관",
+  "id": "129774"
  },
  "south-gyeongsang/tongyeong|한려수도 조망 케이블카": {
   "img": "https://tong.visitkorea.or.kr/cms/resource_photo/35/3478735_image2_1.jpg",

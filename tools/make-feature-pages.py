@@ -33,10 +33,11 @@ def maps(ko):
             f'<a class="go" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">{BI("Google Maps","구글 지도")}&nbsp;↗</a>')
 
 # Official photos: Korea Tourism Organization (TourAPI), KOGL Type 1 only, each checked by eye (2027-01-02).
-# A place with no Type 1 photo of that exact place gets none (Seomun, Bullo, Sinmae, Dalseong Park dawn market,
+# Extra Type 1 photos come from TourAPI detailImage2 (e.g. Seomun Market). A place with no Type 1 photo of that exact place gets none (Bullo, Sinmae, Dalseong Park dawn market,
 # Gokseong five-day market, Gichadang market, Fairytale Garden, Gajeong, paragliding).
 KOGL = 'https://www.kogl.or.kr/info/licenseType1.do'
 CARD_PH = {
+ "서문시장 · 서문야시장": "https://tong.visitkorea.or.kr/cms/resource/27/4163127_image2_1.png",
  "번개시장": "https://tong.visitkorea.or.kr/cms/resource/73/3569673_image2_1.JPG",
  "교동시장": "https://tong.visitkorea.or.kr/cms/resource/92/3570092_image2_1.JPG",
  "약령시 · 대구한약재도매시장": "https://tong.visitkorea.or.kr/cms/resource/54/3578154_image2_1.JPG",
@@ -55,6 +56,7 @@ CARD_PH = {
  "국립곡성치유의숲": "https://tong.visitkorea.or.kr/cms/resource/32/4143732_image2_1.jpg"
 }
 ALL_PH = {
+ "서문시장": "https://tong.visitkorea.or.kr/cms/resource/27/4163127_image2_1.png",
  "교동시장": "https://tong.visitkorea.or.kr/cms/resource/92/3570092_image2_1.JPG",
  "번개시장": "https://tong.visitkorea.or.kr/cms/resource/73/3569673_image2_1.JPG",
  "대구 한약재 도매시장": "https://tong.visitkorea.or.kr/cms/resource/54/3578154_image2_1.JPG",
