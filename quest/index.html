@@ -111,8 +111,8 @@ function home(){
     <p class="mute">${T('Pilot version. Local governments have not joined yet, so routes are samples and no real card is given.','시범 버전이에요. 아직 참여 지자체가 없어서 코스는 예시이고, 실제 카드는 지급되지 않아요.')}</p>
     <div class="card"><h2>${T('How it works','이렇게 해요')}</h2><ul class="how3">
       <li><b>1</b><span>${T('Pick one of three photo spots a short walk from the tourist information center, and take a photo there with the app camera.','관광안내소에서 걸어갈 수 있는 사진 장소 세 곳 중 한 곳을 골라, 앱 카메라로 그 자리에서 사진을 찍어요.')}</span></li>
-      <li><b>2</b><span>${T('Post that photo on Instagram or any social media with #Routemark, the town name and #gift.','그 사진을 인스타그램 등 SNS에 #Routemark, 동네 이름, #선물제공 태그와 함께 올려요.')}</span></li>
-      <li><b>3</b><span>${T('At the tourist information center, scan the desk QR and show your pass and your post to staff. The local government gives you its numbered city card. Visitors from Korea and abroad are all welcome.','관광안내소에서 안내 화면 QR을 찍고, 완주 화면과 게시물을 직원에게 보여 주면 지자체가 번호가 새겨진 도시 카드를 드려요. 한국인도 외국인도 누구나 참여할 수 있어요.')}</span></li>
+      <li><b>2</b><span>${T('Keep the photo in the app. No posting needed: you just show it on your phone.','사진은 앱에 남아요. SNS에 올릴 필요 없이 휴대폰 화면으로 보여 주기만 하면 돼요.')}</span></li>
+      <li><b>3</b><span>${T('At the tourist information center, scan the desk QR and show staff your pass with the photo. The local government gives you its numbered city card. Visitors from Korea and abroad are all welcome.','관광안내소에서 안내 화면 QR을 찍고, 사진이 담긴 완주 화면을 직원에게 보여 주면 지자체가 번호가 새겨진 도시 카드를 드려요. 한국인도 외국인도 누구나 참여할 수 있어요.')}</span></li>
     </ul><p><a href="card.html">🎴 ${T('The Modern Mapae: what the city card is for','현대판 마패: 도시 카드로 무엇을 하나요')} →</a></p><p><a href="me.html">🗺 ${T('My Korea: regions I’ve visited','나의 한국 여행: 내가 다녀온 지역')} →</a></p><p><a href="collection.html">🃏 ${T('My card collection','내 카드 컬렉션')} →</a></p></div>
     ${Object.entries(C).map(([id, c]) => { const s = Store.load(id), n = doneN(c, s); return `
       <div class="card"><span class="tag">${T('Sample route','예시 코스')}</span>
@@ -149,14 +149,14 @@ function course(id){
       <p class="mute">${when(s.r.t)} · ${esc(P(c.desk))}${s.r.greet ? ' · 🗣 ' + T('Korean greeting bonus','한국어 인사 보너스') : ''}</p>
       <p class="mute">🎟 ${T('Planned: a local gift voucher (지역사랑상품권) with the card, to spend in town the same day. It depends on the local government joining.','계획 중: 카드와 함께 그날부터 동네에서 쓸 수 있는 지역사랑상품권을 드리는 방식이에요. 지자체가 참여해야 가능해요.')}</p>${s.r.sim ? `<p class="demo">${T('Demo only: no real card.','데모예요: 실제 카드는 없어요.')}</p>` : ''}</div>`;
   else if (all && !s.desk) fin = `<div class="card"><h2>🏁 ${T('Last stop','마지막 단계')}: ${esc(P(c.desk))}</h2>
-      <p>${T('Scan the QR on the desk screen with your phone camera. Or type the 6-digit code under it.','안내 화면의 QR을 휴대폰 카메라로 찍으세요. 또는 그 아래 6자리 코드를 입력하세요.')} ${T('Have your SNS post ready to show staff.','직원에게 보여 줄 SNS 게시물도 열어 두세요.')}</p>
+      <p>${T('Scan the QR on the desk screen with your phone camera. Or type the 6-digit code under it.','안내 화면의 QR을 휴대폰 카메라로 찍으세요. 또는 그 아래 6자리 코드를 입력하세요.')} </p>
       <div class="row"><input id="code" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="${T('Desk code','안내소 코드')}"><button class="btn small" type="button" data-act="code">${T('Check','확인')}</button></div>
       <p class="mute">${T('The code changes every 30 seconds, so it only works in person.','코드는 30초마다 바뀌어서 현장에서만 쓸 수 있어요.')}${demo() ? ` <a href="desk.html#${id}" target="_blank">${T('Open the sample desk screen','샘플 안내 화면 열기')}</a>` : ''}</p></div>`;
   else if (all) fin = passCard(id, c, s);
   app.innerHTML = `<p><a href="#">← ${T('All routes','전체 코스')}</a></p>
     <span class="tag">${T('Sample route','예시 코스')}</span><h1>${esc(P(c.title))}</h1><p class="mute">${esc(P(c.region))}</p>
     <div class="bar"><i style="width:${done / need(c) * 100}%"></i></div><p class="mute">${done}/${need(c)} ${unitT(c)}</p>
-    ${fin}${c.pick ? `<h2 style="margin:16px 0 4px">${T(`Mission: pick ${c.pick === 1 ? 'one' : c.pick} of ${c.steps.length} photo spots`, `미션: 사진 장소 ${c.steps.length}곳 중 ${c.pick}곳 고르기`)}</h2><p class="mute">${T('All within walking distance of the tourist information center. This photo is the one you post.','모두 관광안내소에서 걸어갈 수 있어요. 여기서 찍은 사진을 SNS에 올려요.')}</p>` : ''}<ol class="steps">${c.steps.map(step).join('')}${shareStep(c, s)}</ol>
+    ${fin}${c.pick ? `<h2 style="margin:16px 0 4px">${T(`Mission: pick ${c.pick === 1 ? 'one' : c.pick} of ${c.steps.length} photo spots`, `미션: 사진 장소 ${c.steps.length}곳 중 ${c.pick}곳 고르기`)}</h2><p class="mute">${T('All within walking distance of the tourist information center. Staff look at this photo in the app.','모두 관광안내소에서 걸어갈 수 있어요. 직원은 앱에 남은 이 사진을 확인해요.')}</p>` : ''}<ol class="steps">${c.steps.map(step).join('')}${shareStep(c, s)}</ol>
     <div class="card"><h3>🎴 ${T('The city card','도시 카드')}</h3><p class="mute">${T('One series of city cards in hanji, lacquer and mother-of-pearl, with a design for each city. Each card is individually numbered. Not sold: one per person per city, earned by finishing the quest.','한지·옻칠·자개로 만드는 도시 카드 시리즈예요. 도시마다 디자인이 다르고, 장마다 번호를 새겨요. 판매하지 않고, 퀘스트를 완주한 사람에게 1인당 도시별 1장만 드려요.')} <a href="card.html">${T('The Modern Mapae →','현대판 마패 →')}</a></p></div>
     ${Object.keys(s.p).length ? `<p><button class="btn small ghost" type="button" data-act="reset">${T('Reset this route on this phone','이 휴대폰에서 코스 초기화')}</button></p>` : ''}`;
   app.dataset.id = id;
@@ -164,35 +164,26 @@ function course(id){
   if (all && s.desk && !s.r) { const el = $('#clock'); const f = () => el && (el.textContent = new Date().toLocaleTimeString(L === 'ko' ? 'ko-KR' : 'en-US', {hour:'2-digit', minute:'2-digit', second:'2-digit'})); f(); course.tick = setInterval(f, 1000); }
 }
 
-function spendRule(c){
-  const r = c.spend || {receipts: 2, minKrw: 20000};
-  return T(`${r.receipts} same-day receipts from local places, ₩${r.minKrw.toLocaleString('en-US')} or more in total`, `동네 가게의 당일 영수증 ${r.receipts}장, 합계 ${r.minKrw.toLocaleString('ko-KR')}원 이상`);
-}
-function shareTags(c){ return `#Routemark #${(L === 'ko' && c.tagKo) || c.tag || 'Korea'} ${T('#gift','#선물제공')}`; }
 function shareStep(c, s){
-  const ok = s.r && (s.r.sns || s.r.spend);
-  return `<li class="card step${ok ? ' ok' : ''}"><h3>${T('Share the town','동네 자랑하기')}</h3>
-    <p class="how">${T('Shown to staff at the tourist information center.','관광안내소 직원에게 보여 줘요.')}</p>
-    <p>${c.pick ? T('Post your photo-spot photo on Instagram or any social media, public, with these tags:','사진 장소에서 찍은 사진을 인스타그램 등 SNS에 공개로 올리고 이 태그를 달아요:') : T('Post one photo you took in town on Instagram or any social media, public, with these tags:','동네에서 찍은 사진 한 장을 인스타그램 등 SNS에 공개로 올리고 이 태그를 달아요:')}</p>
-    <p><b>${esc(shareTags(c))}</b> <button class="btn small ghost" type="button" data-act="copytags">${T('Copy','복사')}</button></p>
-    <p class="mute">${T('#gift is needed because the card is given in return for the post. Write what you really think: nothing has to be positive.','카드를 받고 올리는 게시물이라 #선물제공 표시가 꼭 필요해요. 느낀 그대로 쓰면 되고, 좋은 말만 쓸 필요는 없어요.')} <span class="tag">${T('Pilot plan','시범 계획')}</span></p>
-    <p class="mute">${T('No social media? Show staff ','SNS를 안 하시나요? 대신 ')}${spendRule(c)}${T(' instead. Large chains and supermarkets don’t count.','을 직원에게 보여 주세요. 대형마트와 전국 체인점은 빠져요.')}</p></li>`;
+  return `<li class="card step${s.r ? ' ok' : ''}"><h3>${T('Show it at the desk','안내소에서 보여 주기')}</h3>
+    <p class="how">${T('Show staff your pass screen with the photo. No social media post is needed.','사진이 담긴 완주 화면을 직원에게 보여 줘요. SNS에 올리지 않아도 돼요.')}</p>
+    <p class="mute">${T('Want to tell friends? Sharing is up to you and has nothing to do with the card.','친구에게 알리고 싶다면 공유해도 돼요. 공유는 자유이고 카드와는 상관없어요.')}</p>
+    <button class="btn small ghost" type="button" data-act="share">${T('Share this quest','이 퀘스트 공유하기')}</button></li>`;
 }
 function passCard(id, c, s){
   const sim = Object.values(s.p).some(p => p.sim);
   return `<div class="card pass"><p class="mute">${T('Show this screen to staff','이 화면을 직원에게 보여 주세요')}</p><h2>${esc(P(c.title))}</h2>
     <p class="clock" id="clock"></p><p class="mute">${T('Live clock: a screenshot won’t tick.','실시간 시계예요. 캡처한 화면은 움직이지 않아요.')}</p>
-    <p>✓ ${need(c)}/${need(c)} ${unitT(c)} · ✓ ${T('desk code','안내소 코드')} ${when(s.desk)}${sim ? ' · 🧪 ' + T('demo','데모') : ''}</p></div>
+    ${Object.values(s.p).filter(p => p.img).map(p => `<img src="${p.img}" alt="${T('Mission photo','미션 사진')}" style="display:block;max-width:100%;border-radius:10px;margin:8px 0">`).slice(0, 1).join('')}<p>✓ ${need(c)}/${need(c)} ${unitT(c)} · ✓ ${T('desk code','안내소 코드')} ${when(s.desk)}${sim ? ' · 🧪 ' + T('demo','데모') : ''}</p></div>
     <div class="card"><h3>${T('Where do you live?','어디에 사세요?')}</h3><p class="mute">${T('Only the country is counted, for visitor statistics. No name or ID number.','방문객 통계에 나라만 집계해요. 이름이나 신분증 번호는 받지 않아요.')}</p>
     <select id="home" style="font:inherit;font-size:17px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%">
       <option value="">${T('Choose a country','나라를 고르세요')}</option>${COUNTRIES.map(k => `<option value="${k[0]}"${s.home === k[0] ? ' selected' : ''}>${T(k[1], k[2])}</option>`).join('')}</select></div>
     <div class="card"><h3>${T('For staff','직원용')}</h3>
-    <p class="mute">${T('1) Check that the visitor is here in person and the clock on the pass is ticking. No ID is needed. 2) Look at the post: a photo from this town, public, with #Routemark, the town name and #gift. Without social media, check instead: ','1) 방문객이 직접 왔는지, 완주 화면의 시계가 움직이는지 확인해요. 신분증은 필요 없어요. 2) 게시물을 확인해요: 이 동네 사진, 공개, #Routemark·동네 이름·#선물제공 태그. SNS를 안 하면 대신 확인해요: ')}${spendRule(c)}${T(', and mark the receipts so they can’t be reused. Nothing from the post or receipts is saved. 3) One card per person per city: this phone can receive it only once. 4) Enter your staff PIN.','. 다시 못 쓰게 영수증에 표시해요. 게시물이나 영수증 내용은 저장하지 않아요. 3) 1인당 도시별 1장이고, 이 휴대폰으로는 한 번만 받을 수 있어요. 4) 직원 PIN을 넣어요.')}</p>
+    <p class="mute">${T('1) Check that the visitor is here in person and the clock on the pass is ticking. No ID is needed. 2) Look at the mission photo on the pass: it should show one of the photo spots. No social media post is needed. 3) One card per person per city: this phone can receive it only once. 4) Enter your staff PIN.','1) 방문객이 직접 왔는지, 완주 화면의 시계가 움직이는지 확인해요. 신분증은 필요 없어요. 2) 완주 화면의 미션 사진이 사진 장소 중 한 곳인지 봐요. SNS 게시물은 필요 없어요. 3) 1인당 도시별 1장이고, 이 휴대폰으로는 한 번만 받을 수 있어요. 4) 직원 PIN을 넣어요.')}</p>
     <label class="sw"><input type="checkbox" id="pp"> ${T('Checked in person','직접 확인함')}</label>
-    <label class="sw"><input type="checkbox" id="sn"> ${T('SNS post seen','SNS 게시물 확인함')}</label>
+    <label class="sw"><input type="checkbox" id="ph"> ${T('Mission photo seen','미션 사진 확인함')}</label>
     ${c.greet ? `<p class="mute" style="margin-top:10px">${T('Optional bonus: say ','선택 보너스: ')}<b>“${esc(c.greet[1])}”</b> (${esc(c.greet[0])})${T(' and have the visitor repeat it. Give a sticker or stamp if you have one.',' 라고 먼저 말해 주고, 방문객이 따라 하면 스티커나 도장을 찍어 줘요 (준비돼 있을 때).')}</p>
     <label class="sw"><input type="checkbox" id="gr"> ${T('Bonus: said the Korean greeting','보너스: 한국어 인사 따라 함')}</label>` : ''}
-    <label class="sw"><input type="checkbox" id="rc"> ${T('No SNS: local receipts checked and marked','SNS 없음: 동네 영수증 확인·표시함')}</label>
     <div class="row" style="margin-top:8px"><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="${T('Staff PIN','직원 PIN')}${demo() ? ' (demo ' + RQ.STAFF_PIN + ')' : ''}"><button class="btn small" type="button" data-act="redeem">${T('Give card','카드 지급')}</button></div></div>`;
 }
 
@@ -225,15 +216,15 @@ app.addEventListener('click', async e => {
     else { lock.n++; if (lock.n >= 5) { lock.n = 0; lock.t = Date.now() + 5 * 60e3; } localStorage.setItem('rq_lock', JSON.stringify(lock)); toast(T('Wrong or expired code','코드가 틀렸거나 시간이 지났어요')); }
     return;
   }
-  if (act === 'copytags') { try { await navigator.clipboard.writeText(shareTags(c)); toast(T('Tags copied','태그를 복사했어요')); } catch (err) { toast(shareTags(c)); } return; }
+  if (act === 'share') { const d = {title: 'Routemark Quest', text: P(c.title), url: 'https://routemark.kr/quest/#c/' + id}; try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); toast(T('Link copied','링크를 복사했어요')); } } catch (err) {} return; }
   if (act === 'redeem') {
     if (!$('#home').value) return toast(T('Visitor: choose where you live first','방문객: 먼저 사는 나라를 골라 주세요'));
     if (!$('#pp').checked) return toast(T('Staff: tick “Checked in person” first','직원: 먼저 "직접 확인함"을 체크해 주세요'));
-    if (!$('#sn').checked && !$('#rc').checked) return toast(T('Staff: check the SNS post (or, without SNS, the receipts) first','직원: 먼저 SNS 게시물(SNS가 없으면 영수증)을 확인해 주세요'));
+    if (!$('#ph').checked) return toast(T('Staff: check the mission photo first','직원: 먼저 미션 사진을 확인해 주세요'));
     if ($('#pin').value !== RQ.STAFF_PIN) return toast(T('Wrong staff PIN','직원 PIN이 틀려요'));
     const s = Store.load(id), sim = Object.values(s.p).some(p => p.sim);
     const serial = id.slice(0, 2).toUpperCase() + '-' + new Date().getFullYear() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
-    s.r = {t: Date.now(), serial, sim, home: $('#home').value, sns: $('#sn').checked, spend: $('#rc').checked, greet: !!($('#gr') && $('#gr').checked)}; Store.save(id, s); toast(T('Card given','카드 지급 완료')); course(id); scrollTo(0, 0); return;
+    s.r = {t: Date.now(), serial, sim, home: $('#home').value, photo: true, greet: !!($('#gr') && $('#gr').checked)}; Store.save(id, s); toast(T('Card given','카드 지급 완료')); course(id); scrollTo(0, 0); return;
   }
   if (act === 'reset') { if (confirm(T('Clear all stamps for this route on this phone?','이 휴대폰에서 이 코스의 도장을 모두 지울까요?'))) { localStorage.removeItem('rq_' + id); course(id); } }
 });
