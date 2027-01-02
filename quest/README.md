@@ -20,6 +20,9 @@ Demo mode (footer checkbox) lets people try the whole flow away from the site; t
 ## SNS step
 Before the card, the visitor shows staff a public post with a photo from the town and `#Routemark #<Town> #gift` (gift disclosure, since the card is given for the post; no positive wording required). Without social media, same-day local receipts work instead (`spend` in `courses.js`), and staff mark them. Nothing from the post or receipts is saved; only `sns` / `spend` flags are kept with the result.
 
+## Photo-spot mission
+A course can set `pick: 1`: its steps are photo spots within walking distance of the desk, and taking a live photo at any one of them is enough. That photo is the one the visitor posts. `greet` is an optional bonus: staff say the Korean greeting, the visitor repeats it, staff tick it (saved as `greet`) and give a sticker if they have one. The mission is also shown on `card.html`, the page the card's QR opens. Photo-point signs at the spots are not installed; nothing on the site says they are.
+
 ## Limits of the pilot (before a real launch)
 - Stamps live on the visitor's phone only, so there are no visitor counts for the local government yet.
 - The desk code seed and staff PIN are in the browser code, so a determined person could copy them.
