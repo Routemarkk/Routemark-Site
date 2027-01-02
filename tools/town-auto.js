@@ -25,12 +25,18 @@ function all(){const S=spots(),out=[];
 const autoTowns=()=>all().filter(a=>a.ok);
 const skippedTowns=()=>all().filter(a=>!a.ok);
 // TD-style entries for build-regions.js. tagKo: Korean tag of the town (from the map data)
+/* Korean text for sights that TourAPI lists only in English (ids starting with 'e'), translated from the English overview. */
+const OVKO={
+ e2946714:'김포 중앙공원에는 초화원과 자생식물을 주제로 한 야생화 정원이 있어요.',
+ e822959:'청계산 남쪽 태봉 아래에 있는 절로, 불상에 드물게 피는 우담바라가 발견된 곳으로 알려졌어요.',
+ e3006925:'1953년에 완공된 인공 호수로, 청계산·백운산·모락산이 병풍처럼 둘러싼 평지에 있어요.',
+ e4016993:'아이들이 자연 속에서 놀며 생태 감수성을 기를 수 있는 체험 공간으로, 전시관과 여러 프로그램이 있어요.'};
 function autoDetails(tagKo,regionName,regionKo){const o={};
  for(const a of autoTowns()){const tko=tagKo(a)||a.tag;
   o[a.tn]={slug:a.slug,r:a.r,auto:true,
    intro:`${a.tn} (${a.tk}) is in ${regionName(a.r)}, known for ${a.tag.charAt(0).toLowerCase()+a.tag.slice(1)}. Below are the sights, places to eat and festivals that the Korea Tourism Organization lists around here, with official photos.`,
    introKo:`${eun(a.tk)} ${regionKo(a.r)}에 있고, ${euro(tko)} 알려져 있어요. 아래는 한국관광공사가 이 주변에 올려 둔 볼거리, 식당, 축제를 공식 사진과 함께 모은 거예요.`,
-   see:a.sights.map(s=>{const eid=String(s.id).startsWith('e')?String(s.id).slice(1):s.eid;return [s.en||'',s.ko,cut((eid&&OV['e'+eid])||'',220),cut(OV[s.id]||'',130)];}),
+   see:a.sights.map(s=>{const eid=String(s.id).startsWith('e')?String(s.id).slice(1):s.eid;return [s.en||'',s.ko,cut((eid&&OV['e'+eid])||'',220),cut(OVKO[s.id]||(String(s.id).startsWith('e')?'':OV[s.id])||'',130)];}),
    dish:[],tips:[]};}
  return o;}
 module.exports={notMed,autoTowns,skippedTowns,autoDetails,slugify};
