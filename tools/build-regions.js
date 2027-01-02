@@ -345,8 +345,8 @@ festPages.push(SITE+'/guides/',SITE+'/guides/arriving-in-korea/',SITE+'/guides/g
    // Photos checked by eye 2027-01-02; these official photos don't show the place well, so none is shown
    const PH_SKIP=new Set(['위인더랜드','㈜희품씨','바우파머스몰','원주교육문화관독도체험관','알펜시아리조트대관령스키역사관']);
    // Extra photos found by name search for sights the town data lacked (tools/sight-photos.json: "region/town|name" -> {img,t,id}, KOGL Type 1, checked by eye)
-   const phOf=(ak,lists)=>{const k=nkS(ak);if(!k||PH_SKIP.has(k))return null;let o=(lists||(taT.see||[]).concat(taT.pics||[])).find(o=>o.img&&!(o.kb>600)&&notMed(o)&&nkS(o.ko||o.t)===k);
-    if(!o&&!lists){const sx=SIGHTPH[id+'/'+x.slug+'|'+ak];if(sx)o={img:sx.img};}if(o)usedPh.add(o.img);return o;};
+   const phOf=(ak,lists)=>{const k=nkS(ak);const sx=!lists&&SIGHTPH[id+'/'+x.slug+'|'+ak];if(sx){usedPh.add(sx.img);return {img:sx.img};}if(!k||PH_SKIP.has(k))return null;
+    const o=(lists||(taT.see||[]).concat(taT.pics||[])).find(o=>o.img&&!(o.kb>600)&&notMed(o)&&nkS(o.ko||o.t)===k);if(o)usedPh.add(o.img);return o;};
    // Small thumbnails: the official 300x200 version (_image3_1, about 20 KB) instead of the 940 px original
    const thumb=(ph,alt)=>ph?`<img class="st" src="${ph.img.replace('_image2_1','_image3_1')}" alt="${esc(alt)}" width="300" height="200" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace('_image3_1','_image2_1')">`:'';
    const eats=(R[id].eat||[]).filter(e=>e[2]===tn).map(e=>{const m=META[e[1]]||[];return `<li>${thumb(phOf(e[1],taT.eat||[]),e[1])}<a href="${GM(e[1]+' '+R[id].ko)}" rel="noopener" target="_blank"><b>${BI(esc(e[0]),esc(e[1]))}</b></a>${BI(` <span class="ko">${esc(e[1])}</span>`,'')}<small>${BI(m[0]&&T[m[0]]?esc(T[m[0]]):'',m[0]&&(TK[m[0]]||T[m[0]])?esc(TK[m[0]]||T[m[0]]):'')}</small><p>${BI(esc(m[1]||e[3]||''),esc(MKO[e[1]]||m[1]||e[3]||''))}</p><a href="${NV(e[1]+' '+R[id].ko)}" rel="noopener" target="_blank" style="font-size:13px">${BI('Naver Map','네이버 지도')}</a></li>`;}).join('');
