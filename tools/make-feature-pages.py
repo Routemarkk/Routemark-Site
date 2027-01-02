@@ -115,6 +115,10 @@ def write(path, text):
     open(p, 'w', encoding='utf-8').write(text)
     print('wrote', p)
 
+def questbox(en, ko):
+    return (f'<section><h2>{BI("Coming: the Routemark city card","준비 중: 루트마크 도시 카드")}</h2>'
+            f'{BI(en, ko, "p", "lead")}<p><a class="go" href="/quest/card.html">{BI("See the card","카드 보기")} →</a></p></section>')
+
 # ---------------------------------------------------------------- Daegu
 GLOCAL = 'https://www.kbmaeil.com/article/20260617500077'
 ZONES = [
@@ -140,12 +144,16 @@ ZONES = [
     'Started after 1945 by people returning from Japan and Manchuria, on the embankment of the Sincheon stream next to Suseonggyo Bridge. Vegetables, fruit, grains and household goods; the Kim Kwang-seok mural street runs alongside.',
     '1945년 광복 뒤 일본과 만주에서 돌아온 사람들이 수성교 옆 신천 둑을 따라 장사를 시작하며 생긴 시장이에요. 채소, 과일, 곡물, 잡화를 팔고, 옆으로 김광석 다시그리기길이 이어져요.','방천시장')],
   True),
- ('seomun', 'Seomun Market area', '서문시장 권역',
-  'West of downtown, on Metro Line 3. Daegu’s biggest market, with hill lanes of old churches nearby.',
-  '도심 서쪽, 도시철도 3호선 구간이에요. 대구 최대의 시장이고 가까운 언덕에 오래된 성당 골목이 있어요.',
+ ('seomun', 'Seomun &amp; Dalseong Park', '서문시장·달성공원',
+  'West of downtown, on Metro Line 3: Daegu’s biggest market, and one stop north a dawn street market by Dalseong Park.',
+  '도심 서쪽, 도시철도 3호선 구간이에요. 대구 최대의 시장과, 한 정거장 북쪽 달성공원 앞 새벽 장터가 있어요.',
   [('Seomun Market &amp; Night Market','서문시장 · 서문야시장','Largest market','대구 최대 시장',
     'Daegu’s biggest traditional market, with thousands of stalls of fabric, kitchenware and street food. Food stalls open in the evening on night-market days: check the schedule before you go. Metro Line 3, Seomun Market Station.',
-    '원단, 그릇, 길거리 음식 등 수천 개 점포가 모인 대구 최대의 전통시장이에요. 야시장 운영일에는 저녁에 먹거리 노점이 열리니 가기 전에 일정을 확인하세요. 도시철도 3호선 서문시장역.','대구 서문시장')],
+    '원단, 그릇, 길거리 음식 등 수천 개 점포가 모인 대구 최대의 전통시장이에요. 야시장 운영일에는 저녁에 먹거리 노점이 열리니 가기 전에 일정을 확인하세요. 도시철도 3호선 서문시장역.','대구 서문시장'),
+   ('Dalseong Park Dawn Market','달성공원 새벽시장','Early morning','새벽 시장',
+    'An informal street market that fills about 600 m of road from the Dalseong Park main gate toward Taepyeong-ro, with some 200 stalls of vegetables, fruit, side dishes, clothes and breakfast foods such as gukbap and kimbap. Stalls set up around 4–5 a.m. and pack up around 8:30 a.m. (about 10 a.m. on Sundays). It grew from roadside vegetable stalls around 2000, and its size changes with district rules. Metro Line 3, Dalseong Park Station.',
+    '달성공원 정문에서 태평로 쪽으로 약 600m 길에 200여 개 노점이 서는 거리 장터예요. 채소, 과일, 반찬, 옷과 국밥·김밥 같은 아침 먹거리를 팔아요. 새벽 4~5시쯤 열고 오전 8시 30분쯤(일요일은 10시쯤) 정리해요. 2000년 전후 길가 채소 노점에서 시작됐고, 구청 단속에 따라 규모가 달라져요. 도시철도 3호선 달성공원역.','달성공원 새벽시장',
+    f'<p style="font-size:13px"><a href="https://www.imaeil.com/page/view/2026080310440692111" target="_blank" rel="noopener">{BI("Maeil Shinmun, Aug 2026 (Korean)","매일신문 2026.8")}&nbsp;↗</a></p>')],
   False),
  ('chilseong', 'Chilseong &amp; the Sincheon riverside', '칠성시장·신천변',
   'North of downtown, one stop from Daegu Station on Metro Line 1.',
@@ -227,13 +235,14 @@ def daegu():
 <li>{BI("Many small stalls prefer cash or Korean bank transfer. Carry some won in small notes.","작은 노점은 현금이나 계좌이체를 선호하는 곳이 많아요. 소액 현금을 챙기세요.")}</li>
 <li>{BI("Opening days and night-market schedules change by season. Check before you go, or call the 1330 travel hotline (English, 24 hours).","운영일과 야시장 일정은 계절마다 바뀌어요. 가기 전에 확인하거나 1330 관광 안내 전화(24시간)를 이용하세요.")}</li>
 </ul><p><a href="/daegu/">{BI("Daegu travel guide","대구 여행 가이드")} →</a> · <a href="/festivals/">{BI("2027 festival calendar","2027 축제 달력")} →</a></p></section>''')
+    secs.append(questbox('We are preparing a collectible city card for visitors who explore a town’s markets and streets in person. It is not running in Daegu yet.','직접 시장과 골목을 둘러본 여행자에게 드리는 도시 카드를 준비하고 있어요. 대구에서는 아직 운영하지 않아요.'))
     tE, tK = 'Daegu traditional markets by area: Gyodong, Dongseong-ro, Seomun, Chilseong · Routemark Korea', '대구 전통시장 구역별 안내: 교동·동성로·서문·칠성 · 루트마크 코리아'
-    desc = 'Daegu’s traditional markets grouped by area: the Gyodong and Dongseong-ro downtown walk, Seomun, Chilseong night market, Pyeonghwa, Gwanmun and all 46 KTO-listed markets by district.'
+    desc = 'Daegu’s traditional markets grouped by area: the Gyodong and Dongseong-ro downtown walk, Seomun, Dalseong Park dawn market, Chilseong night market, Pyeonghwa, Gwanmun and all 45 KTO-listed markets by district.'
     out = HEAD.format(title=tE, desc=e(desc), ogt='Daegu traditional markets, area by area', path='/daegu/markets/')
     out += f'''<div class="hero"><div class="w">
 <div class="crumb"><a href="/">{BI("Korea","한국")}</a> › <a href="/daegu/">{BI("Daegu","대구")}</a> › {BI("Markets","전통시장")}</div>
 {BI("Daegu’s traditional markets, area by area","대구 전통시장, 구역별로 보기","h1")}
-{BI("Daegu is a market city. Start downtown with Gyodong Market and the Dongseong-ro shopping street, all walkable from Daegu Station, then pick the area that fits your day: Seomun for size, Chilseong for the night market, Apsan for gopchang, or a five-day market out of town.","대구는 시장의 도시예요. 대구역에서 걸어갈 수 있는 교동시장과 동성로에서 시작해, 하루 일정에 맞는 구역을 고르세요. 큰 시장은 서문, 야시장은 칠성, 곱창은 앞산, 오일장은 도시 밖으로.","p")}
+{BI("Daegu is a market city. Start downtown with Gyodong Market and the Dongseong-ro shopping street, all walkable from Daegu Station, then pick the area that fits your day: Seomun for size, Dalseong Park at dawn, Chilseong for the night market, Apsan for gopchang, or a five-day market out of town.","대구는 시장의 도시예요. 대구역에서 걸어갈 수 있는 교동시장과 동성로에서 시작해, 하루 일정에 맞는 구역을 고르세요. 큰 시장은 서문, 새벽 장터는 달성공원, 야시장은 칠성, 곱창은 앞산, 오일장은 도시 밖으로.","p")}
 <ul class="chips">{chips}</ul>
 </div></div>
 <main class="w">
@@ -309,6 +318,7 @@ def gokseong():
 <li>{BI("KTX trains that stop at Gokseong take about 2 hours from Yongsan Station in Seoul. The train village is a short walk from the station.","곡성에 서는 KTX로 서울 용산역에서 약 2시간이에요. 기차마을은 역에서 걸어서 가까워요.")}</li>
 <li>{BI("Local food to try: sundae gukbap near the station and freshwater fish stew (maeuntang) from the Seomjingang.","먹어 볼 음식: 역 근처 순대국밥, 섬진강 민물 매운탕.")}</li>
 </ul><p><a href="/south-jeolla/gokseong/">{BI("Gokseong town guide: restaurants, stays and photos","곡성 동네 가이드: 식당·숙소·사진")} →</a> · <a href="/festivals/">{BI("2027 festival calendar","2027 축제 달력")} →</a></p></section>''')
+    secs.append(questbox('We are preparing a collectible city card for visitors who travel a town’s route in person. It is not running in Gokseong yet.','직접 그 도시의 코스를 여행한 사람에게 드리는 도시 카드를 준비하고 있어요. 곡성에서는 아직 운영하지 않아요.'))
     tE, tK = 'Gokseong: steam train, roses and the Seomjingang, a KTX day trip · Routemark Korea', '곡성: 증기기관차·장미·섬진강 KTX 당일 여행 · 루트마크 코리아'
     desc = 'Gokseong by area: the walkable station zone with the five-day market and Seomjingang Train Village, river activities, quiet forests and temples, new leisure and culture projects coming in 2027–2028, and the proposed boat racing and water leisure complex.'
     out = HEAD.format(title=tE, desc=e(desc), ogt='Gokseong: steam train, roses and the Seomjingang', path='/gokseong/')
