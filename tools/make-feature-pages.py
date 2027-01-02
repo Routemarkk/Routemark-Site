@@ -32,11 +32,83 @@ def maps(ko):
     return (f'<a class="go" href="https://map.naver.com/p/search/{q}" target="_blank" rel="noopener">{BI("Naver Map","네이버 지도")}&nbsp;↗</a> · '
             f'<a class="go" href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">{BI("Google Maps","구글 지도")}&nbsp;↗</a>')
 
+# Official photos: Korea Tourism Organization (TourAPI), KOGL Type 1 only, each checked by eye (2027-01-02).
+# A place with no Type 1 photo of that exact place gets none (Seomun, Bullo, Sinmae, Dalseong Park dawn market,
+# Gokseong five-day market, Gichadang market, Fairytale Garden, Gajeong, paragliding).
+KOGL = 'https://www.kogl.or.kr/info/licenseType1.do'
+CARD_PH = {
+ "번개시장": "https://tong.visitkorea.or.kr/cms/resource/73/3569673_image2_1.JPG",
+ "교동시장": "https://tong.visitkorea.or.kr/cms/resource/92/3570092_image2_1.JPG",
+ "약령시 · 대구한약재도매시장": "https://tong.visitkorea.or.kr/cms/resource/54/3578154_image2_1.JPG",
+ "남문시장": "https://tong.visitkorea.or.kr/cms/resource/75/3585375_image2_1.JPG",
+ "방천시장": "https://tong.visitkorea.or.kr/cms/resource/14/3570114_image2_1.jpg",
+ "칠성시장 · 별별상상 칠성야시장": "https://tong.visitkorea.or.kr/cms/resource/10/3586510_image2_1.JPG",
+ "평화시장 닭똥집골목": "https://tong.visitkorea.or.kr/cms/resource/51/4177251_image2_1.jpg",
+ "관문시장": "https://tong.visitkorea.or.kr/cms/resource/43/4177143_image2_1.jpg",
+ "안지랑 곱창골목": "https://tong.visitkorea.or.kr/cms/resource/38/3569938_image2_1.JPG",
+ "봉덕시장": "https://tong.visitkorea.or.kr/cms/resource/36/3569936_image2_1.JPG",
+ "현풍백년도깨비시장": "https://tong.visitkorea.or.kr/cms/resource/04/3542604_image2_1.JPG",
+ "섬진강기차마을": "https://tong.visitkorea.or.kr/cms/resource/47/3532347_image2_1.jpg",
+ "섬진강 레일바이크": "https://tong.visitkorea.or.kr/cms/resource/02/3552902_image2_1.jpg",
+ "도림사": "https://tong.visitkorea.or.kr/cms/resource/60/4174460_image2_1.jpg",
+ "곡성 메타세쿼이아길": "https://tong.visitkorea.or.kr/cms/resource/50/4174450_image2_1.jpg",
+ "국립곡성치유의숲": "https://tong.visitkorea.or.kr/cms/resource/32/4143732_image2_1.jpg"
+}
+ALL_PH = {
+ "교동시장": "https://tong.visitkorea.or.kr/cms/resource/92/3570092_image2_1.JPG",
+ "번개시장": "https://tong.visitkorea.or.kr/cms/resource/73/3569673_image2_1.JPG",
+ "대구 한약재 도매시장": "https://tong.visitkorea.or.kr/cms/resource/54/3578154_image2_1.JPG",
+ "남문시장": "https://tong.visitkorea.or.kr/cms/resource/75/3585375_image2_1.JPG",
+ "방천시장": "https://tong.visitkorea.or.kr/cms/resource/14/3570114_image2_1.jpg",
+ "칠성시장": "https://tong.visitkorea.or.kr/cms/resource/10/3586510_image2_1.JPG",
+ "동대구시장": "https://tong.visitkorea.or.kr/cms/resource/45/4092645_image2_1.jpg",
+ "산격종합시장": "https://tong.visitkorea.or.kr/cms/resource/17/3558117_image2_1.JPG",
+ "침산골목시장": "https://tong.visitkorea.or.kr/cms/resource/01/3586501_image2_1.JPG",
+ "팔달신시장": "https://tong.visitkorea.or.kr/cms/resource/64/4087764_image2_1.jpg",
+ "대구칠곡시장": "https://tong.visitkorea.or.kr/cms/resource/52/4087752_image2_1.jpg",
+ "관음시장": "https://tong.visitkorea.or.kr/cms/resource/20/4091520_image2_1.jpg",
+ "대구농수산물도매시장": "https://tong.visitkorea.or.kr/cms/resource/38/4087738_image2_1.jpg",
+ "평화시장": "https://tong.visitkorea.or.kr/cms/resource/62/4177862_image2_1.jpg",
+ "동구시장": "https://tong.visitkorea.or.kr/cms/resource/85/4091285_image2_1.jpg",
+ "효목시장": "https://tong.visitkorea.or.kr/cms/resource/21/4091321_image2_1.jpg",
+ "방촌시장": "https://tong.visitkorea.or.kr/cms/resource/92/4088692_image2_1.jpg",
+ "반야월종합시장": "https://tong.visitkorea.or.kr/cms/resource/84/4122984_image2_1.jpg",
+ "관문시장": "https://tong.visitkorea.or.kr/cms/resource/43/4177143_image2_1.jpg",
+ "안지랑시장": "https://tong.visitkorea.or.kr/cms/resource/38/3569938_image2_1.JPG",
+ "봉덕시장": "https://tong.visitkorea.or.kr/cms/resource/36/3569936_image2_1.JPG",
+ "대명시장": "https://tong.visitkorea.or.kr/cms/resource/59/3532359_image2_1.jpg",
+ "성당시장": "https://tong.visitkorea.or.kr/cms/resource/93/4122893_image2_1.jpg",
+ "영선시장": "https://tong.visitkorea.or.kr/cms/resource/04/4122904_image2_1.jpg",
+ "새길시장": "https://tong.visitkorea.or.kr/cms/resource/16/4123016_image2_1.jpg",
+ "대평리시장": "https://tong.visitkorea.or.kr/cms/resource/76/4087776_image2_1.jpg",
+ "원대신시장": "https://tong.visitkorea.or.kr/cms/resource/02/4093602_image2_1.jpg",
+ "수성시장": "https://tong.visitkorea.or.kr/cms/resource/59/4091559_image2_1.jpg",
+ "황금시장": "https://tong.visitkorea.or.kr/cms/resource/84/4091584_image2_1.jpg",
+ "상동시장": "https://tong.visitkorea.or.kr/cms/resource/98/3560998_image2_1.jpg",
+ "청구시장": "https://tong.visitkorea.or.kr/cms/resource/71/4091571_image2_1.jpg",
+ "지산목련시장": "https://tong.visitkorea.or.kr/cms/resource/78/4089478_image2_1.jpg",
+ "서대구시장": "https://tong.visitkorea.or.kr/cms/resource/03/3577203_image2_1.JPG",
+ "서남신시장": "https://tong.visitkorea.or.kr/cms/resource/60/3532360_image2_1.jpg",
+ "달서시장": "https://tong.visitkorea.or.kr/cms/resource/10/4122910_image2_1.jpg",
+ "송현시장": "https://tong.visitkorea.or.kr/cms/resource/64/3577164_image2_1.jpg",
+ "와룡시장": "https://tong.visitkorea.or.kr/cms/resource/29/4122929_image2_1.jpg",
+ "대곡시장": "https://tong.visitkorea.or.kr/cms/resource/09/3570009_image2_1.jpg",
+ "대동종합시장": "https://tong.visitkorea.or.kr/cms/resource/08/3570008_image2_1.jpg",
+ "월배시장": "https://tong.visitkorea.or.kr/cms/resource/44/4122944_image2_1.jpg",
+ "현풍백년도깨비시장": "https://tong.visitkorea.or.kr/cms/resource/04/3542604_image2_1.JPG",
+ "화원시장": "https://tong.visitkorea.or.kr/cms/resource/57/4122957_image2_1.jpg"
+}
+HERO_GS = 'https://tong.visitkorea.or.kr/cms/resource/82/3532782_image2_1.jpg'  # 섬진강장미공원
+def photo(url, alt, cls='ph'):
+    return (f'<figure class="{cls}"><img src="{url}" alt="{alt}" width="940" height="626" loading="lazy" decoding="async">'
+            f'<figcaption>{BI("Photo: Korea Tourism Organization","사진: 한국관광공사")} · <a href="{KOGL}" target="_blank" rel="noopener">{BI("KOGL Type 1","공공누리 제1유형")}</a></figcaption></figure>')
+
 def card(c):
     en, ko, tagE, tagK, dE, dK, q = c[:7]
     extra = c[7] if len(c) > 7 else ''
     tag = f'<span class="when">{BI(tagE, tagK)}</span>' if tagE else ''
-    return (f'<div class="d">{tag}<h3>{BI(e(en), e(ko))}</h3>'
+    ph = photo(CARD_PH[ko], en) if ko in CARD_PH else ''
+    return (f'<div class="d">{ph}{tag}<h3>{BI(e(en), e(ko))}</h3>'
             f'{BI(dE, dK, "p")}{extra}<div class="links">{maps(q)}</div></div>')
 
 HEAD = '''<!DOCTYPE html>
@@ -101,6 +173,13 @@ table{{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 18px}}
 th,td{{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}}
 th{{font-size:13px;color:var(--mute);font-weight:600}}
 td a{{display:inline-block;min-height:32px;line-height:32px}}
+figure.ph{{margin:-18px -20px 14px;}}figure.ph img{{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px 18px 0 0;background:var(--card)}}
+figure figcaption{{font-size:12px;color:var(--mute);padding:4px 20px 0}}figure figcaption a{{color:inherit}}
+figure.hero-ph{{margin:22px 0 0}}figure.hero-ph img{{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px}}figure.hero-ph figcaption{{color:#c9d2f5;padding:6px 2px 0}}
+.mk{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:8px 0 22px;padding:0;list-style:none}}.mk li{{margin:0}}
+.mk a{{display:block;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;line-height:1.3;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;min-height:44px}}
+.mk img{{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--card)}}.mk span.n{{display:block;padding:8px 10px}}
+.mk .noph{{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;background:var(--card);color:var(--mute);font-size:12px;font-weight:500;padding:0 8px;text-align:center}}
 footer{{color:var(--mute);font-size:14px;padding:24px 0 44px;border-top:1px solid var(--line)}}
 @media(max-width:400px){{.logo span{{display:none}}}}
 </style>
@@ -238,11 +317,15 @@ def daegu():
         else:
             secs.append(f'<section id="{zid}"><h2>{BI(nE,nK)}</h2>{BI(iE,iK,"p","lead")}{body}</section>')
     total = sum(len(m) for _, _, m in ALL)
-    rows = ''.join(f'<tr><td>{BI(dE,dK)}</td><td>' + ', '.join(
-        f'<a href="https://map.naver.com/p/search/{quote(k if "대구" in k else "대구 "+k)}" target="_blank" rel="noopener">{BI(en, k)}</a>' for en, k in ms) + '</td></tr>' for dE, dK, ms in ALL)
+    def tile(en, k):
+        img = (f'<img src="{ALL_PH[k]}" alt="{e(en)}" width="940" height="626" loading="lazy" decoding="async">' if k in ALL_PH
+               else f'<span class="noph">{BI("No official photo","공식 사진 없음")}</span>')
+        return (f'<li><a href="https://map.naver.com/p/search/{quote(k if "대구" in k else "대구 "+k)}" target="_blank" rel="noopener">'
+                f'{img}<span class="n">{BI(e(en), e(k))}</span></a></li>')
+    rows = ''.join(f'<h3>{BI(dE,dK)}</h3><ul class="mk">' + ''.join(tile(en, k) for en, k in ms) + '</ul>' for dE, dK, ms in ALL)
     secs.append(f'''<section id="all" class="grey"><div><h2>{BI(f"All {total} markets by district", f"구·군별 전체 {total}곳")}</h2>
-{BI("Traditional markets listed by the Korea Tourism Organization, grouped by district. Each name opens Naver Map. The city has more small markets and shopping streets than this list.","한국관광공사에 등록된 대구 전통시장을 구·군별로 묶었어요. 이름을 누르면 네이버 지도가 열려요. 대구에는 이 목록 말고도 작은 시장과 상점가가 더 있어요.","p","lead")}
-<table><thead><tr><th>{BI("District","구·군")}</th><th>{BI("Markets","시장")}</th></tr></thead><tbody>{rows}</tbody></table></div></section>''')
+{BI("Traditional markets listed by the Korea Tourism Organization, grouped by district, with their official photos. Tap a market to open it on Naver Map. The city has more small markets and shopping streets than this list.","한국관광공사에 등록된 대구 전통시장을 구·군별로 공식 사진과 함께 묶었어요. 시장을 누르면 네이버 지도가 열려요. 대구에는 이 목록 말고도 작은 시장과 상점가가 더 있어요.","p","lead")}
+{rows}<p style="font-size:13px;color:var(--mute)">{BI("Photos: Korea Tourism Organization, KOGL Type 1.","사진: 한국관광공사, 공공누리 제1유형.")}</p></div></section>''')
     secs.append(f'''<section><h2>{BI("Tips for market visits","시장 갈 때 팁")}</h2><ul>
 <li>{BI("Five-day markets (Bullo, Hyeonpung) are busiest on their market days; shops in the market buildings open daily.","오일장(불로, 현풍)은 장날에 가장 붐비고, 상설 점포는 매일 열어요.")}</li>
 <li>{BI("Many small stalls prefer cash or Korean bank transfer. Carry some won in small notes.","작은 노점은 현금이나 계좌이체를 선호하는 곳이 많아요. 소액 현금을 챙기세요.")}</li>
@@ -340,6 +423,7 @@ def gokseong():
 {BI("Gokseong: steam trains, roses and the Seomjingang","곡성: 증기기관차, 장미, 섬진강","h1")}
 {BI("A quiet county on the Seomjingang River, about 2 hours from Seoul by KTX. The station, a five-day market and the steam-train village are all within walking distance, and new gardens and leisure facilities are on the way.","섬진강이 흐르는 조용한 군으로, 서울에서 KTX로 약 2시간이에요. 역, 오일장, 증기기관차 마을이 모두 걸어서 가깝고, 새 정원과 레저 시설도 생기고 있어요.","p")}
 <ul class="chips">{chips}</ul>
+{photo(HERO_GS, "Seomjingang Rose Park in Gokseong", "hero-ph")}
 </div></div>
 <main class="w">
 {''.join(secs)}
