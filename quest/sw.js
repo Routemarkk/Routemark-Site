@@ -1,5 +1,5 @@
 /* Routemark Quest offline cache. Bump VERSION when any file below changes. */
-const VERSION = 'rq-v16';
+const VERSION = 'rq-v17';
 const FILES = ['./', 'index.html', 'card.html', 'card-gokseong.webp', 'me.html', 'account.js', 'vendor/supabase-js-2.121.0.js', 'courses.js', 'qrcode.min.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
